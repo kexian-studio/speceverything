@@ -16,21 +16,21 @@ Verdict: **CLEAN** -- refs checked: 100 (broken: 0), assets missing: 0, singular
 | README.md:26 | README.md | 8 | OK |
 | README.md:27 | README.md | 9 | OK |
 | README.md:28 | README.md | 10 | OK |
-| README.md:92 | (runtime doc) | 3 | RUNTIME-DOC |
-| README.md:95 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
-| README.md:220 | skills\standard\speceverything-spec-standards\SKILL.md | 1 | OK |
-| README.md:220 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
-| README.md:221 | skills\standard\speceverything-spec-standards\SKILL.md | 3 | OK |
-| README.md:221 | skills\standard\speceverything-spec-standards\SKILL.md | 6 | OK |
-| README.md:223 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
-| README.md:224 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
-| README.md:225 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.1 | OK |
-| README.md:225 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.2 | OK |
-| README.md:228 | skills\feature\speceverything-feature-commit-push\SKILL.md | 3 | OK |
-| README.md:228 | skills\feature\speceverything-feature-commit-push\SKILL.md | 5 | OK |
-| README.md:229 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 4 | OK |
-| README.md:231 | skills\feature\speceverything-feature-summary\SKILL.md | 7 | OK |
-| README.md:233 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
+| README.md:112 | (runtime doc) | 3 | RUNTIME-DOC |
+| README.md:115 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
+| README.md:240 | skills\standard\speceverything-spec-standards\SKILL.md | 1 | OK |
+| README.md:240 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
+| README.md:241 | skills\standard\speceverything-spec-standards\SKILL.md | 3 | OK |
+| README.md:241 | skills\standard\speceverything-spec-standards\SKILL.md | 6 | OK |
+| README.md:243 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
+| README.md:244 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
+| README.md:245 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.1 | OK |
+| README.md:245 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.2 | OK |
+| README.md:248 | skills\feature\speceverything-feature-commit-push\SKILL.md | 3 | OK |
+| README.md:248 | skills\feature\speceverything-feature-commit-push\SKILL.md | 5 | OK |
+| README.md:249 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 4 | OK |
+| README.md:251 | skills\feature\speceverything-feature-summary\SKILL.md | 7 | OK |
+| README.md:253 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
 | mudules\speceverything-mysql-usage\references\directory-tree.md:48 | skills\feature\speceverything-feature-summary\SKILL.md | 2 | OK |
 | mudules\speceverything-wpf-usage\references\04-performance-and-leaks.md:48 | mudules\speceverything-wpf-usage\references\04-performance-and-leaks.md | 5 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:27 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
@@ -202,7 +202,7 @@ Index statuses unknown: 0
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 72 (non-conventional: 0)
+Commit subjects checked: 73 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|
