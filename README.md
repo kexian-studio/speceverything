@@ -1,5 +1,7 @@
 ﻿# SpecEverything V2.0
 
+**中文** | [English](README.en.md)
+
 规格驱动的 AI 协作工作区。核心理念：**每一个结论都有可核对的证据，每一步交付都可追溯、可复现**。
 
 ## 这套 skill 的特点与优势
@@ -101,6 +103,7 @@
 D:\Src\SpecEverything\
 │
 ├── README.md                        # 本文件：工作区总览
+├── README.en.md                     # 英文版工作区总览
 │
 ├── specs/                           # 规格体系（唯一事实源）
 │  ├── PROJECT-CONTEXT.md           #   项目上下文强制协议（每个 skill 必读）

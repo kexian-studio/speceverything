@@ -1,0 +1,269 @@
+# SpecEverything V2.0
+
+**English** | [中文](README.md)
+
+A spec-driven AI collaboration workspace. Core philosophy: **every conclusion has verifiable evidence, and every delivery step is traceable and reproducible**.
+
+## Key Features & Advantages
+
+### 1. Single Owner per Stage — Stay on Track
+
+A single feature spans ten stages (Requirements → Design → Tech Design → Task Planning → TDD → Code Review → Acceptance → Release → Retrospective → Commit & Push). Each stage has **only one lead skill**, which exclusively defines the deliverables and quality gates for that step. Cross-cutting disciplines (numbering / directory layout / naming) are owned by a single source of truth that wins on any conflict. Third-party workflow tools participate only under constraints (intermediate artifacts only; never replacing required deliverables) — **so AI never does the wrong thing in the wrong stage**.
+
+### 2. Continuous Flow by Default — No Need to Keep Saying "Continue"
+
+Transitions between stages have **no pacing gates** — once a skill finishes, it reports and proceeds immediately, reserving human involvement for moments that genuinely require judgment (design sign-off, acceptance verdict, architectural/plan-level rulings). A full end-to-end delivery requires only 3 human checkpoints instead of 10.
+
+### 3. 10-Section Mechanical Gates — Every Rule Has a Falsifiable Check
+
+| Check | What It Blocks |
+|---|---|
+| §1 Reference Integrity | Broken cross-skill references |
+| §2 Template Existence | References to non-existent document templates |
+| §3 Path Conventions | Singular `spec` (missing trailing `s` directory prefix) slipping in |
+| §4 Budget Gate | Uncontrolled bloat in the SKILL library |
+| §5 `mudules` Directory Tree | Missing required files in the tech best-practices library |
+| §6 Duplicate Definition Check | The same normative sentence written in two files (drift waiting to happen) |
+| §7 CJK Script Encoding | PowerShell 5.1 silently corrupting CJK string literals |
+| §8 Index Status Enum | Status names outside the allowed set |
+| §9 Commit Message Format | Non-Conventional Commits |
+| §10 Agent Skills Compliance | Frontmatter fields / `name` / `description` violating the open standard |
+
+Everything is deterministic — anyone re-running the audit gets the exact same result. **The audit itself is verified by mutation testing** (all 11 injected defects caught).
+
+### 4. Ticket-Based Numbering — Collision-Free Parallel Sessions
+
+IDs are not assigned by "checking a snapshot and taking max + 1" (race-prone), but by **claiming a number from a registry**: `git fetch` → register in `specs/编号登记册.md` → push immediately to `origin/develop` → a successful push grants ownership. Two sessions claiming at the same time? The second pusher bumps to the next available number — no conflicts, no overwrites.
+
+### 5. Release Mutual Exclusion — Parallel Sessions Never Clobber Each Other
+
+Three pre-flight checks before releasing (branch consistency / server previous value / release lock). If any check fails, stop and report immediately — preventing two parallel sessions from stepping on each other on a shared swap channel.
+
+### 6. Provenance or Delete — No Aspirational Rules
+
+Every rule must be backed by either a **real failure incident** (git ledger, mistake log, delivery trace) or a **falsifiable gate** (mechanical check, diagnostic probe). Any clause backed by neither is deleted — enforcement density is 64/64 = 100%, with zero pending items.
+
+### 7. Agent Skills Open Standard — Plug-and-Play Across Tools
+
+- 23 first-party skills live under the standard discovery path `.agents/skills/` (directory junctions pointing to the git source, so edits in the repo take effect globally right away)
+- 11 third-party UI skill packages (`ibelick/ui-skills`, MIT) vendored into the repo and distributed on clone
+- Any tool scanning the open standard (Claude Code / Codex / Cursor / OpenCode…) can discover and autonomously invoke them by description
+
+### 8. Mistake Log with Teeth — The Same Issue Never Happens a Third Time
+
+Every entry in the mistake log distills **verifiable preventive measures** (default rules, mechanical checks, audit gates), not just one-off incident notes. Already mechanized traps: the three PowerShell 5.1 encoding pitfalls (BOM / stderr / console decoding), volatile generated fields, and row/column list name shadowing — all caught by dedicated audit sections.
+
+### 9. Token Economics — Always-On Cost Accounted For
+
+- Registry layer (23 descriptions) + protocol layer + vendored catalog ≈ 4,800 tokens/turn always-on
+- All skill bodies load on demand (progressive disclosure), with a maximum single-trigger cost of 4,539 tokens
+- Estimation formula calibrated against empirical measurements: underestimate factor 1.298 (multiply estimates by ×1.3 for actuals)
+
+### 10. Locatable Sessions — Title as Address After Claiming a Number
+
+Immediately after claiming an ID, update the session title to `ID-Name-Date` (via `session.rename` in OpenCode), making it easy to spot at a glance in the sidebar which feature, change request, and date each parallel session is working on.
+
+### How It Differs from Common AI Coding Workflows
+
+| Common Workflow | SpecEverything |
+|---|---|
+| AI jumps straight to code and backfills docs later | Requirements AC → Design sign-off → Tech design → Code |
+| Finishes coding and says "Done" | Deliverables persisted across all 10 stages, dual-track evidence (disk + chat display), per-AC acceptance evidence |
+| Changes made ad hoc | Feature changes use `CR` IDs; spec deviations use `BUG` IDs — never mixed |
+| Gates rely on willpower | 10-section mechanical audit + mutation self-test + 24 Pester tests, reproducible by anyone in one command |
+| "I'll be careful next time" | Mistake log with verifiable preventive measures, mechanically enforced by audit gates |
+| Requirements, plans, and code scattered everywhere | One spec directory per feature; IDs, statuses, and docs all tracked in the index |
+| Human has to say "continue" at every step | Continuous flow by default; pauses only at irreplaceable human checkpoints |
+
+#### 0→1 Projects: Spec-Driven vs. Ad-Hoc
+
+The real difference isn't whether you *can* build something, but **whether the project spirals out of control by its 5th–10th feature**:
+
+- **Without spec-driven development (Prompt-to-Code / Vibe Coding) = Fast start, slow later**: Prototyping in the first 1–2 days is blazingly fast, but across multiple sessions AI loses early architecture and domain boundaries — fixing A breaks B, interfaces drift, wheels get reinvented; hidden rework token costs pile up, and the human is forced to act as "walking context + full-time babysitter".
+- **With spec-driven development (SpecEverything) = Slower start, fast later**: Upfront investment is higher (product overview, tech stack, architecture, and ACs), but every new session restores full context in seconds from `specs/` on disk, marginal complexity stays flat, rework stays low, and the human moves up from "watching code details" to "product and architecture decision-maker".
+
+| Dimension | Without Spec-Driven | With Spec-Driven |
+|---|---|---|
+| **Requirement Clarity** | Scattered across chat history; AI guesses edge cases, leading to post-build rework | Write ACs first (GWT + edge/error cases) to surface ambiguity before coding |
+| **Architectural Consistency** | Every new session improvises, tending toward a patchwork codebase | Global `架构.md` + `技术栈.md` + upfront tech design constraints |
+| **Cross-Session / Team Handoff** | Switching windows or people causes amnesia; context must be re-fed repeatedly | `specs/` + `features/index.md` act as persistent memory — resume anytime |
+| **Token Ledger** | Cheap per prompt, expensive in mid/late-stage churn and rewrites | Explicit upfront doc cost in exchange for low rework and predictable long-term cost |
+
+#### Applicability & Recommended Pace
+
+- **Great fit for full spec-driven flow**: Long-lived products, complex core domains, multi-session / multi-person parallel work, and projects requiring regression safety and traceability.
+- **Not a fit for heavy spec-driven flow**: One-off scripts or half-day throwaway MVPs / Demos (running all 10 stages before validating direction is over-investment).
+- **Recommended 0→1 pace**: Use lightweight prototyping during the **0→0.1 exploration phase** to validate direction; once committed to long-term evolution, switch to spec-driven at **0.1→1** to lock down architecture, index, and ACs.
+
+## Directory Structure
+
+> The tree below shows the **full post-execution state**: under `specs/` and `docs/`, all documents other than `PROJECT-CONTEXT.md` and `GUARDRAILS.md` are generated by stage skills during actual delivery. The first feature **F001 (Audit Mutation Testing) completed end-to-end delivery on 2026-11-27** (evidence: `specs/features/F001-审计变异测试-20261127/交付记录.md`); remaining sample paths in the tree illustrate the structure populated as subsequent features are delivered.
+
+```text
+D:\Src\SpecEverything\
+│
+├── README.md                        # Chinese overview
+├── README.en.md                     # This file: English workspace overview
+│
+├── specs/                           # Spec system (single source of truth)
+│  ├── PROJECT-CONTEXT.md           #   Mandatory project context protocol (required reading for every skill)
+│  ├── GUARDRAILS.md                #   Boundary guardrails: stage interception rules & scripts
+│  ├── 产品概述.md                  #   Product vision / users / scenarios (project stage output)
+│  ├── 技术栈.md                    #   Tech stack selection decisions
+│  ├── 项目结构.md                  #   Module boundaries & dependency directions
+│  ├── 开发路线图.md                #   Development sequence & milestones
+│  ├── 开发规范.md                  #   Coding standards + AI collaboration protocol (§3 includes mistake log)
+│  ├── 错题本.md                    #   Defect log: symptom / root cause / fix / verifiable prevention
+│  ├── design/
+│  │  └── 架构.md                  #   Global architecture diagram (Mermaid: module roles + dependencies, spec-standards §9)
+│  └── features/
+│      ├── index.md                 #   Feature index: ID / Name / Status (Planning → … → Done)
+│      ├── F001-实时题包-20261120/  #   One directory per feature (monotonic, non-reused IDs)
+│      │  ├── 需求说明.md          #     Main spec: AC-XXX (GWT, 3 scenario categories)
+│      │  ├── UI设计图/            #     Hi-fi prototype + region annotation map (feature-hifi-design)
+│      │  ├── 技术方案.md          #     Approach + architecture + data flow + API/DB (tech-design)
+│      │  ├── 任务规划.md          #     Task-XX vertical slices + verification + reflection blocks
+│      │  ├── 变更任务_CR-001-XX.md#     Change request record (feature-evolution)
+│      │  ├── 编码复核.md          #     3-dimension code review conclusions (feature-code-review)
+│      │  ├── 验收截图/            #     F001-AC003-移动端选中状态.png (blackbox-test)
+│      │  ├── 过程复盘.md          #     Efficiency loss analysis + closed-loop improvements (feature-summary)
+│      │  └── 交付记录.md          #     Commit hashes / release log / seed data evaluation
+│      └── F002-…
+│
+├── docs/
+│  ├── 初始化记录.md                #   Project initialization record (project-initialization)
+│  └── 开发记录/
+│      └── F001-实时题包-20261120/  #   One directory per feature (same name as specs/features dir)
+│          ├── F001_阶段1_完成报告.md    #   Phase completion report (feature-implementation)
+│          ├── F001_阶段2_完成报告.md
+│          └── 交接-YYYYMMDD-F001清完.md #   Session handoff document (feature-summary)
+│
+├── skills/                          # Skill library (see Skills Overview below)
+│  ├── standard/
+│  │  └── speceverything-spec-standards/          #   Single source of truth for spec creation standards
+│  │      └── SKILL.md
+│  ├── speceverything-bugfix-workflow/
+│  │  ├── SKILL.md                 #   Bugfix: root-cause decision order, minimal diff, no silent fallbacks
+│  │  └── assets/
+│  │      └── bugfix-report-template.md
+│  ├── feature/                     #   Feature-level: stage executors across a feature's lifecycle
+│  │  ├── speceverything-feature-requirements-clarification/  # ① Requirements dialogue & ACs
+│  │  ├── speceverything-feature-hifi-design/                 # ② Hi-fi UI design (prototype + annotation map)
+│  │  ├── speceverything-feature-tech-design/                 # ③ Tech design (3 core elements + global arch sync)
+│  │  ├── speceverything-feature-task-planning/               # ④ Task breakdown (vertical slices)
+│  │  ├── speceverything-feature-implementation/              # ⑤ TDD implementation (7-question reflection block)
+│  │  ├── speceverything-feature-code-review/                 # ⑥ Code review (over-engineering / arch / standards)
+│  │  ├── speceverything-feature-blackbox-test/               # ⑦ Real-user simulation acceptance (dual-track evidence)
+│  │  ├── speceverything-feature-release-deploy/              # ⑧ Merge + release (single source for worktree model)
+│  │  ├── speceverything-feature-summary/                     # ⑨ Retrospective & closure (2 templates included)
+│  │  ├── speceverything-feature-commit-push/                 # ⑩ Commit & push (final stage)
+│  │  └── speceverything-feature-evolution/                   # Change request workflow (CR-XXX)
+│  └── project/                     #   Project-level: bootstrap & technical governance
+│      ├── speceverything-project-requirements-clarification/  # Project kickoff requirements clarification
+│      ├── speceverything-project-product-overview/            # Product overview
+│      ├── speceverything-project-tech-stack/                  # Tech stack selection
+│      ├── speceverything-project-structure/                   # Directory structure (also establishes global arch)
+│      ├── speceverything-project-roadmap-planning/            # Development roadmap
+│      ├── speceverything-project-dev-standards/               # Dev standards (AI collaboration protocol)
+│      └── speceverything-project-initialization/              # Project initialization executor
+│
+├── mudules/                         # Tech best-practices library (see mudules/README.md)
+│  └── <tech>-usage/                #   SKILL.md + references/ (must include *directory-tree*.md)
+│      └── references/
+│
+└── tools/                           # Mechanical gates & reusable assets: skill-audit.ps1 (10-section audit) · skill-mutate.ps1 (mutation self-test) · tests/ (24 tests + golden anchors) · measure-tokens.py (token calibration) · ledgers & audit evidence; run audit before committing skill changes
+└── .agents/                         # Dual-layer skills/: 23 local directory junctions pointing to repo sources (not committed) + 12 vendored third-party skill packages (11 UI + diagram-design for arch/flowcharts, **committed**, provenance/SHA/license in .agents/skills/VENDORED.md, distributed on clone to all standard-compliant tools); worktrees/ = temporary agent workspaces (gitignored)
+```
+
+## Delivery Workflow (Full Feature Lifecycle)
+
+```text
+① Requirements → ② Hi-Fi UI Design → ③ Tech Design → ④ Task Planning → ⑤ Implementation (TDD) → ⑥ Code Review → ⑦ Black-Box Acceptance
+→ ⑧ Merge + Release (merge worktree into develop, then release develop)
+→ ⑨ Retrospective & Closure (seed data evaluation → process retrospective → knowledge capture → session handoff)
+→ ⑩ Commit & Push (commit remaining changes, push, clean up worktree)
+```
+
+Each stage is executed by one feature skill; cross-cutting disciplines (spec directory & index, worktree model, acceptance evidence, closure gates) are owned by their respective single-source-of-truth skills.
+
+Upon completing a stage, the skill reports the next stage (ID + name) and **proceeds directly** — gates block **scope jumps** (doing the wrong thing in the wrong stage), not **pacing** (waiting for a nudge at every step). The user can say "stop" at any time to pause.
+
+**Continuous flow by default.** The workflow pauses for human confirmation only at these irreplaceable checkpoints:
+- ② **Design Sign-off** — user approval required before entering tech design (`hifi-design` gate)
+- ⑦ **Acceptance Verdict** — user confirmation required before merge & release (`blackbox-test` gate)
+- **C2 plan-level issues / C3 spec-behavior mismatches** found during review — requires user routing decision
+- **Multiple viable options with trade-offs** affecting core behavior in ③④⑥ — state recommendation and continue; pause only if the user objects
+- The user explicitly says "stop"
+
+All other stage transitions have **no pacing gates** — once a skill finishes, it reports and moves forward, keeping human attention on decisions that truly matter.
+
+**Design Principle (Three-Layer Ownership)**: Each development stage is **led** by one dedicated skill — the sole executor and deliverable owner for that step; cross-cutting disciplines are held by their single-source-of-truth skill (see table below; it wins on conflict); third-party workflow tools (such as vendored `ui-skills` or `diagram-design`) only **participate** under constraints (always intermediate artifacts — see `hifi-design` deliverables and `tech-design` diagramming sections) and never alter ownership, mandatory deliverables, or sign-off gates.
+
+**Routing for Non-UI Features**: Stage ② (`hifi-design`) is gated by its registry description ("when requirements involve UI, screens, pages, interactions, prototypes, or mockups") — pure CLI/backend features skip ②, log the skip rationale in the session, and verify the routing basis during ⑨ Retrospective (origin: discovered during F001 pilot delivery where the linear README flow lacked a skip path).
+
+## Skills Overview
+
+### Feature-Level (`skills/feature/`)
+
+| Skill | Responsibility | Key Clauses |
+|---|---|---|
+| `speceverything-feature-requirements-clarification` | Requirements dialogue & AC authoring | Numbered ACs + Given-When-Then; spec dir `specs/features/XXX-Name-YYYYMMDD/` & `index.md` status; ID mentions must include "ID + Name". |
+| `speceverything-feature-hifi-design` | Hi-fi UI design | Design precedes tech design; interactive prototype & region annotation map rendered directly in chat; requires user sign-off to proceed. |
+| `speceverything-feature-tech-design` | Tech design (approach / architecture / data flow) | Every AC must be mapped in the design (`→ AC-XXX` traceability). |
+| `speceverything-feature-task-planning` | Task breakdown | Vertical slices; every AC traced to at least one task. |
+| `speceverything-feature-implementation` | TDD implementation | No production code without a failing test; 7-question reflection block per task; separate business/test commits; never overturn tech design. |
+| `speceverything-feature-code-review` | Code review (quality gate before black-box acceptance) | 3 dimensions: over-engineering audit / architecture compliance / standards compliance; C1 fix inline, C2 return to tech design, C3 route to `bugfix-workflow`; blocks acceptance until passed. |
+| `speceverything-feature-blackbox-test` | Real-user simulation acceptance | Exercise real entry points per AC; dual-track screenshots (saved to disk + rendered in chat) are mandatory; covers multi-viewport, mobile flows, and tiers. |
+| `speceverything-feature-evolution` | Requirement changes | Changes follow `CR` numbering; behavior deviating from spec goes to `bugfix-workflow` — never conflated. |
+| `speceverything-feature-release-deploy` | Worktree branch model + release | One worktree per feature (incl. cleanup & per-feature DB isolation, single source of truth); production releases from `main` only; release log required before declaring done. |
+| `speceverything-feature-commit-push` | Commit & push (final stage after retrospective) | Diff audit + secret scan; separate business/test commits (single source of truth); **second merge into `develop`** after closure commits before removing worktree; verify remote after push; only then declare delivery complete. |
+| `speceverything-feature-summary` | Retrospective & knowledge capture (closure) | Seed data evaluation → process retrospective → knowledge capture → session handoff; all 4 steps required before marking delivery complete. |
+
+### Project-Level (`skills/project/`)
+
+| Skill | Responsibility |
+|---|---|
+| `speceverything-project-requirements-clarification` | Project kickoff requirements clarification |
+| `speceverything-project-product-overview` | Product overview document |
+| `speceverything-project-tech-stack` | Tech stack selection |
+| `speceverything-project-structure` | Directory structure design |
+| `speceverything-project-roadmap-planning` | Development roadmap |
+| `speceverything-project-dev-standards` | Dev standards (incl. AI collaboration protocol & mistake log) |
+| `speceverything-project-initialization` | Project initialization executor |
+
+### Others
+
+- **`speceverything-spec-standards`**: Single source of truth for spec creation standards — spec directory `specs/features/XXX-Name-YYYYMMDD/`, stage document naming, `index.md` statuses, numbering system, and ID communication rules.
+- **`speceverything-bugfix-workflow`**: Root-cause decision order, minimal diff, no silent fallbacks without a root cause (log as "Pending Investigation" in the mistake log).
+
+## Single Source of Truth for Cross-Cutting Disciplines
+
+| Discipline | Defined In |
+|---|---|
+| Spec directory structure & stage document naming | `speceverything-spec-standards` §1–§2 |
+| Index statuses, numbering system & ID communication rules | `speceverything-spec-standards` §3–§6 |
+| AC quality standards (IDs / GWT / 3 scenario categories) | `speceverything-feature-requirements-clarification` |
+| Worktree branch model & naming | `speceverything-feature-release-deploy` §2 |
+| Dev log directory (`docs/开发记录`: one directory per feature) | `speceverything-spec-standards` §10 |
+| Worktree lifecycle & per-feature database isolation | `speceverything-feature-release-deploy` §2.1 / §2.2 |
+| TDD iron law, regression scope & task reflection blocks | `speceverything-feature-implementation` |
+| Code review 3 dimensions & disposition routing (C1/C2/C3) | `speceverything-feature-code-review` |
+| Commit discipline (separate business/test commits) & push verification | `speceverything-feature-commit-push` §3–§5 |
+| Acceptance evidence discipline (dual-track: disk + chat display) | `speceverything-feature-blackbox-test` §4 |
+| Seed data evaluation, retrospective, session handoff & closure gates | `speceverything-feature-summary` |
+| Mistake log entry format | `speceverything-feature-summary` §7 |
+| Stage boundaries & scope-jump interception | `specs/GUARDRAILS.md` + each skill's boundary declaration |
+| Global architecture asset (`specs/design/架构.md`) & sync duty | `speceverything-spec-standards` §9 + `speceverything-feature-tech-design` global arch sync clause |
+| Mandatory project context reading | `specs/PROJECT-CONTEXT.md` |
+| Tech best-practices lookup (`mudules/*-usage`, fallback to official docs) | `speceverything-feature-tech-design` preconditions · tech practices lookup |
+
+## Key Conventions
+
+- **ID Communication**: Always include the name alongside any `F00X` / `CR-XXX` / `BUG-XXX` / `Task-XX` / `AC-XXX` reference.
+- **Ticket-Based Numbering**: Picking an ID = claiming it — add a row to `specs/编号登记册.md` and **immediately commit and push** to `origin/develop`; a successful push grants ownership. Always `git fetch` first and treat the registry as authoritative (see `spec-standards` §4.2). Update the session title to `ID-Name-Date` immediately after claiming.
+- **Continuous Flow by Default**: No pacing gates between stages — skills report and proceed upon completion; pause only at ② design sign-off, ⑦ acceptance verdict, C2/C3 routing points, or when the user says "stop".
+- **Release Mutual Exclusion**: Check branch consistency / server previous value / release lock in order before releasing; stop and report if any check fails (`speceverything-feature-release-deploy` §2.3).
+- **Dual-Track Evidence**: Acceptance screenshots must both be saved to `验收截图/` in the spec directory and rendered immediately in the chat for the user to inspect.
+- **Closure Gate**: Never declare "delivery fully complete" until seed data evaluation, retrospective, and handoff docs are finished; force-delete workarounds are prohibited.
+- **Mistake Log**: `specs/错题本.md` is **append-only at the bottom** (never insert at the top); every entry must capture verifiable preventive measures, and any recurring issue must have a rule blocking it before a third occurrence.
+- **Scope Discipline (Ad-hoc)**: For single-shot tasks outside the pipeline — finish only what was asked, run minimal verification, log a brief summary, and list optional follow-ups for the user to choose rather than proceeding automatically (`specs/GUARDRAILS.md`, Section 1.1).
