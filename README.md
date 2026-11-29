@@ -1,4 +1,4 @@
-﻿# SpecEverything V1.0
+﻿# SpecEverything V2.0
 
 规格驱动的 AI 协作工作区。核心理念：**每一个结论都有可核对的证据，每一步交付都可追溯、可复现**。
 
