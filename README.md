@@ -127,16 +127,13 @@ D:\Src\SpecEverything\
 │      │  ├── 编码复核.md            #     代码复核三维度结论（feature-code-review）
 │      │  ├── 验收截图/            #     F001-AC003-移动端选中状态.png（blackbox-test）
 │      │  ├── 过程复盘.md          #     效率损失排查 + 改进闭环（feature-summary）
+│      │  ├── F001_实现阶段_完成报告.md #     阶段完成报告（feature-implementation）
+│      │  ├── 交接-YYYYMMDD-F001清完.md #     会话交接文档（feature-summary）
 │      │  └── 交付记录.md          #     提交哈希/发布记录/种子评估结论
 │      └── F002-…
 │
 ├── docs/
-│  ├── 初始化记录.md              #   项目初始化记录（project-initialization）
-│  └── 开发记录/
-│      └── F001-实时题包-20261120/  #   一需求一目录（与 specs/features 目录同名）
-│          ├── F001_阶段1_完成报告.md    #   阶段完成报告（feature-implementation）
-│          ├── F001_阶段2_完成报告.md
-│          └── 交接-YYYYMMDD-F001清完.md          #   会话交接文档（feature-summary）
+│  └── 初始化记录.md              #   项目初始化记录（project-initialization）
 │
 ├── skills/                          # Skill 库（本文档 §Skill 一览）
 │  ├── standard/
@@ -244,7 +241,7 @@ D:\Src\SpecEverything\
 | 索引状态与编号体系、编号交流规则 | speceverything-spec-standards §3–§6 |
 | AC 质量标准（编号/GWT/三类场景） | speceverything-feature-requirements-clarification |
 | worktree 分支模型与命名 | speceverything-feature-release-deploy §2 |
-| 开发记录目录（docs/开发记录：一需求一目录） | speceverything-spec-standards §10 |
+| 阶段完成报告与交接文档落位（需求目录内） | speceverything-spec-standards §2 |
 | worktree 生命周期与需求数据库隔离 | speceverything-feature-release-deploy §2.1 / §2.2 |
 | TDD 铁律、回归口径、任务反省块 | speceverything-feature-implementation |
 | 代码复核三维度与处置路由（C1/C2/C3） | speceverything-feature-code-review |

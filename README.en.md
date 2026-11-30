@@ -127,16 +127,13 @@ D:\Src\SpecEverything\
 │      │  ├── 编码复核.md          #     3-dimension code review conclusions (feature-code-review)
 │      │  ├── 验收截图/            #     F001-AC003-移动端选中状态.png (blackbox-test)
 │      │  ├── 过程复盘.md          #     Efficiency loss analysis + closed-loop improvements (feature-summary)
+│      │  ├── F001_实现阶段_完成报告.md #     Phase completion report (feature-implementation)
+│      │  ├── 交接-YYYYMMDD-F001清完.md #     Session handoff document (feature-summary)
 │      │  └── 交付记录.md          #     Commit hashes / release log / seed data evaluation
 │      └── F002-…
 │
 ├── docs/
-│  ├── 初始化记录.md                #   Project initialization record (project-initialization)
-│  └── 开发记录/
-│      └── F001-实时题包-20261120/  #   One directory per feature (same name as specs/features dir)
-│          ├── F001_阶段1_完成报告.md    #   Phase completion report (feature-implementation)
-│          ├── F001_阶段2_完成报告.md
-│          └── 交接-YYYYMMDD-F001清完.md #   Session handoff document (feature-summary)
+│  └── 初始化记录.md                #   Project initialization record (project-initialization)
 │
 ├── skills/                          # Skill library (see Skills Overview below)
 │  ├── standard/
@@ -244,7 +241,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Index statuses, numbering system & ID communication rules | `speceverything-spec-standards` §3–§6 |
 | AC quality standards (IDs / GWT / 3 scenario categories) | `speceverything-feature-requirements-clarification` |
 | Worktree branch model & naming | `speceverything-feature-release-deploy` §2 |
-| Dev log directory (`docs/开发记录`: one directory per feature) | `speceverything-spec-standards` §10 |
+| Phase completion & handoff docs (inside feature spec dir) | `speceverything-spec-standards` §2 |
 | Worktree lifecycle & per-feature database isolation | `speceverything-feature-release-deploy` §2.1 / §2.2 |
 | TDD iron law, regression scope & task reflection blocks | `speceverything-feature-implementation` |
 | Code review 3 dimensions & disposition routing (C1/C2/C3) | `speceverything-feature-code-review` |

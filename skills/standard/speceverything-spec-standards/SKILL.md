@@ -24,16 +24,19 @@ description: "规格创建规范（specs/ 体系与命名体系的唯一定义�
 | `编码复核.md` | speceverything-feature-code-review |
 | `验收截图/` | speceverything-feature-blackbox-test |
 | `过程复盘.md` | speceverything-feature-summary |
+| `代码路径.md` | speceverything-feature-summary |
+| `<需求编号>_<阶段>_完成报告.md`（可多份） | speceverything-feature-implementation |
+| `交接-<YYYYMMDD>-<需求编号>清完.md` | speceverything-feature-summary |
 | `测试用例.md` | speceverything-feature-blackbox-test |
 | `交付记录.md` | summary（种子评估）→ release-deploy（发布记录）→ commit-push（提交哈希与清理结果） |
 | `specs/features/index.md` | 所有产出方（新建或状态变更时同步） |
 
-禁止扁平命名（如 `specs/features/{功能名}_技术方案.md`）——同需求的所有文档必须聚在其规格目录内。
+禁止扁平命名（如 `specs/features/{功能名}_技术方案.md`）——同需求的所有文档必须聚在其规格目录内。需求的工作全部结束（feature-commit-push 完成落库）后，目录内容随之归档，不再追加。
 ## 3. 索引状态（index.md）
 至少区分：规划中、需求已确认、设计已确认、开发中、已实现/待验收、已完成、修复中、已取消。
 - 状态必须反映**真实证据**，不以代码存在代替验收完成。
 - 新建规格、状态变更、CR 登记时必须同步更新 `specs/features/index.md`。
-- **行结构**：固定五列 `编号 | 名称 | 目录 | 状态 | 摘要/涉及模块`（末尾列写一句话核心能力或涉及模块，供按需检索定位；过程详情一律以指针指向 `docs/开发记录/` 与变更任务文档——**禁止在行内追加长段过程叙述**）。巨型单行是多会话合并冲突的结构性根源（出处：2026-11-28 三次合并冲突全部因它）。
+- **行结构**：固定五列 `编号 | 名称 | 目录 | 状态 | 摘要/涉及模块`（末尾列写一句话核心能力或涉及模块，供按需检索定位；过程详情一律以指针指向需求目录内的完成报告/交接文档与变更任务文档——**禁止在行内追加长段过程叙述**）。巨型单行是多会话合并冲突的结构性根源（出处：2026-11-28 三次合并冲突全部因它）。
 - **状态由完成该阶段动作的 skill 推进**（与阶段产出落盘同一动作内更新），映射：①完成 → 需求已确认；③完成 → 设计已确认；⑤首个任务动工 → 开发中；⑥复核通过 → 已实现/待验收；⑦验收通过且⑧合并发布完成 → 已完成；bugfix-workflow 立案 → 修复中。
 ## 4. 编号体系
 
@@ -88,11 +91,7 @@ worktree/分支命名属于编号体系的延伸——所有命名必须能回�
 - 编号不复用；状态不虚报；索引不滞后。
 - 本规范与任何阶段 skill 冲突时，以本规范为准（本 skill 是唯一定义处）。
 ## 9. 全局架构资产（specs/design/架构.md）
-- **位置与形式**：`specs/design/架构.md`——全局系统架构图（Mermaid，分层/模块/数据流/外部依赖）。各模块一句话职责 + 模块间依赖方向说明。
+- **位置与形式**：`specs/design/架构.md`——全局系统架构图（Mermaid，分层/模块/数据流/外部依赖）。各模块一句话职责 + 模块间依赖方向说明。同目录另有 `代码路径.md`（符号级调用链账本），由 speceverything-feature-summary §4.5 沉淀时维护，生命周期约束（重写不留历史、漂移即修）与架构图相同。
 - **初始建立**：项目初始化（project-structure 完成目录结构后）建立；若项目已存在但从未建立，在**下一次技术设计**时由 speceverything-feature-tech-design 顺带建立，不得再拖延。
 - **同步义务**：任何需求的技术设计若改变全局结构（新增模块、新增外部依赖、数据流变化、模块职责变更），必须在同一设计内同步更新全局图，并在文末变更记录登记需求编号。
 - **漂移检查**：发现全局图与实际实现不符时，当场修图或修码（与 speceverything-feature-tech-design 的衔接条款一致），不允许"图是旧的"持续存在。
-## 10. 开发记录目录（docs/开发记录）
-- **一需求一目录**：`docs/开发记录/<需求目录名>/`，目录名与 `specs/features/` 下对应需求目录**完全同名**（`XXX-功能名称-YYYYMMDD`）。
-- 归入该目录的产物：阶段完成报告（feature-implementation）、交接文档（feature-summary）。
-- 该需求的工作全部结束（feature-commit-push 完成落库）后，目录内容随需求一并归档，不再追加散落在 `docs/开发记录/` 根层的文件。
