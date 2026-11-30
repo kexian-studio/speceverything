@@ -118,7 +118,7 @@ D:\Src\SpecEverything\
 │  │  └── 架构.md                  #   Global architecture diagram (Mermaid: module roles + dependencies, spec-standards §9)
 │  └── features/
 │      ├── index.md                 #   Feature index: ID / Name / Status (Planning → … → Done)
-│      ├── F001-实时题包-20261120/  #   One directory per feature (monotonic, non-reused IDs)
+│      ├── F001-某功能-20261120/  #   One directory per feature (monotonic, non-reused IDs)
 │      │  ├── 需求说明.md          #     Main spec: AC-XXX (GWT, 3 scenario categories)
 │      │  ├── UI设计图/            #     Hi-fi prototype + region annotation map (feature-hifi-design)
 │      │  ├── 技术方案.md          #     Approach + architecture + data flow + API/DB (tech-design)

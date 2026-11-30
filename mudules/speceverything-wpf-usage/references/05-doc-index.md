@@ -58,5 +58,5 @@
 ## 生态工具
 
 - Snoop（视觉树/属性/路由实测）：https://github.com/snoopwpf/snoopwpf
-- AvalonDock（停靠布局，本项目采用其源码）：https://github.com/Dirkster99/AvalonDock
+- AvalonDock（停靠布局）：https://github.com/Dirkster99/AvalonDock
 - Microsoft.Xaml.Behaviors.Wpf（Interaction.Triggers）：https://github.com/microsoft/XamlBehaviorsWpf

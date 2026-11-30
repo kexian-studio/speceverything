@@ -48,7 +48,7 @@ public static class IssueDbContextModelCreatingExtensions
 ### 连接字符串与数据库（data/entity-framework-core/mysql.md 等）
 
 - 连接串在 `appsettings.json` 的 `ConnectionStrings:Default`；`AbpDbConnectionOptions`（多数据库：`ConfigureDatabases`/`ReplaceDbContext`）。
-- 各 DBMS 文档：`mysql.md`、`postgresql.md`、`sqlite.md`、`oracle*.md`、`other-dbms.md`；本项目 MySQL：Pomelo `MySql.EntityFrameworkCore`/`Pomelo` 集成按文档配置字符集/迁移。
+- 各 DBMS 文档：`mysql.md`、`postgresql.md`、`sqlite.md`、`oracle*.md`、`other-dbms.md`；MySQL：Pomelo `MySql.EntityFrameworkCore`/`Pomelo` 集成按文档配置字符集/迁移。
 
 ### 迁移（data/entity-framework-core/migrations.md）
 

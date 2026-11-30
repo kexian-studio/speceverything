@@ -1,6 +1,6 @@
 ﻿# Skill Library Mechanical Audit
 
-Verdict: **CLEAN** -- refs checked: 134 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
+Verdict: **CLEAN** -- refs checked: 135 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
 
 ## 1. Section reference check (skill name + SS number -> target heading exists)
 
@@ -112,6 +112,7 @@ Verdict: **CLEAN** -- refs checked: 134 (broken: 0), assets missing: 0, singular
 | skills\standard\speceverything-spec-standards\SKILL.md:54 | skills\standard\speceverything-spec-standards\SKILL.md | 4 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:64 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:94 | skills\feature\speceverything-feature-summary\SKILL.md | 4.5 | OK |
+| specs\GUARDRAILS.md:20 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.1 | OK |
 | specs\design\架构.md:3 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
 | specs\design\架构.md:56 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
 | specs\features\index.md:3 | skills\standard\speceverything-spec-standards\SKILL.md | 3 | OK |
@@ -173,16 +174,16 @@ Verdict: **CLEAN** -- refs checked: 134 (broken: 0), assets missing: 0, singular
 | skill | chars | cjk | ascii | ~tokens |
 |---|---|---|---|---|
 | speceverything-feature-summary | 6275 | 3748 | 1345 | 4085 |
-| speceverything-feature-implementation | 6266 | 3644 | 1445 | 4006 |
+| speceverything-feature-implementation | 6291 | 3672 | 1440 | 4032 |
 | speceverything-feature-release-deploy | 6498 | 3471 | 1971 | 3964 |
 | speceverything-feature-task-planning | 4118 | 2476 | 797 | 2676 |
 | speceverything-feature-code-review | 4566 | 2248 | 1615 | 2652 |
 | speceverything-feature-tech-design | 4110 | 2320 | 1023 | 2576 |
 | speceverything-abp-usage | 5640 | 1672 | 3061 | 2438 |
-| speceverything-spec-standards | 4797 | 1911 | 2080 | 2431 |
+| speceverything-spec-standards | 4789 | 1903 | 2080 | 2423 |
 | speceverything-project-dev-standards | 4306 | 1848 | 1517 | 2228 |
 | speceverything-wpf-usage | 4652 | 1456 | 2436 | 2065 |
-| speceverything-bugfix-workflow | 3206 | 1843 | 632 | 2001 |
+| speceverything-bugfix-workflow | 3230 | 1870 | 627 | 2027 |
 | speceverything-feature-blackbox-test | 2982 | 1756 | 661 | 1922 |
 | speceverything-feature-requirements-clarification | 3246 | 1676 | 894 | 1900 |
 | speceverything-feature-evolution | 2765 | 1546 | 717 | 1726 |
@@ -195,7 +196,7 @@ Verdict: **CLEAN** -- refs checked: 134 (broken: 0), assets missing: 0, singular
 | speceverything-project-tech-stack | 1553 | 573 | 641 | 734 |
 | speceverything-project-structure | 1644 | 510 | 837 | 720 |
 | speceverything-project-product-overview | 1320 | 578 | 481 | 699 |
-| **TOTAL (23 SKILL.md)** | **83872** | **39858** | | **46939** |
+| **TOTAL (23 SKILL.md)** | **83913** | **39905** | | **46983** |
 
 ## 5. mudules/*-usage directory-tree requirement
 
@@ -236,7 +237,7 @@ Index statuses unknown: 0
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 81 (non-conventional: 0)
+Commit subjects checked: 83 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|
