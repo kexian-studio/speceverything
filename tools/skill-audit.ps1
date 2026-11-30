@@ -200,7 +200,7 @@ if (Test-Path -LiteralPath $toolsDir) {
 #    (prose stays the sole definition; this copy exists so the check is self-describing):
 #      规划中 →[requirements-clarification 完成]→ 需求已确认 →[tech-design 完成]→ 设计已确认
 #      →[implementation 首个任务动工]→ 开发中 →[code-review 通过]→ 已实现/待验收
-#      →[blackbox-test 验收通过 + release-deploy 合并发布]→ 已完成
+#      →[blackbox-test 验收通过 + release-deploy 合并 develop]→ 已完成
 #      任意状态 +[bugfix-workflow 立案]→ 修复中；已取消 = 终态。
 #    Liveness (dead/unreachable states) needs multi-feature history to be decidable; today the gate
 #    mechanically validates enum membership per row, which is what caught the stale-status class.
