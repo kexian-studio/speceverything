@@ -35,9 +35,9 @@ Everything is deterministic — anyone re-running the audit gets the exact same 
 
 IDs are not assigned by "checking a snapshot and taking max + 1" (race-prone), but by **claiming a number from a registry**: `git fetch` → register in `specs/编号登记册.md` → push immediately to `origin/develop` → a successful push grants ownership. Two sessions claiming at the same time? The second pusher bumps to the next available number — no conflicts, no overwrites.
 
-### 5. Merge/Release Decoupling — No More Parallel Release Deadlocks
+### 5. One-Merge Model — No More Parallel Release Deadlocks
 
-Features merge and push to `develop` by default instead of forcing a full deploy per feature. Actual deployments run as **single-entry batch releases** (or via a single-concurrency CI/CD queue), with branch-consistency and live-version pre-flight checks as guardrails — eliminating multi-session lock contention and orphaned Git lock files.
+Each feature merges into `develop` exactly once (executed by ⑩ after closure commits are pushed; ⑧ only runs the pre-merge check). Releases are decoupled from the delivery flow as **out-of-pipeline standalone actions** — single-entry batch releases to the integration environment (or a single-concurrency CI/CD queue), production only from `main` on demand, with branch-consistency and live-version pre-flight checks as guardrails — eliminating multi-session lock contention and orphaned Git lock files.
 
 ### 6. Provenance or Delete — No Aspirational Rules
 
@@ -151,7 +151,7 @@ D:\Src\SpecEverything\
 │  │  ├── speceverything-feature-implementation/              # ⑤ TDD implementation (7-question reflection block)
 │  │  ├── speceverything-feature-code-review/                 # ⑥ Code review (over-engineering / arch / standards)
 │  │  ├── speceverything-feature-blackbox-test/               # ⑦ Real-user simulation acceptance (dual-track evidence)
-│  │  ├── speceverything-feature-release-deploy/              # ⑧ Merge + release (single source for worktree model)
+│  │  ├── speceverything-feature-release-deploy/              # ⑧ Pre-merge check + release (single source for worktree model)
 │  │  ├── speceverything-feature-summary/                     # ⑨ Retrospective & closure (2 templates included)
 │  │  ├── speceverything-feature-commit-push/                 # ⑩ Commit & push (final stage)
 │  │  └── speceverything-feature-evolution/                   # Change request workflow (CR-XXX)
@@ -176,9 +176,9 @@ D:\Src\SpecEverything\
 
 ```text
 ① Requirements → ② Hi-Fi UI Design → ③ Tech Design → ④ Task Planning → ⑤ Implementation (TDD) → ⑥ Code Review → ⑦ Black-Box Acceptance
-→ ⑧ Merge & Integrate (merge worktree into develop; deployments run via single-entry batch release or CI queue)
+→ ⑧ Pre-merge check (acceptance passed, aligned with origin/develop — no merge; releases are out-of-pipeline standalone actions, not part of the flow)
 → ⑨ Retrospective & Closure (seed data evaluation → process retrospective → knowledge capture → session handoff)
-→ ⑩ Commit & Push (commit remaining changes, push, clean up worktree)
+→ ⑩ Commit & Push (commit remaining changes, push, single merge into develop, clean up worktree)
 ```
 
 Each stage is executed by one feature skill; cross-cutting disciplines (spec directory & index, worktree model, acceptance evidence, closure gates) are owned by their respective single-source-of-truth skills.
@@ -212,8 +212,8 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | `speceverything-feature-code-review` | Code review (quality gate before black-box acceptance) | 3 dimensions: over-engineering audit / architecture compliance / standards compliance; C1 fix inline, C2 return to tech design, C3 route to `bugfix-workflow`; blocks acceptance until passed. |
 | `speceverything-feature-blackbox-test` | Real-user simulation acceptance | Exercise real entry points per AC; dual-track screenshots (saved to disk + rendered in chat) are mandatory; covers multi-viewport, mobile flows, and tiers. |
 | `speceverything-feature-evolution` | Requirement changes | Changes follow `CR` numbering; behavior deviating from spec goes to `bugfix-workflow` — never conflated. |
-| `speceverything-feature-release-deploy` | Worktree branch model + merge & batch release | One worktree per feature (incl. cleanup & per-feature DB isolation, single source of truth); features merge to `develop` only by default, with single-entry batch releases (or CI queue); production from `main` only; release log required before declaring done. |
-| `speceverything-feature-commit-push` | Commit & push (final stage after retrospective) | Diff audit + secret scan; separate business/test commits (single source of truth); **second merge into `develop`** after closure commits before removing worktree; verify remote after push; only then declare delivery complete. |
+| `speceverything-feature-release-deploy` | Worktree branch model + pre-merge check & release | One worktree per feature (incl. cleanup & per-feature DB isolation, single source of truth); one-merge model: ⑧ runs pre-merge check only, ⑩ merges into `develop` exactly once; batch releases and production (from `main` only) are out-of-pipeline standalone actions on demand; release log required before declaring done. |
+| `speceverything-feature-commit-push` | Commit & push (final stage after retrospective) | Diff audit + secret scan; separate business/test commits (single source of truth); **single merge into `develop`** after closure commits before removing worktree; verify remote after push; only then declare delivery complete. |
 | `speceverything-feature-summary` | Retrospective & knowledge capture (closure) | Seed data evaluation → process retrospective → knowledge capture → session handoff; all 4 steps required before marking delivery complete. |
 
 ### Project-Level (`skills/project/`)
@@ -259,7 +259,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 - **ID Communication**: Always include the name alongside any `F00X` / `CR-XXX` / `BUG-XXX` / `Task-XX` / `AC-XXX` reference.
 - **Ticket-Based Numbering**: Picking an ID = claiming it — add a row to `specs/编号登记册.md` and **immediately commit and push** to `origin/develop`; a successful push grants ownership. Always `git fetch` first and treat the registry as authoritative (see `spec-standards` §4.2). Update the session title to `ID-Name-Date` immediately after claiming.
 - **Continuous Flow by Default**: No pacing gates between stages — skills report and proceed upon completion; pause only at ② design sign-off, ⑦ acceptance verdict, C2/C3 routing points, or when the user says "stop".
-- **Merge/Release Decoupling & Guardrails**: Features merge and push to `develop` by default; deployments run as single-entry batch releases or via a CI queue, with branch-consistency and live-version pre-flight checks instead of Git lock files (`speceverything-feature-release-deploy` §2.3).
+- **One-Merge Model & Release Guardrails**: Each feature merges into `develop` exactly once (executed by ⑩ after closure commits); releases are out-of-pipeline standalone actions — batch releases via single entry or a CI queue, production only from `main` on demand; branch-consistency and live-version pre-flight checks instead of Git lock files (`speceverything-feature-release-deploy` §2.3).
 - **Dual-Track Evidence**: Acceptance screenshots must both be saved to `验收截图/` in the spec directory and rendered immediately in the chat for the user to inspect.
 - **Closure Gate**: Never declare "delivery fully complete" until seed data evaluation, retrospective, and handoff docs are finished; force-delete workarounds are prohibited.
 - **Mistake Log**: `specs/错题本.md` is **append-only at the bottom** (never insert at the top); every entry must capture verifiable preventive measures, and any recurring issue must have a rule blocking it before a third occurrence.

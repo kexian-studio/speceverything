@@ -1,6 +1,6 @@
 ---
 name: "speceverything-feature-commit-push"
-description: "提交与推送（feature 交付流程的最末环节，feature-summary 收口之后）。当复盘、沉淀、交接完成后，需要把全流程遗留的未提交变更——规格修订、错题本、开发规范、skill 修订等文档，以及收口期间发现的代码修复——统一提交并推送时使用：核对变更清单、按业务/测试拆分提交、按规范书写提交信息、推送并核对远端状态。本环节完成后才可宣告该需求交付流程全部结束。禁止提交无关文件、禁止 force push、秘密不入库。"
+description: "提交与推送（feature 交付流程的最末环节，feature-summary 收口之后）。当复盘、沉淀、交接完成后，把全流程遗留的未提交变更——规格修订、错题本、开发规范、skill 修订等文档，以及收口期间发现的代码修复——统一提交并推送，随后**一次性合并需求分支到 `develop`**（本需求唯一一次合并，⑧ 不做合并），最后清理 worktree。本环节完成后才可宣告该需求交付流程全部结束。禁止提交无关文件、禁止 force push、秘密不入库。"
 ---
 
 # Role: 提交与推送守门员 (Commit & Push Gatekeeper)
@@ -8,9 +8,9 @@ description: "提交与推送（feature 交付流程的最末环节，feature-su
 > 本 skill 是 feature 交付流程的**最末环节**：在 speceverything-feature-summary 完成复盘、沉淀与交接评估之后，把全流程遗留的一切变更落库推送，之后才允许宣告该需求交付流程全部结束。核心信念：**提交是一次带检查点的交付——每个提交都可独立解释、可回溯，远端永远反映经过验证的状态。**
 
 ## 1. 时机与前置条件（不满足不提交）
-- **触发时机**：feature-release-deploy 完成合并并推送 `develop`（若用户显式触发了发布则含发布）、feature-summary 收口完成之后——把全流程遗留的未提交变更（规格修订、错题本、开发规范、skill 修订、交接文档及收口期间发现的代码修复）统一提交推送。
+- **触发时机**：feature-release-deploy 完成合并前检查（验收通过、对齐最新 `origin/develop`；⑧ 不做合并）、feature-summary 收口完成之后——把全流程遗留的未提交变更（规格修订、错题本、开发规范、skill 修订、交接文档及收口期间发现的代码修复）统一提交推送，随后执行需求分支到 `develop` 的一次性合并。
 - **前置检查**：
-  1. 开发、验收与合并 `develop` 均已完成，证据齐备（执行了发布的另须具备发布记录）。
+  1. 开发与验收均已完成，证据齐备，合并前检查已通过（执行了发布的另须具备发布记录）。
   2. `git status` 列出的未提交变更与收口阶段产物对应，无预期外文件。
   3. 当前仍在需求 worktree 的需求分支上（worktree 清理在本 skill 末尾执行，模板见 speceverything-feature-release-deploy §2）。
 
@@ -34,12 +34,13 @@ description: "提交与推送（feature 交付流程的最末环节，feature-su
 
 ## 4. 推送（强制核对）
 - worktree 未清理（默认时序）时推送需求分支：`git push -u origin <需求分支>`。
+- 合并 `develop` 后推送 `develop` 并核对：远端 `develop` 最新提交包含本次合并提交。
 - 推送后核对：`git status` 显示与远端同步、无领先/落后；远端分支存在且最新提交哈希与本地一致。
 - **禁止 force push**；推送被拒时先拉取分析分叉原因，逐项解决后重新核对，不绕过。
 
-## 4.1 worktree 清理（强制，本 skill 末尾执行）
+## 4.1 一次性合并 `develop` 与 worktree 清理（强制，本 skill 末尾执行）
 
-提交推送完成并核对通过后，**先将需求分支最终状态再次合并到 `develop`**（⑨ 收口文档与收口期修复在 ⑧ 合并之后才产生，无此步则 develop 缺失收口产物），然后按 speceverything-feature-release-deploy §2.1 的清理规则与检查清单删除该需求的 worktree。（出处：F001 试交付发现——收口产物经集成分支可达，否则只存在于需求分支。）
+提交推送完成并核对通过后，**将需求分支最终状态一次性合并到 `develop` 并推送**——这是本需求唯一一次合并（⑧ 只做检查不合并，出处：用户指令 2026-12-01「一次合并」；一次合并在全部收口产物落库之后，develop 不缺任何产物——F001 试交付发现），然后按 speceverything-feature-release-deploy §2.1 的清理规则与检查清单删除该需求的 worktree。
 
 1. 核对停止仅属于该 worktree 的进程，备份需保留的数据、凭据与日志。
 2. 确认无未提交文件后，普通 `git worktree remove` 移除并核对 `git worktree list`。
@@ -58,7 +59,7 @@ description: "提交与推送（feature 交付流程的最末环节，feature-su
 
 ## 6. 边界
 
-- **worktree 清理规则与检查清单**定义于 speceverything-feature-release-deploy §2.1，但默认时序是**由本 skill 在提交推送完成后执行删除**；本 skill 不做合并与发布动作。
+- **worktree 清理规则与检查清单**定义于 speceverything-feature-release-deploy §2.1；**需求分支到 `develop` 的一次性合并与 worktree 删除由本 skill 执行**；本 skill 不做发布动作（发布为管道外独立动作）。
 - 收口后发现的代码缺陷走 bugfix-workflow，修复后重新走本 skill 的检查与提交。
 - 不修改需求内容：推送前若发现规格与实现不一致，先走变更/修复流程再回来提交。
 - 本环节完成后，方可在最终响应中宣告"该需求交付流程全部结束"。
