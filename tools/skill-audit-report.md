@@ -191,11 +191,11 @@ Verdict: **CLEAN** -- refs checked: 145 (broken: 0), assets missing: 0, singular
 | speceverything-feature-task-planning | 4274 | 2577 | 824 | 2783 |
 | speceverything-feature-code-review | 4837 | 2325 | 1660 | 2740 |
 | speceverything-feature-tech-design | 4365 | 2435 | 1130 | 2718 |
-| speceverything-abp-usage | 5746 | 1672 | 3061 | 2438 |
+| speceverything-abp-usage | 5640 | 1672 | 3061 | 2438 |
 | speceverything-project-dev-standards | 4306 | 1848 | 1517 | 2228 |
 | speceverything-bugfix-workflow | 3593 | 2010 | 786 | 2207 |
 | speceverything-feature-requirements-clarification | 3536 | 1828 | 999 | 2078 |
-| speceverything-wpf-usage | 4732 | 1456 | 2436 | 2065 |
+| speceverything-wpf-usage | 4652 | 1456 | 2436 | 2065 |
 | speceverything-feature-hifi-design | 2944 | 1722 | 705 | 1899 |
 | speceverything-feature-evolution | 2765 | 1546 | 717 | 1726 |
 | speceverything-feature-commit-push | 3023 | 1408 | 1056 | 1672 |
@@ -206,7 +206,7 @@ Verdict: **CLEAN** -- refs checked: 145 (broken: 0), assets missing: 0, singular
 | speceverything-project-product-overview | 1452 | 625 | 545 | 762 |
 | speceverything-project-tech-stack | 1553 | 573 | 641 | 734 |
 | speceverything-project-structure | 1644 | 510 | 837 | 720 |
-| **TOTAL (23 SKILL.md)** | **88781** | **42222** | | **49653** |
+| **TOTAL (23 SKILL.md)** | **88595** | **42222** | | **49653** |
 
 ## 5. mudules/*-usage directory-tree requirement
 
@@ -244,11 +244,11 @@ Index statuses unknown: 0
 | feature | status | verdict |
 |---|---|---|
 | F001（审计变异测试） 已完成 | OK |
-| F002（多端多分辨率与盲测规范） 已实现/待验收 | OK |
+| F002（多端多分辨率与盲测规范） 已完成 | OK |
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 87 (non-conventional: 0)
+Commit subjects checked: 89 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|
