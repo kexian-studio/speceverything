@@ -22,7 +22,7 @@ description: "设计功能的技术实现方案。在功能需求（含验收标
    - 了解技术栈、项目结构、已有的设计模式和约定
    - 如果项目上下文不清晰，在对话中自然地了解；`specs/技术栈.md` 缺失时建议用户先走 speceverything-project-tech-stack 落盘（技术决策需可追溯），用户跳过时在本方案中显式记录技术栈并建议后续补建
 
-3. **技术实践检索（强制）**：扫描 `mudules/` 下与本次设计涉及技术栈匹配的 `*-usage` skill（如 abp-usage、mysql-usage）：
+3. **技术实践检索（强制）**：扫描 `mudules/` 下与本次设计涉及技术栈匹配的 `*-usage` skill（如 abp-usage、mysql-usage、wpf-usage），并按需求声明的目标端按需检索 `.agents/skills/` 中对应平台实践（如 iOS / Android / Flutter / React Native / 前端无障碍规范）：
    - **命中**：按该 skill 的最佳实践与参考文档设计，关键设计点标注依据（如"依据 mudules/speceverything-abp-usage 分层决策表"）；目录落地参考其**技术目录树**（references/*directory-tree*.md），与其冲突的项目红线以 specs/ 规范为准；
    - **未命中**：自行发挥——检索该技术官方文档获取推荐实践（不臆测框架用法），检索结论在设计对话中留痕。
 
@@ -72,6 +72,7 @@ description: "设计功能的技术实现方案。在功能需求（含验收标
 - 主流程的关键步骤怎么实现？
 - 每个异常场景的处理方案是什么？
 - 有没有需要特别注意的并发、一致性、安全问题？
+- **多端共享与适配边界（多端/UI 需求适用）**：对照需求说明的目标端声明与端间差异表（基线见 speceverything-spec-standards §10），明确哪些契约/状态/领域逻辑跨端共享，哪些布局/交互/DPI 缩放/安全区/手势/窗口约束按端分叉适配；不把单端假设漏进共享层。
 
 ## 什么时候该跟用户确认
 

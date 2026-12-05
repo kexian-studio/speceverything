@@ -32,6 +32,7 @@ description: "将需求转化为标准化的产品概述文档。在需求澄清
 1. 检查 `specs/` 目录是否存在，若不存在请自动创建。
 2. 读取 `assets/product-overview-template.md` 作为生成基准。
 3. 填好后保存为 `specs/产品概述.md`。
+4. 若项目涉及 UI 或多端形态，按 speceverything-spec-standards §10 同步建立初始 `specs/design/终端与分辨率基线.md`（明确目标端与 Tier 1 / Tier 2 档位，作为后续需求与验收的唯一基线）。
 
 ---
 
