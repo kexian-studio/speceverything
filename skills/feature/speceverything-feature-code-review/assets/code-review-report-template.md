@@ -40,6 +40,7 @@
 | 无平行重复实现 | speceverything-feature-implementation 先搜现有实现红线 | ✅/❌ | {{…}} |
 | 技术栈专属规范适用项 | mudules/{{tech}}-usage/references/{{…}} | ✅/❌ | {{…}} |
 | 测试质量（断言口径/超时/共享状态） | speceverything-feature-implementation 测试质量与回归口径 | ✅/❌ | {{…}} |
+| 多端与多分辨率反模式（硬编码尺寸/DPI/安全区/共享污染） | speceverything-spec-standards §10 / 技术方案 | ✅/❌/不适用 | {{…}} |
 
 ---
 
