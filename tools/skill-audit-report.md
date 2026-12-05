@@ -244,11 +244,11 @@ Index statuses unknown: 0
 | feature | status | verdict |
 |---|---|---|
 | F001（审计变异测试） 已完成 | OK |
-| F002（多端多分辨率与盲测规范） 开发中 | OK |
+| F002（多端多分辨率与盲测规范） 已实现/待验收 | OK |
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 86 (non-conventional: 0)
+Commit subjects checked: 87 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|
