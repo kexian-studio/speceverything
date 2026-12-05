@@ -210,7 +210,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | `speceverything-feature-task-planning` | Task breakdown | Vertical slices; every AC traced to at least one task. |
 | `speceverything-feature-implementation` | TDD implementation | No production code without a failing test; 7-question reflection block per task; separate business/test commits; never overturn tech design. |
 | `speceverything-feature-code-review` | Code review (quality gate before black-box acceptance) | 3 dimensions: over-engineering audit / architecture compliance / standards compliance; C1 fix inline, C2 return to tech design, C3 route to `bugfix-workflow`; blocks acceptance until passed. |
-| `speceverything-feature-blackbox-test` | Real-user simulation acceptance | Exercise real entry points per AC; dual-track screenshots (saved to disk + rendered in chat) are mandatory; covers multi-viewport, mobile flows, and tiers. |
+| `speceverything-feature-blackbox-test` | Real-user simulation acceptance (incl. blind testing) | Exercise real entry points across all target platforms (Tier 1 full flows + Tier 2 boundary checks); dual-track screenshots mandatory; appends isolated blind testing for UI/multi-platform changes with tiered release gating. |
 | `speceverything-feature-evolution` | Requirement changes | Changes follow `CR` numbering; behavior deviating from spec goes to `bugfix-workflow` — never conflated. |
 | `speceverything-feature-release-deploy` | Worktree branch model + pre-merge check & release | One worktree per feature (incl. cleanup & per-feature DB isolation, single source of truth); one-merge model: ⑧ runs pre-merge check only, ⑩ merges into `develop` exactly once; batch releases and production (from `main` only) are out-of-pipeline standalone actions on demand; release log required before declaring done. |
 | `speceverything-feature-commit-push` | Commit & push (final stage after retrospective) | Diff audit + secret scan; separate business/test commits (single source of truth); **single merge into `develop`** after closure commits before removing worktree; verify remote after push; only then declare delivery complete. |
@@ -247,10 +247,12 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Code review 3 dimensions & disposition routing (C1/C2/C3) | `speceverything-feature-code-review` |
 | Commit discipline (separate business/test commits) & push verification | `speceverything-feature-commit-push` §3–§5 |
 | Acceptance evidence discipline (dual-track: disk + chat display) | `speceverything-feature-blackbox-test` §4 |
+| Information-isolated blind testing mode (triggers / isolation / gating) | `speceverything-feature-blackbox-test` §10 |
 | Seed data evaluation, retrospective, session handoff & closure gates | `speceverything-feature-summary` |
 | Mistake log entry format | `speceverything-feature-summary` §7 |
 | Stage boundaries & scope-jump interception | `specs/GUARDRAILS.md` + each skill's boundary declaration |
 | Global architecture asset (`specs/design/架构.md`) & sync duty | `speceverything-spec-standards` §9 + `speceverything-feature-tech-design` global arch sync clause |
+| Platform & resolution baseline asset (all-platform Tier 1/Tier 2 matrix) | `speceverything-spec-standards` §10 |
 | Mandatory project context reading | `specs/PROJECT-CONTEXT.md` |
 | Tech best-practices lookup (`mudules/*-usage`, fallback to official docs) | `speceverything-feature-tech-design` preconditions · tech practices lookup |
 
