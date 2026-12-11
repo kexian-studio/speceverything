@@ -115,7 +115,10 @@ D:\Src\SpecEverything\
 │  ├── 开发规范.md                  #   代码规范 + AI 协作协议（§3 含错题本机制）
 │  ├── 错题本.md                    #   缺陷沉淀：现象/根因/修复/预防（可核对的拦截措施）
 │  ├── design/
-│  │  └── 架构.md                  #   全局架构图（Mermaid：模块职责 + 依赖方向（spec-standards §9）
+│  │  ├── 架构.md                  #   全局架构图（Mermaid：模块职责 + 依赖方向，spec-standards §9）
+│  │  ├── 代码路径.md              #   全量符号级调用链账本（feature-summary §4.5）
+│  │  ├── 终端与分辨率基线.md      #   全端 × 多分辨率分级基线（spec-standards §10）
+│  │  └── 盲测用例总表.md          #   全项目最新盲测用例总表，供全面盲测消费（feature-blackbox-test §10）
 │  └── features/
 │      ├── index.md                 #   需求索引：编号/名称/状态（规划中→…→已完成）
 │      ├── F001-某功能-20261120/  #   每个需求一个独立目录（编号递增不复用）
@@ -125,6 +128,8 @@ D:\Src\SpecEverything\
 │      │  ├── 任务规划.md          #     Task-XX 垂直切片 + 验证标准 + 执行反省块
 │      │  ├── 变更任务_CR-001-XX.md#     变更登记（feature-evolution）
 │      │  ├── 编码复核.md            #     代码复核三维度结论（feature-code-review）
+│      │  ├── 测试用例.md          #     细到操作步骤的常规 AC 用例（blackbox-test）
+│      │  ├── 盲测用例.md          #     本需求信息隔离盲测用例，同步至总表（feature-blackbox-test §10）
 │      │  ├── 验收截图/            #     F001-AC003-移动端选中状态.png（blackbox-test）
 │      │  ├── 过程复盘.md          #     效率损失排查 + 改进闭环（feature-summary）
 │      │  ├── F001_实现阶段_完成报告.md #     阶段完成报告（feature-implementation）
@@ -210,7 +215,7 @@ D:\Src\SpecEverything\
 | speceverything-feature-task-planning | 任务拆分 | 垂直切片；每个 AC 可追溯到至少一个任务。 |
 | speceverything-feature-implementation | TDD 实现 | 无失败测试不写实现；每任务七问反省块；业务/测试分开提交；不推翻技术方案。 |
 | speceverything-feature-code-review | 代码复核（黑盒验收前的质量门） | 三维度：过度设计逐项清点 / 架构符合性 / 规范符合性；C1 直接修、C2 回技术方案、C3 走 bugfix-workflow；不通过不得进入验收 |
-| speceverything-feature-blackbox-test | 真实用户模拟验收（含信息隔离盲测） | 全端真实入口按 AC 分级验收（Tier 1 全交互流 + Tier 2 边界巡检）；截图磁盘留证 + 会话展示双轨不可替代；UI/多端核心改版追加信息隔离盲测并分级放行 |
+| speceverything-feature-blackbox-test | 真实用户模拟验收（含盲测与总表） | 全端真实入口按 AC 分级验收（Tier 1 全交互流 + Tier 2 边界巡检）；截图磁盘留证 + 会话展示双轨不可替代；UI/多端核心改版产出需求级盲测用例、信息隔离盲测分级放行，并同步维护项目级盲测用例总表 |
 | speceverything-feature-evolution | 需求变更 | 变更走 CR 编号流程；行为与既定规格不符走 bugfix-workflow，两者不混用 |
 | speceverything-feature-release-deploy | worktree 分支模型 + 合并前检查与发布 | 一需求一 worktree（含清理与需求数据库隔离，唯一定义处）；一次合并模型：⑧ 只做合并前检查，需求分支由 ⑩ 一次性合并 `develop`；批次发布与生产上线（只从 `main` 发）为管道外独立动作，按需触发；发布记录齐全才可声明上线完成。 |
 | speceverything-feature-commit-push | 提交与推送（feature 最末环节，复盘沉淀之后落库） | 变更清单核对 + 秘密扫描；业务/测试分开提交（唯一定义处）；收口提交后**一次性合并 develop**再清理 worktree；推送后核对远端；完成后才可宣告交付全部结束 |

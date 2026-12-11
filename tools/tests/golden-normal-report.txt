@@ -1,6 +1,6 @@
 ﻿# Skill Library Mechanical Audit
 
-Verdict: **CLEAN** -- refs checked: 149 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
+Verdict: **CLEAN** -- refs checked: 161 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
 
 ## 1. Section reference check (skill name + SS number -> target heading exists)
 
@@ -18,23 +18,27 @@ Verdict: **CLEAN** -- refs checked: 149 (broken: 0), assets missing: 0, singular
 | README.en.md:30 | README.en.md | 10 | OK |
 | README.en.md:115 | (runtime doc) | 3 | RUNTIME-DOC |
 | README.en.md:118 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
-| README.en.md:240 | skills\standard\speceverything-spec-standards\SKILL.md | 1 | OK |
-| README.en.md:240 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
-| README.en.md:241 | skills\standard\speceverything-spec-standards\SKILL.md | 3 | OK |
-| README.en.md:241 | skills\standard\speceverything-spec-standards\SKILL.md | 6 | OK |
-| README.en.md:243 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
-| README.en.md:244 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
-| README.en.md:245 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.1 | OK |
-| README.en.md:245 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.2 | OK |
-| README.en.md:248 | skills\feature\speceverything-feature-commit-push\SKILL.md | 3 | OK |
-| README.en.md:248 | skills\feature\speceverything-feature-commit-push\SKILL.md | 5 | OK |
-| README.en.md:249 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 4 | OK |
-| README.en.md:250 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
-| README.en.md:252 | skills\feature\speceverything-feature-summary\SKILL.md | 7 | OK |
-| README.en.md:254 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
-| README.en.md:255 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
-| README.en.md:262 | skills\standard\speceverything-spec-standards\SKILL.md | 4.2 | OK |
-| README.en.md:264 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.3 | OK |
+| README.en.md:119 | skills\feature\speceverything-feature-summary\SKILL.md | 4.5 | OK |
+| README.en.md:120 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
+| README.en.md:121 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
+| README.en.md:132 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
+| README.en.md:245 | skills\standard\speceverything-spec-standards\SKILL.md | 1 | OK |
+| README.en.md:245 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
+| README.en.md:246 | skills\standard\speceverything-spec-standards\SKILL.md | 3 | OK |
+| README.en.md:246 | skills\standard\speceverything-spec-standards\SKILL.md | 6 | OK |
+| README.en.md:248 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
+| README.en.md:249 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
+| README.en.md:250 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.1 | OK |
+| README.en.md:250 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.2 | OK |
+| README.en.md:253 | skills\feature\speceverything-feature-commit-push\SKILL.md | 3 | OK |
+| README.en.md:253 | skills\feature\speceverything-feature-commit-push\SKILL.md | 5 | OK |
+| README.en.md:254 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 4 | OK |
+| README.en.md:255 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
+| README.en.md:257 | skills\feature\speceverything-feature-summary\SKILL.md | 7 | OK |
+| README.en.md:259 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
+| README.en.md:260 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
+| README.en.md:267 | skills\standard\speceverything-spec-standards\SKILL.md | 4.2 | OK |
+| README.en.md:269 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.3 | OK |
 | README.md:21 | README.md | 1 | OK |
 | README.md:22 | README.md | 2 | OK |
 | README.md:23 | README.md | 3 | OK |
@@ -47,21 +51,25 @@ Verdict: **CLEAN** -- refs checked: 149 (broken: 0), assets missing: 0, singular
 | README.md:30 | README.md | 10 | OK |
 | README.md:115 | (runtime doc) | 3 | RUNTIME-DOC |
 | README.md:118 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
-| README.md:240 | skills\standard\speceverything-spec-standards\SKILL.md | 1 | OK |
-| README.md:240 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
-| README.md:241 | skills\standard\speceverything-spec-standards\SKILL.md | 3 | OK |
-| README.md:241 | skills\standard\speceverything-spec-standards\SKILL.md | 6 | OK |
-| README.md:243 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
-| README.md:244 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
-| README.md:245 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.1 | OK |
-| README.md:245 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.2 | OK |
-| README.md:248 | skills\feature\speceverything-feature-commit-push\SKILL.md | 3 | OK |
-| README.md:248 | skills\feature\speceverything-feature-commit-push\SKILL.md | 5 | OK |
-| README.md:249 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 4 | OK |
-| README.md:250 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
-| README.md:252 | skills\feature\speceverything-feature-summary\SKILL.md | 7 | OK |
-| README.md:254 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
-| README.md:255 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
+| README.md:119 | skills\feature\speceverything-feature-summary\SKILL.md | 4.5 | OK |
+| README.md:120 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
+| README.md:121 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
+| README.md:132 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
+| README.md:245 | skills\standard\speceverything-spec-standards\SKILL.md | 1 | OK |
+| README.md:245 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
+| README.md:246 | skills\standard\speceverything-spec-standards\SKILL.md | 3 | OK |
+| README.md:246 | skills\standard\speceverything-spec-standards\SKILL.md | 6 | OK |
+| README.md:248 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
+| README.md:249 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
+| README.md:250 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.1 | OK |
+| README.md:250 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.2 | OK |
+| README.md:253 | skills\feature\speceverything-feature-commit-push\SKILL.md | 3 | OK |
+| README.md:253 | skills\feature\speceverything-feature-commit-push\SKILL.md | 5 | OK |
+| README.md:254 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 4 | OK |
+| README.md:255 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
+| README.md:257 | skills\feature\speceverything-feature-summary\SKILL.md | 7 | OK |
+| README.md:259 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
+| README.md:260 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
 | mudules\speceverything-mysql-usage\references\directory-tree.md:48 | skills\feature\speceverything-feature-summary\SKILL.md | 2 | OK |
 | mudules\speceverything-wpf-usage\references\04-performance-and-leaks.md:48 | mudules\speceverything-wpf-usage\references\04-performance-and-leaks.md | 5 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:30 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
@@ -69,6 +77,7 @@ Verdict: **CLEAN** -- refs checked: 149 (broken: 0), assets missing: 0, singular
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:47 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:52 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 4 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:66 | skills\feature\speceverything-feature-summary\SKILL.md | 2 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:91 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
 | skills\feature\speceverything-feature-code-review\SKILL.md:63 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
 | skills\feature\speceverything-feature-code-review\SKILL.md:73 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
 | skills\feature\speceverything-feature-code-review\SKILL.md:75 | skills\feature\speceverything-feature-summary\SKILL.md | 7 | OK |
@@ -110,7 +119,9 @@ Verdict: **CLEAN** -- refs checked: 149 (broken: 0), assets missing: 0, singular
 | skills\feature\speceverything-feature-summary\SKILL.md:106 | skills\feature\speceverything-feature-summary\SKILL.md | 4.4 | OK |
 | skills\feature\speceverything-feature-summary\SKILL.md:118 | (runtime doc) | 4.4 | RUNTIME-DOC |
 | skills\feature\speceverything-feature-summary\SKILL.md:119 | skills\feature\speceverything-feature-summary\SKILL.md | 5 | OK |
-| skills\feature\speceverything-feature-summary\SKILL.md:129 | (runtime doc) | 2.4 | RUNTIME-DOC |
+| skills\feature\speceverything-feature-summary\SKILL.md:123 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
+| skills\feature\speceverything-feature-summary\SKILL.md:123 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 5 | OK |
+| skills\feature\speceverything-feature-summary\SKILL.md:133 | (runtime doc) | 2.4 | RUNTIME-DOC |
 | skills\feature\speceverything-feature-summary\assets\交接文档模板.md:25 | (runtime doc) | 4 | RUNTIME-DOC |
 | skills\feature\speceverything-feature-tech-design\SKILL.md:51 | skills\feature\speceverything-feature-summary\SKILL.md | 4.5 | OK |
 | skills\feature\speceverything-feature-tech-design\SKILL.md:75 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
@@ -123,9 +134,10 @@ Verdict: **CLEAN** -- refs checked: 149 (broken: 0), assets missing: 0, singular
 | skills\speceverything-bugfix-workflow\SKILL.md:143 | skills\speceverything-bugfix-workflow\SKILL.md | 4 | OK |
 | skills\speceverything-bugfix-workflow\SKILL.md:151 | skills\speceverything-bugfix-workflow\SKILL.md | 2.1 | OK |
 | skills\speceverything-bugfix-workflow\SKILL.md:155 | skills\speceverything-bugfix-workflow\SKILL.md | 6 | OK |
-| skills\standard\speceverything-spec-standards\SKILL.md:54 | skills\standard\speceverything-spec-standards\SKILL.md | 4 | OK |
-| skills\standard\speceverything-spec-standards\SKILL.md:64 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
-| skills\standard\speceverything-spec-standards\SKILL.md:94 | skills\feature\speceverything-feature-summary\SKILL.md | 4.5 | OK |
+| skills\standard\speceverything-spec-standards\SKILL.md:55 | skills\standard\speceverything-spec-standards\SKILL.md | 4 | OK |
+| skills\standard\speceverything-spec-standards\SKILL.md:65 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
+| skills\standard\speceverything-spec-standards\SKILL.md:95 | skills\feature\speceverything-feature-summary\SKILL.md | 4.5 | OK |
+| skills\standard\speceverything-spec-standards\SKILL.md:95 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
 | specs\GUARDRAILS.md:20 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.1 | OK |
 | specs\design\架构.md:3 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
 | specs\design\架构.md:56 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
@@ -165,7 +177,7 @@ Verdict: **CLEAN** -- refs checked: 149 (broken: 0), assets missing: 0, singular
 | skills\feature\speceverything-feature-implementation\SKILL.md:194 | assets/stage-completion-report-template.md | OK |
 | skills\feature\speceverything-feature-requirements-clarification\SKILL.md:128 | assets/feature-requirements-template.md | OK |
 | skills\feature\speceverything-feature-summary\SKILL.md:47 | assets/过程复盘模板.md | OK |
-| skills\feature\speceverything-feature-summary\SKILL.md:145 | assets/交接文档模板.md | OK |
+| skills\feature\speceverything-feature-summary\SKILL.md:149 | assets/交接文档模板.md | OK |
 | skills\feature\speceverything-feature-task-planning\SKILL.md:161 | assets/feature-task-planning-template.md | OK |
 | skills\feature\speceverything-feature-tech-design\SKILL.md:150 | assets/feature-tech-design-template.md | OK |
 | skills\project\speceverything-project-dev-standards\SKILL.md:154 | assets/dev-standards-template.md | OK |
@@ -187,12 +199,12 @@ Verdict: **CLEAN** -- refs checked: 149 (broken: 0), assets missing: 0, singular
 
 | skill | chars | cjk | ascii | ~tokens |
 |---|---|---|---|---|
-| speceverything-feature-summary | 6282 | 3753 | 1345 | 4090 |
+| speceverything-feature-summary | 6514 | 3866 | 1429 | 4224 |
 | speceverything-feature-implementation | 6291 | 3672 | 1440 | 4032 |
 | speceverything-feature-release-deploy | 6514 | 3537 | 1907 | 4014 |
+| speceverything-feature-blackbox-test | 5404 | 3098 | 1324 | 3429 |
 | speceverything-feature-tech-design | 5083 | 2948 | 1208 | 3250 |
-| speceverything-spec-standards | 5950 | 2439 | 2466 | 3056 |
-| speceverything-feature-blackbox-test | 4533 | 2605 | 1092 | 2878 |
+| speceverything-spec-standards | 6103 | 2487 | 2553 | 3126 |
 | speceverything-feature-code-review | 4959 | 2419 | 1671 | 2837 |
 | speceverything-feature-task-planning | 4274 | 2577 | 824 | 2783 |
 | speceverything-abp-usage | 5640 | 1672 | 3061 | 2438 |
@@ -210,7 +222,7 @@ Verdict: **CLEAN** -- refs checked: 149 (broken: 0), assets missing: 0, singular
 | speceverything-project-product-overview | 1452 | 625 | 545 | 762 |
 | speceverything-project-tech-stack | 1553 | 573 | 641 | 734 |
 | speceverything-project-structure | 1644 | 510 | 837 | 720 |
-| **TOTAL (23 SKILL.md)** | **89521** | **42904** | | **50357** |
+| **TOTAL (23 SKILL.md)** | **90777** | **43558** | | **51112** |
 
 ## 5. mudules/*-usage directory-tree requirement
 
@@ -252,7 +264,7 @@ Index statuses unknown: 0
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 91 (non-conventional: 0)
+Commit subjects checked: 92 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|

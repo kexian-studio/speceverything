@@ -115,7 +115,10 @@ D:\Src\SpecEverything\
 │  ├── 开发规范.md                  #   Coding standards + AI collaboration protocol (§3 includes mistake log)
 │  ├── 错题本.md                    #   Defect log: symptom / root cause / fix / verifiable prevention
 │  ├── design/
-│  │  └── 架构.md                  #   Global architecture diagram (Mermaid: module roles + dependencies, spec-standards §9)
+│  │  ├── 架构.md                  #   Global architecture diagram (Mermaid: module roles + dependencies, spec-standards §9)
+│  │  ├── 代码路径.md              #   Full symbol-level code path ledger (feature-summary §4.5)
+│  │  ├── 终端与分辨率基线.md      #   Cross-platform × multi-resolution tiered baseline (spec-standards §10)
+│  │  └── 盲测用例总表.md          #   Project-wide up-to-date blind test master table (feature-blackbox-test §10)
 │  └── features/
 │      ├── index.md                 #   Feature index: ID / Name / Status (Planning → … → Done)
 │      ├── F001-某功能-20261120/  #   One directory per feature (monotonic, non-reused IDs)
@@ -125,6 +128,8 @@ D:\Src\SpecEverything\
 │      │  ├── 任务规划.md          #     Task-XX vertical slices + verification + reflection blocks
 │      │  ├── 变更任务_CR-001-XX.md#     Change request record (feature-evolution)
 │      │  ├── 编码复核.md          #     3-dimension code review conclusions (feature-code-review)
+│      │  ├── 测试用例.md          #     Step-by-step AC test cases (blackbox-test)
+│      │  ├── 盲测用例.md          #     Feature-level isolated blind test cases, synced to master table (feature-blackbox-test §10)
 │      │  ├── 验收截图/            #     F001-AC003-移动端选中状态.png (blackbox-test)
 │      │  ├── 过程复盘.md          #     Efficiency loss analysis + closed-loop improvements (feature-summary)
 │      │  ├── F001_实现阶段_完成报告.md #     Phase completion report (feature-implementation)
@@ -210,7 +215,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | `speceverything-feature-task-planning` | Task breakdown | Vertical slices; every AC traced to at least one task. |
 | `speceverything-feature-implementation` | TDD implementation | No production code without a failing test; 7-question reflection block per task; separate business/test commits; never overturn tech design. |
 | `speceverything-feature-code-review` | Code review (quality gate before black-box acceptance) | 3 dimensions: over-engineering audit / architecture compliance / standards compliance; C1 fix inline, C2 return to tech design, C3 route to `bugfix-workflow`; blocks acceptance until passed. |
-| `speceverything-feature-blackbox-test` | Real-user simulation acceptance (incl. blind testing) | Exercise real entry points across all target platforms (Tier 1 full flows + Tier 2 boundary checks); dual-track screenshots mandatory; appends isolated blind testing for UI/multi-platform changes with tiered release gating. |
+| `speceverything-feature-blackbox-test` | Real-user simulation acceptance (incl. blind test & master table) | Exercise real entry points across all target platforms (Tier 1 full flows + Tier 2 boundary checks); dual-track screenshots mandatory; produces feature-level blind test cases for UI/multi-platform changes with tiered gating and keeps the project-wide blind test master table up to date. |
 | `speceverything-feature-evolution` | Requirement changes | Changes follow `CR` numbering; behavior deviating from spec goes to `bugfix-workflow` — never conflated. |
 | `speceverything-feature-release-deploy` | Worktree branch model + pre-merge check & release | One worktree per feature (incl. cleanup & per-feature DB isolation, single source of truth); one-merge model: ⑧ runs pre-merge check only, ⑩ merges into `develop` exactly once; batch releases and production (from `main` only) are out-of-pipeline standalone actions on demand; release log required before declaring done. |
 | `speceverything-feature-commit-push` | Commit & push (final stage after retrospective) | Diff audit + secret scan; separate business/test commits (single source of truth); **single merge into `develop`** after closure commits before removing worktree; verify remote after push; only then declare delivery complete. |

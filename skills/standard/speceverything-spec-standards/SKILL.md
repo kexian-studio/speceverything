@@ -28,6 +28,7 @@ description: "规格创建规范（specs/ 体系与命名体系的唯一定义�
 | `<需求编号>_<阶段>_完成报告.md`（可多份） | speceverything-feature-implementation |
 | `交接-<YYYYMMDD>-<需求编号>清完.md` | speceverything-feature-summary |
 | `测试用例.md` | speceverything-feature-blackbox-test |
+| `盲测用例.md` | speceverything-feature-blackbox-test（触发盲测时产出；豁免时不建） |
 | `交付记录.md` | summary（种子评估）→ release-deploy（合并/发布记录）→ commit-push（提交哈希与清理结果） |
 | `specs/features/index.md` | 所有产出方（新建或状态变更时同步） |
 
@@ -91,7 +92,7 @@ worktree/分支命名属于编号体系的延伸——所有命名必须能回�
 - 编号不复用；状态不虚报；索引不滞后。
 - 本规范与任何阶段 skill 冲突时，以本规范为准（本 skill 是唯一定义处）。
 ## 9. 全局架构资产（specs/design/架构.md）
-- **位置与形式**：`specs/design/架构.md`——全局系统架构图（Mermaid，分层/模块/数据流/外部依赖）。各模块一句话职责 + 模块间依赖方向说明。同目录另有 `代码路径.md`（符号级调用链账本），由 speceverything-feature-summary §4.5 沉淀时维护，生命周期约束（重写不留历史、漂移即修）与架构图相同。
+- **位置与形式**：`specs/design/架构.md`——全局系统架构图（Mermaid，分层/模块/数据流/外部依赖）。各模块一句话职责 + 模块间依赖方向说明。同目录另有 `代码路径.md`（符号级调用链账本，由 speceverything-feature-summary §4.5 维护）与 `盲测用例总表.md`（全项目最新盲测任务总表，供全面盲测直接消费，规则见 speceverything-feature-blackbox-test §10），生命周期约束（保持最新、不留历史废弃项、漂移即修）与架构图相同。
 - **初始建立**：项目初始化（project-structure 完成目录结构后）建立；若项目已存在但从未建立，在**下一次技术设计**时由 speceverything-feature-tech-design 顺带建立，不得再拖延。
 - **同步义务**：任何需求的技术设计若改变全局结构（新增模块、新增外部依赖、数据流变化、模块职责变更），必须在同一设计内同步更新全局图，并在文末变更记录登记需求编号。
 - **漂移检查**：发现全局图与实际实现不符时，当场修图或修码（与 speceverything-feature-tech-design 的衔接条款一致），不允许"图是旧的"持续存在。
