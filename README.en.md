@@ -258,6 +258,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Stage boundaries & scope-jump interception | `specs/GUARDRAILS.md` + each skill's boundary declaration |
 | Global architecture asset (`specs/design/架构.md`) & sync duty | `speceverything-spec-standards` §9 + `speceverything-feature-tech-design` global arch sync clause |
 | Platform & resolution baseline asset (all-platform Tier 1/Tier 2 matrix) | `speceverything-spec-standards` §10 |
+| Iteration staleness & authority hierarchy (legacy spec back-tagging & verification) | `speceverything-spec-standards` §11 + `specs/PROJECT-CONTEXT.md` |
 | Mandatory project context reading | `specs/PROJECT-CONTEXT.md` |
 | Tech best-practices lookup (`mudules/*-usage`, fallback to official docs) | `speceverything-feature-tech-design` preconditions · tech practices lookup |
 
@@ -271,3 +272,4 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 - **Closure Gate**: Never declare "delivery fully complete" until seed data evaluation, retrospective, and handoff docs are finished; force-delete workarounds are prohibited.
 - **Mistake Log**: `specs/错题本.md` is **append-only at the bottom** (never insert at the top); every entry must capture verifiable preventive measures, and any recurring issue must have a rule blocking it before a third occurrence.
 - **Scope Discipline (Ad-hoc)**: For single-shot tasks outside the pipeline — finish only what was asked, run minimal verification, log a brief summary, and list optional follow-ups for the user to choose rather than proceeding automatically (`specs/GUARDRAILS.md`, Section 1.1).
+- **Iteration Staleness & Authority Hierarchy**: On conflict, truth follows `current code + specs/design/ global assets > in-progress feature/CR > archived specs/features/`; archived feature dirs are historical references only. Cross-feature evolution/superseding must back-tag the old feature's `index.md` status note and top-of-spec staleness banner, and in-feature CRs must keep all affected sibling artifacts in sync (`speceverything-spec-standards` §11).

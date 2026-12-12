@@ -1,6 +1,6 @@
 ﻿# Skill Library Mechanical Audit
 
-Verdict: **CLEAN** -- refs checked: 166 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
+Verdict: **CLEAN** -- refs checked: 170 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
 
 ## 1. Section reference check (skill name + SS number -> target heading exists)
 
@@ -37,8 +37,10 @@ Verdict: **CLEAN** -- refs checked: 166 (broken: 0), assets missing: 0, singular
 | README.en.md:257 | skills\feature\speceverything-feature-summary\SKILL.md | 7 | OK |
 | README.en.md:259 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
 | README.en.md:260 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
-| README.en.md:267 | skills\standard\speceverything-spec-standards\SKILL.md | 4.2 | OK |
-| README.en.md:269 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.3 | OK |
+| README.en.md:261 | skills\standard\speceverything-spec-standards\SKILL.md | 11 | OK |
+| README.en.md:268 | skills\standard\speceverything-spec-standards\SKILL.md | 4.2 | OK |
+| README.en.md:270 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.3 | OK |
+| README.en.md:275 | skills\standard\speceverything-spec-standards\SKILL.md | 11 | OK |
 | README.md:21 | README.md | 1 | OK |
 | README.md:22 | README.md | 2 | OK |
 | README.md:23 | README.md | 3 | OK |
@@ -70,6 +72,8 @@ Verdict: **CLEAN** -- refs checked: 166 (broken: 0), assets missing: 0, singular
 | README.md:257 | skills\feature\speceverything-feature-summary\SKILL.md | 7 | OK |
 | README.md:259 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
 | README.md:260 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
+| README.md:261 | skills\standard\speceverything-spec-standards\SKILL.md | 11 | OK |
+| README.md:275 | skills\standard\speceverything-spec-standards\SKILL.md | 11 | OK |
 | mudules\speceverything-mysql-usage\references\directory-tree.md:48 | skills\feature\speceverything-feature-summary\SKILL.md | 2 | OK |
 | mudules\speceverything-wpf-usage\references\04-performance-and-leaks.md:48 | mudules\speceverything-wpf-usage\references\04-performance-and-leaks.md | 5 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:30 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
@@ -269,7 +273,7 @@ Index statuses unknown: 0
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 93 (non-conventional: 0)
+Commit subjects checked: 94 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|

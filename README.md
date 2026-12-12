@@ -258,6 +258,7 @@ D:\Src\SpecEverything\
 | 阶段边界与越界拦截 | specs/GUARDRAILS.md + 各 skill 自带边界声明 |
 | 全局架构资产（specs/design/架构.md）与同步义务 | speceverything-spec-standards §9 + speceverything-feature-tech-design 全局架构同步条款 |
 | 终端与分辨率基线资产（全端 Tier 1/Tier 2 分级矩阵） | speceverything-spec-standards §10 |
+| 迭代时效与事实优先级（历史需求回标与核验） | speceverything-spec-standards §11 + specs/PROJECT-CONTEXT.md |
 | 项目上下文强制读取 | specs/PROJECT-CONTEXT.md |
 | 技术最佳实践检索（mudules/*-usage，未命中则官方文档） | speceverything-feature-tech-design 前置条件·技术实践检索 |
 
@@ -271,3 +272,4 @@ D:\Src\SpecEverything\
 - **收口门禁**：种子评估、复盘、交接文档未完成时，不得声明"交付流程全部完成"；禁止 force 删除等绕过手段。
 - **错题本**：`specs/错题本.md`，条目**尾部追加**（禁止顶部插入），条目必须沉淀"可核对的预防措施"，同类问题第三次出现前必须有规则拦截。
 - **范围纪律（Ad-hoc）**：管道外的单点任务——本体改完即停、最小验收、一句话记档、延伸项列出来问；不默认往下走（GUARDRAILS 第 1.1 节）。
+- **迭代时效与事实优先级**：冲突时以 `当前代码 + specs/design/ 全局资产 > 进行中的需求/CR > 已归档历史需求` 为准；已归档 `specs/features/` 仅作历史背景与决策追溯。跨需求演进/取代时须回标旧需求 `index.md` 状态注记与 `需求说明.md` 顶部时效声明，同需求 CR 须同步更新同目录受影响产物（speceverything-spec-standards §11）。
