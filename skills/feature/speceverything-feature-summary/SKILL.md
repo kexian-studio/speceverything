@@ -122,6 +122,10 @@ git diff --name-status $(git merge-base HEAD origin/develop)..HEAD
 
 本次需求触发盲测、或修改/下线了既有交互流程时，收口沉淀前复核需求级 `盲测用例.md` 已按 speceverything-feature-blackbox-test §10 同步更新至项目级 `specs/design/盲测用例总表.md`（新增并入、旧项同步改写或删除，无废弃残留），并在沉淀清单（§5）项目级表中登记。
 
+### 4.7 历史需求时效回标
+
+本次需求若演进、修改或取代了已归档历史需求的行为与规则，收口沉淀前按 speceverything-spec-standards §11 同步回标旧需求的 `specs/features/index.md` 状态注记与旧需求 `需求说明.md` 顶部时效声明，并在沉淀清单（§5）项目级表中登记。
+
 ## 5. 沉淀清单（产出物）
 
 在本需求规格目录登记沉淀清单，按两级分表逐项登记：来源（错题本/复盘/口头定案/首次遭遇）、沉淀层级、沉淀位置、状态。示例：

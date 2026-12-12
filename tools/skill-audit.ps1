@@ -40,7 +40,7 @@ $secRef   = "$SS" + '\s?(\d+(?:\.\d+)?)'
 # .agents/ is excluded: it holds Agent-Standard junctions pointing back at skills/ + mudules/ (machine-local,
 # gitignored) -- scanning through them would double-count every file via two paths.
 $mdFiles = Get-ChildItem -Path $root -Recurse -Filter '*.md' |
-    Where-Object { $_.FullName -notmatch '\\(\.git|\.agents|tools)\\' }
+    Where-Object { $_.FullName -notmatch '\\(\.git|\.agents|\.kimi-[^\\]+|tools)\\' }
 
 # Skill dir map: directory name -> SKILL.md path (covers skills/ and mudules/).
 $skillMap = @{}
