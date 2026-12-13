@@ -116,15 +116,29 @@ cd <项目目录>
     # 2. 打包与发布到测试环境（按本次受影响的端执行）
     <测试环境固定部署/发布命令>
     ```
-- **正式环境发布（仅限 `main`，须经用户明确确认发正式环境）**：
+- **从测试环境安全更新到正式环境（仅限 `main`，须经用户明确确认发正式环境，门禁见 `speceverything-feature-release-deploy` §2.5）**：
   - 触发方式：[Tag / CI Release Workflow / 手工单入口命令]
-  - 固定执行步骤：
+  - 切换策略：[滚动更新 / 蓝绿切换 / 灰度放量 / 低峰维护窗口停机更新]
+  - 固定安全晋级步骤：
     ```bash
-    # 1. 确认 main 已包含经测试环境验证的提交且本地与远端一致
-    git fetch origin && git checkout main && git pull --ff-only origin main
+    # 1. 锁定测试环境已验证通过的 commit，清点待晋级范围（严禁夹带未测提交）
+    git fetch origin
+    git log origin/main..origin/develop --oneline
 
-    # 2. 构建、产物断言与发布到正式环境
-    <正式环境固定发布命令>
+    # 2. 正式环境变更前备份（数据库/关键配置/上一版本产物）并确认备份可用
+    <正式环境数据库与产物备份命令，无库则标不适用>
+
+    # 3. 核对迁移向后兼容（先扩后缩），将已验证 commit 合入 main 并打版本 Tag
+    git checkout main && git pull --ff-only origin main
+    git merge --ff-only <测试环境已验证的 commit 或 origin/develop>
+    git tag -a v<版本号> -m "release: v<版本号>"
+    git push origin main --follow-tags
+
+    # 4. 切换正式环境独立配置/Secrets（严禁混入测试配置），执行构建断言与正式更新
+    <正式环境固定发布/切换命令>
+
+    # 5. 立即执行 §7.1 正式环境回读核验、错误日志巡检与核心路径冒烟
+    <正式环境健康检查与日志观察命令>
     ```
 
 ## 7. 发布后回读核验与回滚预案

@@ -37,7 +37,7 @@
 
 ### 5. 一次合并模型——多会话不互锁
 
-每个需求到 `develop` 只合并一次（⑩ 收口提交推送后执行，⑧ 只做合并前检查）；发布与交付流程解耦，为**管道外独立动作**——集成批次发布单入口执行（或由 CI/CD 单并发队列托管），生产上线只从 `main` 按需触发，并在发布前核对分支一致性与线上前值作为防呆兜底——根治多会话并发发布互锁与孤儿锁。
+每个需求到 `develop` 只合并一次（⑩ 收口提交推送后执行，⑧ 只做合并前检查）；发布与交付流程解耦，为**管道外独立动作**——测试环境批次发布单入口执行（或由 CI/CD 单并发队列托管），正式环境上线只从 `main` 按需安全晋级触发，并在发布前确认目标环境、核对分支一致性与线上前值作为防呆兜底——根治多会话并发发布互锁与孤儿锁。
 
 ### 6. 出处或删除——没有愿景式条款
 
@@ -218,7 +218,7 @@ D:\Src\SpecEverything\
 | speceverything-feature-code-review | 代码复核（黑盒验收前的质量门） | 三维度：过度设计逐项清点 / 架构符合性 / 规范符合性；C1 直接修、C2 回技术方案、C3 走 bugfix-workflow；不通过不得进入验收 |
 | speceverything-feature-blackbox-test | 真实用户模拟验收（含盲测与总表） | 全端真实入口按 AC 分级验收（Tier 1 全交互流 + Tier 2 边界巡检）；截图磁盘留证 + 会话展示双轨不可替代；UI/多端核心改版产出需求级盲测用例、信息隔离盲测分级放行，并同步维护项目级盲测用例总表 |
 | speceverything-feature-evolution | 需求变更 | 变更走 CR 编号流程；行为与既定规格不符走 bugfix-workflow，两者不混用 |
-| speceverything-feature-release-deploy | worktree 分支模型 + 合并前检查与发布 | 一需求一 worktree（含清理与需求数据库隔离，唯一定义处）；一次合并模型：⑧ 只做合并前检查，需求分支由 ⑩ 一次性合并 `develop`；批次发布与生产上线（只从 `main` 发）为管道外独立动作，按需触发；发布记录齐全才可声明上线完成。 |
+| speceverything-feature-release-deploy | worktree 分支模型 + 合并前检查与发布 | 一需求一 worktree（含清理与需求数据库隔离，唯一定义处）；一次合并模型：⑧ 只做合并前检查，需求分支由 ⑩ 一次性合并 `develop`；测试环境批次发布与正式环境安全晋级上线（只从 `main` 发，§2.5）为管道外独立动作，发布前确认目标环境并核对安装部署与发布说明；发布记录齐全才可声明上线完成。 |
 | speceverything-feature-commit-push | 提交与推送（feature 最末环节，复盘沉淀之后落库） | 变更清单核对 + 秘密扫描；业务/测试分开提交（唯一定义处）；收口提交后**一次性合并 develop**再清理 worktree；推送后核对远端；完成后才可宣告交付全部结束 |
 | speceverything-feature-summary | 复盘与沉淀（流程收口） | 种子数据评估 → 过程复盘 → 知识沉淀 → 会话交接；四步未完成不得标记交付全部完成 |
 
@@ -260,7 +260,7 @@ D:\Src\SpecEverything\
 | 全局架构资产（specs/design/架构.md）与同步义务 | speceverything-spec-standards §9 + speceverything-feature-tech-design 全局架构同步条款 |
 | 终端与分辨率基线资产（全端 Tier 1/Tier 2 分级矩阵） | speceverything-spec-standards §10 |
 | 迭代时效与事实优先级（历史需求回标与核验） | speceverything-spec-standards §11 + specs/PROJECT-CONTEXT.md |
-| 安装、部署与发布说明资产（新环境冷启动 + 测试/正式环境固定发布手册） | speceverything-spec-standards §12 + speceverything-feature-release-deploy §1 |
+| 安装、部署与发布说明资产（新环境冷启动 + 测试/正式环境固定发布手册） | speceverything-spec-standards §12 + speceverything-feature-release-deploy §1 / §2.5 |
 | 项目上下文强制读取 | specs/PROJECT-CONTEXT.md |
 | 技术最佳实践检索（mudules/*-usage，未命中则官方文档） | speceverything-feature-tech-design 前置条件·技术实践检索 |
 
@@ -269,7 +269,7 @@ D:\Src\SpecEverything\
 - **编号交流**：提及 F00X / CR-XXX / BUG-XXX / Task-XX / AC-XXX 时必须同时给出名称。
 - **领号制**：选号 = 领号——在 `specs/编号登记册.md` 登记一行并**立即提交推送** origin/develop，推送成功即持有；选号前必须 `git fetch` 以登记册为准（详见 spec-standards 第 4.2 节）。领号后立即更新会话标题为「编号-名称-日期」。
 - **默认连续推进**：阶段间衔接不设节奏门——skill 完成即报告即进入；仅在 ②设计定稿、⑦验收结论、C2/C3 路由点、用户说"停"时停下。
-- **一次合并与发布防呆**：每需求到 `develop` 只合并一次（⑩ 收口提交推送后执行）；发布为管道外独立动作，集成批次发布单入口或由 CI 队列执行，生产只从 `main` 按需触发；手工发布前核对分支一致性与线上前值，不用登记册写 Git 文件锁（release-deploy 第 2.3 节）。
+- **一次合并与发布防呆**：每需求到 `develop` 只合并一次（⑩ 收口提交推送后执行）；发布为管道外独立动作，测试环境批次发布单入口或由 CI 队列执行，正式环境只从 `main` 经测试安全晋级按需触发（speceverything-feature-release-deploy §2.5）；发布前确认目标环境并核对分支一致性与线上前值，不用登记册写 Git 文件锁（release-deploy 第 2.3 节）。
 - **证据双轨**：验收截图既要落盘到规格目录 `验收截图/`，也要当即在会话中渲染给用户看。
 - **收口门禁**：种子评估、复盘、交接文档未完成时，不得声明"交付流程全部完成"；禁止 force 删除等绕过手段。
 - **错题本**：`specs/错题本.md`，条目**尾部追加**（禁止顶部插入），条目必须沉淀"可核对的预防措施"，同类问题第三次出现前必须有规则拦截。
