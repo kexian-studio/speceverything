@@ -118,7 +118,8 @@ D:\Src\SpecEverything\
 │  │  ├── 架构.md                  #   全局架构图（Mermaid：模块职责 + 依赖方向，spec-standards §9）
 │  │  ├── 代码路径.md              #   全量符号级调用链账本（feature-summary §4.5）
 │  │  ├── 终端与分辨率基线.md      #   全端 × 多分辨率分级基线（spec-standards §10）
-│  │  └── 盲测用例总表.md          #   全项目最新盲测用例总表，供全面盲测消费（feature-blackbox-test §10）
+│  │  ├── 盲测用例总表.md          #   全项目最新盲测用例总表，供全面盲测消费（feature-blackbox-test §10）
+│  │  └── 安装部署与发布说明.md    #   新环境冷启动安装、部署与测试/正式固定发布手册（spec-standards §12）
 │  └── features/
 │      ├── index.md                 #   需求索引：编号/名称/状态（规划中→…→已完成）
 │      ├── F001-某功能-20261120/  #   每个需求一个独立目录（编号递增不复用）
@@ -259,6 +260,7 @@ D:\Src\SpecEverything\
 | 全局架构资产（specs/design/架构.md）与同步义务 | speceverything-spec-standards §9 + speceverything-feature-tech-design 全局架构同步条款 |
 | 终端与分辨率基线资产（全端 Tier 1/Tier 2 分级矩阵） | speceverything-spec-standards §10 |
 | 迭代时效与事实优先级（历史需求回标与核验） | speceverything-spec-standards §11 + specs/PROJECT-CONTEXT.md |
+| 安装、部署与发布说明资产（新环境冷启动 + 测试/正式环境固定发布手册） | speceverything-spec-standards §12 + speceverything-feature-release-deploy §1 |
 | 项目上下文强制读取 | specs/PROJECT-CONTEXT.md |
 | 技术最佳实践检索（mudules/*-usage，未命中则官方文档） | speceverything-feature-tech-design 前置条件·技术实践检索 |
 
