@@ -128,7 +128,7 @@ git diff --name-status $(git merge-base HEAD origin/develop)..HEAD
 
 ### 4.8 安装部署与发布说明同步复核
 
-本次需求若新增或变更了前置依赖、环境变量、数据库初始化/迁移、构建打包命令、部署拓扑或发布通道，收口沉淀前按 speceverything-spec-standards §12 同步更新 `specs/design/安装部署与发布说明.md`（确保新环境可冷启动复现），并在沉淀清单（§5）项目级表中登记。
+本次需求若新增环境/客户端，或变更了前置依赖、环境变量、数据库初始化/迁移、构建打包命令、部署拓扑或发布通道，收口沉淀前按 speceverything-spec-standards §12 同步更新 `specs/design/安装部署与发布说明/` 下对应独立文档与 `README.md` 索引（确保新环境可冷启动复现），并在沉淀清单（§5）项目级表中登记。
 
 ## 5. 沉淀清单（产出物）
 

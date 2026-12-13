@@ -1,6 +1,6 @@
 ﻿# Skill Library Mechanical Audit
 
-Verdict: **CLEAN** -- refs checked: 202 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
+Verdict: **CLEAN** -- refs checked: 203 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
 
 ## 1. Section reference check (skill name + SS number -> target heading exists)
 
@@ -135,12 +135,13 @@ Verdict: **CLEAN** -- refs checked: 202 (broken: 0), assets missing: 0, singular
 | skills\feature\speceverything-feature-release-deploy\SKILL.md:104 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 4 | OK |
 | skills\feature\speceverything-feature-release-deploy\SKILL.md:106 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 5 | OK |
 | skills\feature\speceverything-feature-release-deploy\SKILL.md:118 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
-| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-guide-template.md:3 | skills\standard\speceverything-spec-standards\SKILL.md | 12 | OK |
-| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-guide-template.md:97 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 1 | OK |
-| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-guide-template.md:97 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 3 | OK |
-| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-guide-template.md:119 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.5 | OK |
-| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-guide-template.md:140 | skills\feature\speceverything-feature-release-deploy\assets\deploy-release-guide-template.md | 7.1 | OK |
-| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-guide-template.md:163 | skills\feature\speceverything-feature-release-deploy\assets\deploy-release-guide-template.md | 7.1 | OK |
+| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-index-template.md:3 | skills\standard\speceverything-spec-standards\SKILL.md | 12 | OK |
+| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-index-template.md:38 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.5 | OK |
+| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-target-template.md:3 | skills\standard\speceverything-spec-standards\SKILL.md | 12 | OK |
+| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-target-template.md:75 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 1 | OK |
+| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-target-template.md:75 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 3 | OK |
+| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-target-template.md:97 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.5 | OK |
+| skills\feature\speceverything-feature-release-deploy\assets\deploy-release-target-template.md:130 | skills\feature\speceverything-feature-release-deploy\assets\deploy-release-target-template.md | 6.1 | OK |
 | skills\feature\speceverything-feature-requirements-clarification\SKILL.md:58 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
 | skills\feature\speceverything-feature-requirements-clarification\assets\feature-requirements-template.md:20 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
 | skills\feature\speceverything-feature-summary\SKILL.md:14 | skills\feature\speceverything-feature-summary\SKILL.md | 2 | OK |
@@ -175,9 +176,9 @@ Verdict: **CLEAN** -- refs checked: 202 (broken: 0), assets missing: 0, singular
 | skills\standard\speceverything-spec-standards\SKILL.md:66 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:96 | skills\feature\speceverything-feature-summary\SKILL.md | 4.5 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:96 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
-| skills\standard\speceverything-spec-standards\SKILL.md:130 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 1 | OK |
-| skills\standard\speceverything-spec-standards\SKILL.md:136 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.5 | OK |
-| skills\standard\speceverything-spec-standards\SKILL.md:140 | skills\feature\speceverything-feature-summary\SKILL.md | 4.8 | OK |
+| skills\standard\speceverything-spec-standards\SKILL.md:135 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 1 | OK |
+| skills\standard\speceverything-spec-standards\SKILL.md:141 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.5 | OK |
+| skills\standard\speceverything-spec-standards\SKILL.md:145 | skills\feature\speceverything-feature-summary\SKILL.md | 4.8 | OK |
 | specs\GUARDRAILS.md:20 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.1 | OK |
 | specs\PROJECT-CONTEXT.md:14 | skills\standard\speceverything-spec-standards\SKILL.md | 11 | OK |
 | specs\design\架构.md:3 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
@@ -216,7 +217,8 @@ Verdict: **CLEAN** -- refs checked: 202 (broken: 0), assets missing: 0, singular
 | skills\feature\speceverything-feature-code-review\SKILL.md:115 | assets/code-review-report-template.md | OK |
 | skills\feature\speceverything-feature-evolution\SKILL.md:91 | assets/feature-evolution-template.md | OK |
 | skills\feature\speceverything-feature-implementation\SKILL.md:194 | assets/stage-completion-report-template.md | OK |
-| skills\feature\speceverything-feature-release-deploy\SKILL.md:18 | assets/deploy-release-guide-template.md | OK |
+| skills\feature\speceverything-feature-release-deploy\SKILL.md:18 | assets/deploy-release-index-template.md | OK |
+| skills\feature\speceverything-feature-release-deploy\SKILL.md:18 | assets/deploy-release-target-template.md | OK |
 | skills\feature\speceverything-feature-requirements-clarification\SKILL.md:128 | assets/feature-requirements-template.md | OK |
 | skills\feature\speceverything-feature-summary\SKILL.md:47 | assets/过程复盘模板.md | OK |
 | skills\feature\speceverything-feature-summary\SKILL.md:157 | assets/交接文档模板.md | OK |
@@ -241,9 +243,9 @@ Verdict: **CLEAN** -- refs checked: 202 (broken: 0), assets missing: 0, singular
 
 | skill | chars | cjk | ascii | ~tokens |
 |---|---|---|---|---|
-| speceverything-feature-release-deploy | 8121 | 4548 | 2264 | 5114 |
-| speceverything-spec-standards | 8211 | 3686 | 3133 | 4470 |
-| speceverything-feature-summary | 6868 | 4043 | 1554 | 4432 |
+| speceverything-feature-release-deploy | 8274 | 4609 | 2342 | 5195 |
+| speceverything-spec-standards | 8603 | 3876 | 3274 | 4695 |
+| speceverything-feature-summary | 6897 | 4058 | 1564 | 4449 |
 | speceverything-feature-implementation | 6291 | 3672 | 1440 | 4032 |
 | speceverything-feature-blackbox-test | 5404 | 3098 | 1324 | 3429 |
 | speceverything-feature-tech-design | 5083 | 2948 | 1208 | 3250 |
@@ -264,7 +266,7 @@ Verdict: **CLEAN** -- refs checked: 202 (broken: 0), assets missing: 0, singular
 | speceverything-project-product-overview | 1452 | 625 | 545 | 762 |
 | speceverything-project-tech-stack | 1553 | 573 | 641 | 734 |
 | speceverything-project-structure | 1644 | 510 | 837 | 720 |
-| **TOTAL (23 SKILL.md)** | **95630** | **46263** | | **54165** |
+| **TOTAL (23 SKILL.md)** | **96204** | **46529** | | **54488** |
 
 ## 5. mudules/*-usage directory-tree requirement
 
@@ -306,7 +308,7 @@ Index statuses unknown: 0
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 98 (non-conventional: 0)
+Commit subjects checked: 100 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|

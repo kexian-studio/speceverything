@@ -119,7 +119,7 @@ D:\Src\SpecEverything\
 │  │  ├── 代码路径.md              #   Full symbol-level code path ledger (feature-summary §4.5)
 │  │  ├── 终端与分辨率基线.md      #   Cross-platform × multi-resolution tiered baseline (spec-standards §10)
 │  │  ├── 盲测用例总表.md          #   Project-wide up-to-date blind test master table (feature-blackbox-test §10)
-│  │  └── 安装部署与发布说明.md    #   Cold-start install, deploy & test/prod release runbook (spec-standards §12)
+│  │  └── 安装部署与发布说明/      #   Cold-start install, deploy & test/prod release runbook dir (index + per-OS & per-client docs, spec-standards §12)
 │  └── features/
 │      ├── index.md                 #   Feature index: ID / Name / Status (Planning → … → Done)
 │      ├── F001-某功能-20261120/  #   One directory per feature (monotonic, non-reused IDs)
@@ -260,7 +260,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Global architecture asset (`specs/design/架构.md`) & sync duty | `speceverything-spec-standards` §9 + `speceverything-feature-tech-design` global arch sync clause |
 | Platform & resolution baseline asset (all-platform Tier 1/Tier 2 matrix) | `speceverything-spec-standards` §10 |
 | Iteration staleness & authority hierarchy (legacy spec back-tagging & verification) | `speceverything-spec-standards` §11 + `specs/PROJECT-CONTEXT.md` |
-| Install, deploy & release runbook asset (cold-start + test/prod release SOP) | `speceverything-spec-standards` §12 + `speceverything-feature-release-deploy` §1 / §2.5 |
+| Install, deploy & release runbook asset (dir: index + per-OS & per-client docs) | `speceverything-spec-standards` §12 + `speceverything-feature-release-deploy` §1 / §2.5 |
 | Mandatory project context reading | `specs/PROJECT-CONTEXT.md` |
 | Tech best-practices lookup (`mudules/*-usage`, fallback to official docs) | `speceverything-feature-tech-design` preconditions · tech practices lookup |
 
