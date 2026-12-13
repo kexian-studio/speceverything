@@ -38,3 +38,7 @@
 !.agents/skills/minimax-skills-LICENSE.txt
 !.agents/skills/minimax-skills-LICENSES-Apache-2.0.txt
 !.agents/skills/VENDORED.md
+
+# Local Kimi plugin build artifacts (must not enter git)
+.kimi-build/
+.kimi-plugin-builder/
