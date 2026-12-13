@@ -1,11 +1,12 @@
 ﻿# Skill Library Mechanical Audit
 
-Verdict: **CLEAN** -- refs checked: 186 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
+Verdict: **CLEAN** -- refs checked: 187 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
 
 ## 1. Section reference check (skill name + SS number -> target heading exists)
 
 | source file:line | target | ref | status |
 |---|---|---|---|
+| AGENTS.md:19 | skills\standard\speceverything-spec-standards\SKILL.md | 12 | OK |
 | README.en.md:21 | README.en.md | 1 | OK |
 | README.en.md:22 | README.en.md | 2 | OK |
 | README.en.md:23 | README.en.md | 3 | OK |
@@ -290,7 +291,7 @@ Index statuses unknown: 0
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 95 (non-conventional: 0)
+Commit subjects checked: 96 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|
