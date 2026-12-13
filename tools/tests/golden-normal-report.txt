@@ -1,6 +1,6 @@
 ﻿# Skill Library Mechanical Audit
 
-Verdict: **CLEAN** -- refs checked: 201 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
+Verdict: **CLEAN** -- refs checked: 202 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
 
 ## 1. Section reference check (skill name + SS number -> target heading exists)
 
@@ -111,7 +111,8 @@ Verdict: **CLEAN** -- refs checked: 201 (broken: 0), assets missing: 0, singular
 | skills\feature\speceverything-feature-commit-push\SKILL.md:62 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.1 | OK |
 | skills\feature\speceverything-feature-evolution\SKILL.md:64 | skills\feature\speceverything-feature-summary\SKILL.md | 4.4 | OK |
 | skills\feature\speceverything-feature-hifi-design\SKILL.md:25 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
-| skills\feature\speceverything-feature-hifi-design\SKILL.md:38 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 2.1 | OK |
+| skills\feature\speceverything-feature-hifi-design\SKILL.md:36 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 3 | OK |
+| skills\feature\speceverything-feature-hifi-design\SKILL.md:40 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 2.1 | OK |
 | skills\feature\speceverything-feature-implementation\SKILL.md:35 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
 | skills\feature\speceverything-feature-implementation\SKILL.md:38 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
 | skills\feature\speceverything-feature-implementation\SKILL.md:39 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
@@ -251,9 +252,9 @@ Verdict: **CLEAN** -- refs checked: 201 (broken: 0), assets missing: 0, singular
 | speceverything-abp-usage | 5640 | 1672 | 3061 | 2438 |
 | speceverything-project-dev-standards | 4306 | 1848 | 1517 | 2228 |
 | speceverything-bugfix-workflow | 3593 | 2010 | 786 | 2207 |
+| speceverything-feature-hifi-design | 3531 | 1931 | 975 | 2175 |
 | speceverything-feature-requirements-clarification | 3622 | 1903 | 1000 | 2153 |
 | speceverything-wpf-usage | 4652 | 1456 | 2436 | 2065 |
-| speceverything-feature-hifi-design | 2944 | 1722 | 705 | 1899 |
 | speceverything-feature-evolution | 2962 | 1655 | 782 | 1851 |
 | speceverything-feature-commit-push | 3023 | 1408 | 1056 | 1672 |
 | speceverything-mysql-usage | 3897 | 1097 | 2021 | 1603 |
@@ -263,7 +264,7 @@ Verdict: **CLEAN** -- refs checked: 201 (broken: 0), assets missing: 0, singular
 | speceverything-project-product-overview | 1452 | 625 | 545 | 762 |
 | speceverything-project-tech-stack | 1553 | 573 | 641 | 734 |
 | speceverything-project-structure | 1644 | 510 | 837 | 720 |
-| **TOTAL (23 SKILL.md)** | **95043** | **46054** | | **53889** |
+| **TOTAL (23 SKILL.md)** | **95630** | **46263** | | **54165** |
 
 ## 5. mudules/*-usage directory-tree requirement
 
@@ -305,7 +306,7 @@ Index statuses unknown: 0
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 97 (non-conventional: 0)
+Commit subjects checked: 98 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|
