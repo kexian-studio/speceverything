@@ -216,7 +216,7 @@ D:\Src\SpecEverything\
 | speceverything-feature-task-planning | 任务拆分 | 垂直切片；每个 AC 可追溯到至少一个任务。 |
 | speceverything-feature-implementation | TDD 实现 | 无失败测试不写实现；每任务七问反省块；业务/测试分开提交；不推翻技术方案。 |
 | speceverything-feature-code-review | 代码复核（黑盒验收前的质量门） | 三维度：过度设计逐项清点 / 架构符合性 / 规范符合性；C1 直接修、C2 回技术方案、C3 走 bugfix-workflow；不通过不得进入验收 |
-| speceverything-feature-blackbox-test | 真实用户模拟验收（含盲测与总表） | 全端真实入口按 AC 分级验收（Tier 1 全交互流 + Tier 2 边界巡检）；截图磁盘留证 + 会话展示双轨不可替代；UI/多端核心改版产出需求级盲测用例、信息隔离盲测分级放行，并同步维护项目级盲测用例总表 |
+| speceverything-feature-blackbox-test | 真实用户模拟验收（含盲测与总表） | 全端真实入口按 AC 分级验收（Web 测试优先使用自带浏览器，Tier 1 全交互流 + Tier 2 边界巡检）；截图磁盘留证 + 会话展示双轨不可替代；UI/多端核心改版产出需求级盲测用例、信息隔离盲测分级放行，并同步维护项目级盲测用例总表 |
 | speceverything-feature-evolution | 需求变更 | 变更走 CR 编号流程；行为与既定规格不符走 bugfix-workflow，两者不混用 |
 | speceverything-feature-release-deploy | worktree 分支模型 + 合并前检查与发布 | 一需求一 worktree（含清理与需求数据库隔离，唯一定义处）；一次合并模型：⑧ 只做合并前检查，需求分支由 ⑩ 一次性合并 `develop`；测试环境批次发布与正式环境安全晋级上线（只从 `main` 发，§2.5）为管道外独立动作，发布前确认目标环境并核对安装部署与发布说明；发布记录齐全才可声明上线完成。 |
 | speceverything-feature-commit-push | 提交与推送（feature 最末环节，复盘沉淀之后落库） | 变更清单核对 + 秘密扫描；业务/测试分开提交（唯一定义处）；收口提交后**一次性合并 develop**再清理 worktree；推送后核对远端；完成后才可宣告交付全部结束 |
@@ -252,6 +252,7 @@ D:\Src\SpecEverything\
 | TDD 铁律、回归口径、任务反省块 | speceverything-feature-implementation |
 | 代码复核三维度与处置路由（C1/C2/C3） | speceverything-feature-code-review |
 | 提交纪律（业务/测试分开提交）与推送核对 | speceverything-feature-commit-push §3–§5 |
+| Web 浏览器测试工具优先级（优先自带浏览器） | speceverything-feature-blackbox-test §2 |
 | 验收证据纪律（双轨：磁盘 + 会话展示） | speceverything-feature-blackbox-test §4 |
 | 信息隔离盲测模式（触发/隔离/分级放行） | speceverything-feature-blackbox-test §10 |
 | 种子数据评估、过程复盘、会话交接、收口门禁 | speceverything-feature-summary |
