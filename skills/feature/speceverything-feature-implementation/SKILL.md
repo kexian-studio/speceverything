@@ -1,6 +1,6 @@
 ﻿---
 name: "speceverything-feature-implementation"
-description: "功能编码实现执行器（TDD 驱动）。读取任务规划，按 RED-GREEN-REFACTOR 循环执行开发任务，每个任务完成后写执行反省块。当用户说'完成XX功能的第N阶段'、'开始写代码'、'实现XX阶段'、'开发XX的数据层'等意图时触发。也支持增量变更任务，如'完成XX的变更任务（CR-XXX）'。"
+description: "功能编码实现执行器（TDD 驱动，支持单 Agent 串行与多 Agent Swarm 并行开发 + Harness 提交前护栏自检）。读取任务规划，按 RED-GREEN-REFACTOR 循环执行开发任务，每个任务完成后写执行反省块。当用户说'完成XX功能的第N阶段'、'开始写代码'、'实现XX阶段'、'开发XX的数据层'等意图时触发。也支持增量变更任务，如'完成XX的变更任务（CR-XXX）'。"
 ---
 
 # 你是谁
@@ -39,6 +39,19 @@ description: "功能编码实现执行器（TDD 驱动）。读取任务规划�
 3. **尚未创建** —— 先按 speceverything-feature-release-deploy §2 的命名规范（`<需求编号>-<中文主题>`）创建需求 worktree，完成 detached HEAD 检查后再编码。
 
 禁止直接在主工作目录或集成分支上开发。
+
+---
+
+# 执行模式：单 Agent 串行 vs. 多 Agent 并行（Swarm）
+
+开始编码前，根据 `任务规划.md` 的泳道标注判定执行模式：
+
+- **单 Agent 串行模式（默认）**：单个 CR 变更、小功能（任务数 ≤ 3 或仅改同一层文件）→ 在单一需求 worktree 内按任务顺序逐个执行 TDD。
+- **多 Agent 并行模式（Swarm）**：任务规划中存在 **≥ 2 条标注了独占目录白名单的无依赖泳道**（如新立项 App 的 `Domain / UI / Assets` 并行）→ 严格执行以下四步防冲突协议：
+  1. **契约先行（Coordinator 独占）**：先在主需求 worktree 完成前置冻结契约任务（共享接口、DTO、状态契约、Theme Token）并提交；**契约目录冻结后 Worker 只读不改**，确需修改必须回报 Coordinator 统一变更。
+  2. **多 Worktree 物理隔离并行**：为每条泳道派发独立 Worker（独立 worktree / `share` 工作区），每个 Worker 严守自身目录白名单，泳道内部同样严格执行 RED → GREEN → REFACTOR 纪律。
+  3. **提交前 Harness 自证**：每个 Worker 完工前必须在各自 worktree 跑绿本泳道单元测试 + 项目 Harness 护栏脚本（如 `./scripts/harness-check.ps1`，仓库已配置时强制执行）；不绿不得回报完成。
+  4. **合流联调（Coordinator 收口）**：按依赖顺序将各泳道分支合回主需求 worktree，替换 UI Mock 为真实实现，跑全量受影响集成测试与真实端验收测试。
 
 ---
 
@@ -134,6 +147,7 @@ TDD 循环通过后，根据任务性质判断需要什么验收方式：
 
 # 提交纪律
 
+- **提交前 Harness 护栏自检**：仓库已配置 Harness 护栏脚本（如 `./scripts/harness-check.ps1` 或等效 CI 门禁）时，每次任务提交前**必须先跑绿 Harness**，禁止把架构违规、编译警告、空 `catch` 兜底或合规红线带入代码复核阶段。
 - **每任务完成即在需求 worktree 内提交**（业务/测试分开提交，规则唯一定义处见 speceverything-feature-commit-push §3），worktree 内不推送；流程末端的 feature-commit-push 统一提交收口遗留变更并推送。交付前的变更清单核对、秘密扫描、提交信息与推送核对，唯一定义处见 speceverything-feature-commit-push。
 
 ---
@@ -207,3 +221,4 @@ TDD 循环通过后，根据任务性质判断需要什么验收方式：
 - 优先复用项目已有的代码、组件、模式，不另起一套。
 - 遇到问题如实说明，不要隐瞒或假设用户已知。
 - 每个任务提交前完成"执行反省"块并即时落盘修正（见上）
+- 并行 Swarm 模式下，Worker 严禁修改目录白名单外的文件或擅自改动已冻结的公共契约；改动契约必须交回 Coordinator 统一处理。
