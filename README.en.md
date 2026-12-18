@@ -254,7 +254,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Code review 3 dimensions & disposition routing (C1/C2/C3) | `speceverything-feature-code-review` |
 | Commit discipline (separate business/test commits) & push verification | `speceverything-feature-commit-push` §3–§5 |
 | Web browser testing tool priority (built-in browser first) | `speceverything-feature-blackbox-test` §2 |
-| Acceptance evidence discipline (dual-track: disk + chat display) | `speceverything-feature-blackbox-test` §4 |
+| Acceptance evidence discipline (dual-track: disk + chat display) | `speceverything-feature-blackbox-test` §6 |
 | Information-isolated blind testing mode (triggers / isolation / gating) | `speceverything-feature-blackbox-test` §10 |
 | Seed data evaluation, retrospective, session handoff & closure gates | `speceverything-feature-summary` |
 | Mistake log entry format | `speceverything-feature-summary` §7 |

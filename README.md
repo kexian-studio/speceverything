@@ -254,7 +254,7 @@ D:\Src\SpecEverything\
 | 代码复核三维度与处置路由（C1/C2/C3） | speceverything-feature-code-review |
 | 提交纪律（业务/测试分开提交）与推送核对 | speceverything-feature-commit-push §3–§5 |
 | Web 浏览器测试工具优先级（优先自带浏览器） | speceverything-feature-blackbox-test §2 |
-| 验收证据纪律（双轨：磁盘 + 会话展示） | speceverything-feature-blackbox-test §4 |
+| 验收证据纪律（双轨：磁盘 + 会话展示） | speceverything-feature-blackbox-test §6 |
 | 信息隔离盲测模式（触发/隔离/分级放行） | speceverything-feature-blackbox-test §10 |
 | 种子数据评估、过程复盘、会话交接、收口门禁 | speceverything-feature-summary |
 | 错题本条目格式 | speceverything-feature-summary §7 |
