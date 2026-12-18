@@ -46,7 +46,7 @@ description: "功能编码实现执行器（TDD 驱动，支持单 Agent 串行�
 
 开始编码前，根据 `任务规划.md` 的泳道标注判定执行模式：
 
-- **单 Agent 串行模式（默认）**：单个 CR 变更、小功能（任务数 ≤ 3 或仅改同一层文件）→ 在单一需求 worktree 内按任务顺序逐个执行 TDD。
+- **单 Agent 串行模式（默认，分批子代理上下文隔离）**：单个 CR 变更或单泳道功能，遵循 speceverything-spec-standards §13 主会话薄总管协议——顶层主会话按每批 2~3 个 Task（或 1 个独立 CR）派发阶段子代理在需求 worktree 内顺序执行 TDD 循环；每批跑绿测试与护栏、补齐反省块并按规范分拆提交后即回传简报并释放该子代理，下一批另起全新编码子代理读取 `任务规划.md` 进度续接。
 - **多 Agent 并行模式（Swarm）**：任务规划中存在 **≥ 2 条标注了独占目录白名单的无依赖泳道**（如新立项 App 的 `Domain / UI / Assets` 并行）→ 严格执行以下四步防冲突协议：
   1. **契约先行（Coordinator 独占）**：先在主需求 worktree 完成前置冻结契约任务（共享接口、DTO、状态契约、Theme Token）并提交；**契约目录冻结后 Worker 只读不改**，确需修改必须回报 Coordinator 统一变更。
   2. **多 Worktree 物理隔离并行**：为每条泳道派发独立 Worker（独立 worktree / `share` 工作区），每个 Worker 严守自身目录白名单，泳道内部同样严格执行 RED → GREEN → REFACTOR 纪律。

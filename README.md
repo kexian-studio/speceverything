@@ -53,10 +53,11 @@
 
 每条错题沉淀**可核对的预防措施**（默认规则、机械检查项、审计门禁），不只是记录个案。已被机械化的陷阱：PS 5.1 编码三坑（BOM / stderr / 控制台解码）、生成物易变字段、行列表同名遮蔽——全部有审计节拦截。
 
-### 9. Token 经济——常驻成本核算到位
+### 9. Token 经济——常驻成本与运行时水位双控
 
 - 注册层（23 条 description）+ 协议层 + vendor 目录 ≈ 4,800 tokens/轮常驻
 - 全部 skill 正文按需加载（progressive disclosure），单次触发成本最大 4,539 tokens
+- 运行时采用**主会话薄总管 + 阶段子代理自动隔离**（speceverything-spec-standards §13）：用户全程留在同一主会话窗口，重执行阶段（原型生成、技术方案、任务拆解、分批 2~3 Task TDD 编码、复核、验收、收口）按阶段派发独立子代理并以磁盘 `specs/` 交接、≤ 500 字简报回传，阶段完结自动释放中间过程上下文，主会话常驻水位稳控在 `< 80K`
 - 估算公式经实测校准：偏低系数 1.298，绝对值按 ×1.3 读数
 
 ### 10. 会话可定位——领号后标题即地址
@@ -187,7 +188,7 @@ D:\Src\SpecEverything\
 → ⑩ 提交与推送（统一提交遗留变更、推送、一次性合并 develop、清理 worktree）
 ```
 
-每个阶段由一个 feature skill 执行；跨阶段的横切纪律（规格目录与索引、worktree 模型、验收证据、收口门禁）由对应 skill 作为唯一定义处持有。
+每个阶段由一个 feature skill 执行；跨阶段的横切纪律（规格目录与索引、worktree 模型、验收证据、收口门禁、阶段子代理上下文隔离）由对应 skill 作为唯一定义处持有。运行时默认按**主会话薄总管模式**（speceverything-spec-standards §13）调度：顶层主会话只负责需求澄清拍板、向用户渲染展示设计图/验收截图与跨阶段衔接，各重执行阶段派发独立子代理落地并在阶段结束时自动释放上下文，用户无需手动切新会话或频繁 `/compact`。
 
 每个阶段完成时，由该阶段 skill 报告下一阶段（编号 + 名称）并**直接进入**——门禁拦的是**内容越级**（在错误的阶段做错误的事），不是**节奏停顿**（每步等人推）。用户随时可说"停"中断。
 
@@ -262,6 +263,7 @@ D:\Src\SpecEverything\
 | 终端与分辨率基线资产（全端 Tier 1/Tier 2 分级矩阵） | speceverything-spec-standards §10 |
 | 迭代时效与事实优先级（历史需求回标与核验） | speceverything-spec-standards §11 + specs/PROJECT-CONTEXT.md |
 | 安装、部署与发布说明资产（目录：总览 + 各环境与客户端独立手册） | speceverything-spec-standards §12 + speceverything-feature-release-deploy §1 / §2.5 |
+| 阶段子代理调度与上下文隔离（主会话薄总管模式） | speceverything-spec-standards §13 |
 | 项目上下文强制读取 | specs/PROJECT-CONTEXT.md |
 | 技术最佳实践检索（mudules/*-usage，未命中则官方文档） | speceverything-feature-tech-design 前置条件·技术实践检索 |
 

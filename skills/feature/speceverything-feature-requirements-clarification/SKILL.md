@@ -127,7 +127,7 @@ AC 写得好，后面每一步都省力。AC 写得烂，后面每一步都在�
 确认完成后：
 1. 读取 `assets/feature-requirements-template.md`
 2. 填充内容，生成最终文档。
-3. 保存到该需求的规格目录 `specs/features/XXX-功能名称-YYYYMMDD/需求说明.md`，并同步更新 `specs/features/index.md`——规格目录结构、索引状态、编号体系与编号交流规则的完整定义见 `speceverything-spec-standards`（唯一定义处）
+3. 保存到该需求的规格目录 `specs/features/XXX-功能名称-YYYYMMDD/需求说明.md`，并同步更新 `specs/features/index.md`——规格目录结构、索引状态、编号体系、编号交流规则与后续阶段子代理调度协议（阶段①在顶层主会话直办拍板，阶段②起派发阶段子代理隔离上下文，见 speceverything-spec-standards §13）的完整定义见 `speceverything-spec-standards`（唯一定义处）
 
 ---
 

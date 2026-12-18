@@ -8,7 +8,7 @@ description: "提交与推送（feature 交付流程的最末环节，feature-su
 > 本 skill 是 feature 交付流程的**最末环节**：在 speceverything-feature-summary 完成复盘、沉淀与交接评估之后，把全流程遗留的一切变更落库推送，之后才允许宣告该需求交付流程全部结束。核心信念：**提交是一次带检查点的交付——每个提交都可独立解释、可回溯，远端永远反映经过验证的状态。**
 
 ## 1. 时机与前置条件（不满足不提交）
-- **触发时机**：feature-release-deploy 完成合并前检查（验收通过、对齐最新 `origin/develop`；⑧ 不做合并）、feature-summary 收口完成之后——把全流程遗留的未提交变更（规格修订、错题本、开发规范、skill 修订、交接文档及收口期间发现的代码修复）统一提交推送，随后执行需求分支到 `develop` 的一次性合并。
+- **触发时机**：feature-release-deploy 完成合并前检查（验收通过、对齐最新 `origin/develop`；⑧ 不做合并）、feature-summary 收口完成之后——遵循 speceverything-spec-standards §13 派发收口提交子代理把全流程遗留的未提交变更（规格修订、错题本、开发规范、skill 修订、交接文档及收口期间发现的代码修复）统一提交推送，随后执行需求分支到 `develop` 的一次性合并。
 - **前置检查**：
   1. 开发与验收均已完成，证据齐备，合并前检查已通过（执行了发布的另须具备发布记录）。
   2. `git status` 列出的未提交变更与收口阶段产物对应，无预期外文件。

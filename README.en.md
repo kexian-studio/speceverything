@@ -53,10 +53,11 @@ Every rule must be backed by either a **real failure incident** (git ledger, mis
 
 Every entry in the mistake log distills **verifiable preventive measures** (default rules, mechanical checks, audit gates), not just one-off incident notes. Already mechanized traps: the three PowerShell 5.1 encoding pitfalls (BOM / stderr / console decoding), volatile generated fields, and row/column list name shadowing — all caught by dedicated audit sections.
 
-### 9. Token Economics — Always-On Cost Accounted For
+### 9. Token Economics — Always-On Cost & Runtime Context Both Controlled
 
 - Registry layer (23 descriptions) + protocol layer + vendored catalog ≈ 4,800 tokens/turn always-on
 - All skill bodies load on demand (progressive disclosure), with a maximum single-trigger cost of 4,539 tokens
+- Runtime execution defaults to **Thin Coordinator Main Session + Per-Stage Subagent Isolation** (`speceverything-spec-standards` §13): the user stays in one main session throughout, while heavy execution stages (prototype generation, tech design, task planning, batched 2–3 Task TDD coding, review, acceptance, closure) are delegated to fresh stage subagents that hand off via on-disk `specs/` and return `≤ 500`-word briefs — automatically discarding intermediate context at each stage boundary and keeping the main session below `80K`
 - Estimation formula calibrated against empirical measurements: underestimate factor 1.298 (multiply estimates by ×1.3 for actuals)
 
 ### 10. Locatable Sessions — Title as Address After Claiming a Number
@@ -187,7 +188,7 @@ D:\Src\SpecEverything\
 → ⑩ Commit & Push (commit remaining changes, push, single merge into develop, clean up worktree)
 ```
 
-Each stage is executed by one feature skill; cross-cutting disciplines (spec directory & index, worktree model, acceptance evidence, closure gates) are owned by their respective single-source-of-truth skills.
+Each stage is executed by one feature skill; cross-cutting disciplines (spec directory & index, worktree model, acceptance evidence, closure gates, stage subagent isolation) are owned by their respective single-source-of-truth skills. At runtime, orchestration follows the **Thin Coordinator Main Session** model (`speceverything-spec-standards` §13): the top-level session handles requirement decisions, renders design/acceptance images directly for the user, and dispatches isolated stage subagents so intermediate context resets automatically between stages without switching chat windows or manual `/compact`.
 
 Upon completing a stage, the skill reports the next stage (ID + name) and **proceeds directly** — gates block **scope jumps** (doing the wrong thing in the wrong stage), not **pacing** (waiting for a nudge at every step). The user can say "stop" at any time to pause.
 
@@ -262,6 +263,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Platform & resolution baseline asset (all-platform Tier 1/Tier 2 matrix) | `speceverything-spec-standards` §10 |
 | Iteration staleness & authority hierarchy (legacy spec back-tagging & verification) | `speceverything-spec-standards` §11 + `specs/PROJECT-CONTEXT.md` |
 | Install, deploy & release runbook asset (dir: index + per-OS & per-client docs) | `speceverything-spec-standards` §12 + `speceverything-feature-release-deploy` §1 / §2.5 |
+| Stage subagent dispatch & context isolation (Thin Coordinator Main Session) | `speceverything-spec-standards` §13 |
 | Mandatory project context reading | `specs/PROJECT-CONTEXT.md` |
 | Tech best-practices lookup (`mudules/*-usage`, fallback to official docs) | `speceverything-feature-tech-design` preconditions · tech practices lookup |
 
