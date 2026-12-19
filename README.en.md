@@ -212,7 +212,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Skill | Responsibility | Key Clauses |
 |---|---|---|
 | `speceverything-feature-requirements-clarification` | Requirements dialogue & AC authoring | Numbered ACs + Given-When-Then; spec dir `specs/features/XXX-Name-YYYYMMDD/` & `index.md` status; ID mentions must include "ID + Name". |
-| `speceverything-feature-hifi-design` | Hi-fi UI design | Design precedes tech design; interactive prototype & region annotation map rendered directly in chat; requires user sign-off to proceed. |
+| `speceverything-feature-hifi-design` | Hi-fi UI design | Design precedes tech design; enforces layout stability (anti-layout-shift, §2.3); interactive prototype & region annotation map rendered directly in chat; requires user sign-off to proceed. |
 | `speceverything-feature-tech-design` | Tech design (approach / architecture / data flow) | Every AC must be mapped in the design (`→ AC-XXX` traceability). |
 | `speceverything-feature-task-planning` | Task breakdown | Vertical slices; every AC traced to at least one task. |
 | `speceverything-feature-implementation` | TDD implementation | No production code without a failing test; 7-question reflection block per task; separate business/test commits; never overturn tech design. |
@@ -247,6 +247,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Spec directory structure & stage document naming | `speceverything-spec-standards` §1–§2 |
 | Index statuses, numbering system & ID communication rules | `speceverything-spec-standards` §3–§6 |
 | AC quality standards (IDs / GWT / 3 scenario categories) | `speceverything-feature-requirements-clarification` |
+| UI layout stability (anti-layout-shift: non-shifting alerts, variable-length text bounds, reserved placeholders) | `speceverything-feature-hifi-design` §2.3 |
 | Worktree branch model & naming | `speceverything-feature-release-deploy` §2 |
 | Phase completion & handoff docs (inside feature spec dir) | `speceverything-spec-standards` §2 |
 | Worktree lifecycle & per-feature database isolation | `speceverything-feature-release-deploy` §2.1 / §2.2 |
