@@ -212,7 +212,7 @@ D:\Src\SpecEverything\
 | Skill | 职责 | 关键条款 |
 |---|---|---|
 | speceverything-feature-requirements-clarification | 需求对话与 AC 产出 | AC 编号 + Given-When-Then；规格目录 `specs/features/XXX-功能名称-YYYYMMDD/` 与 `index.md` 索引状态；编号交流必须「编号 + 名称」。 |
-| speceverything-feature-hifi-design | 高保真 UI 设计 | 设计稿先于技术方案；满足布局稳定性（防布局抖动，§2.3）；原型与标注图当即在会话中渲染展示，经用户定稿才可继续 |
+| speceverything-feature-hifi-design | 高保真 UI 设计 | 设计稿先于技术方案；满足布局稳定性（防布局抖动，§2.3）；多套 UI 方案需抉择时同时交付多套设计稿（§2.4）；原型与标注图当即在会话中渲染展示，经用户定稿才可继续 |
 | speceverything-feature-tech-design | 技术方案（含开发思路/架构图/数据流程图三要素） | 每条 AC 必须在方案中有着落（→ AC-XXX 追溯）。 |
 | speceverything-feature-task-planning | 任务拆分 | 垂直切片；每个 AC 可追溯到至少一个任务。 |
 | speceverything-feature-implementation | TDD 实现 | 无失败测试不写实现；每任务七问反省块；业务/测试分开提交；不推翻技术方案。 |
@@ -248,6 +248,7 @@ D:\Src\SpecEverything\
 | 索引状态与编号体系、编号交流规则 | speceverything-spec-standards §3–§6 |
 | AC 质量标准（编号/GWT/三类场景） | speceverything-feature-requirements-clarification |
 | UI 布局稳定性（防布局抖动：提示不挤流/长短文案防换行跳动/切态预占位） | speceverything-feature-hifi-design §2.3 |
+| UI 多方案抉择（同时交付多套设计稿看图选择，禁止仅文字描述） | speceverything-feature-hifi-design §2.4 |
 | worktree 分支模型与命名 | speceverything-feature-release-deploy §2 |
 | 阶段完成报告与交接文档落位（需求目录内） | speceverything-spec-standards §2 |
 | worktree 生命周期与需求数据库隔离 | speceverything-feature-release-deploy §2.1 / §2.2 |
