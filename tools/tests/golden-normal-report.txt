@@ -1,6 +1,6 @@
 ﻿# Skill Library Mechanical Audit
 
-Verdict: **CLEAN** -- refs checked: 258 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
+Verdict: **CLEAN** -- refs checked: 257 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
 
 ## 1. Section reference check (skill name + SS number -> target heading exists)
 
@@ -154,11 +154,10 @@ Verdict: **CLEAN** -- refs checked: 258 (broken: 0), assets missing: 0, singular
 | skills\feature\speceverything-feature-implementation\SKILL.md:49 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
 | skills\feature\speceverything-feature-implementation\SKILL.md:62 | skills\feature\speceverything-feature-summary\SKILL.md | 4.5 | OK |
 | skills\feature\speceverything-feature-implementation\SKILL.md:73 | skills\speceverything-bugfix-workflow\SKILL.md | 2.1 | OK |
-| skills\feature\speceverything-feature-implementation\SKILL.md:117 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 2 | OK |
-| skills\feature\speceverything-feature-implementation\SKILL.md:136 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
-| skills\feature\speceverything-feature-implementation\SKILL.md:143 | skills\feature\speceverything-feature-summary\SKILL.md | 2 | OK |
-| skills\feature\speceverything-feature-implementation\SKILL.md:151 | skills\feature\speceverything-feature-commit-push\SKILL.md | 3 | OK |
-| skills\feature\speceverything-feature-implementation\SKILL.md:161 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
+| skills\feature\speceverything-feature-implementation\SKILL.md:129 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
+| skills\feature\speceverything-feature-implementation\SKILL.md:136 | skills\feature\speceverything-feature-summary\SKILL.md | 2 | OK |
+| skills\feature\speceverything-feature-implementation\SKILL.md:144 | skills\feature\speceverything-feature-commit-push\SKILL.md | 3 | OK |
+| skills\feature\speceverything-feature-implementation\SKILL.md:154 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
 | skills\feature\speceverything-feature-release-deploy\SKILL.md:11 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
 | skills\feature\speceverything-feature-release-deploy\SKILL.md:11 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
 | skills\feature\speceverything-feature-release-deploy\SKILL.md:16 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.5 | OK |
@@ -295,9 +294,9 @@ Verdict: **CLEAN** -- refs checked: 258 (broken: 0), assets missing: 0, singular
 
 | skill | chars | cjk | ascii | ~tokens |
 |---|---|---|---|---|
-| speceverything-spec-standards | 12419 | 5964 | 4396 | 7063 |
+| speceverything-spec-standards | 12632 | 6097 | 4443 | 7208 |
 | speceverything-feature-release-deploy | 8584 | 4731 | 2472 | 5349 |
-| speceverything-feature-implementation | 7163 | 4018 | 1805 | 4470 |
+| speceverything-feature-implementation | 7486 | 4175 | 1934 | 4659 |
 | speceverything-feature-summary | 6888 | 4078 | 1562 | 4469 |
 | speceverything-feature-blackbox-test | 6892 | 3824 | 1834 | 4283 |
 | speceverything-feature-hifi-design | 5774 | 3365 | 1440 | 3725 |
@@ -318,7 +317,7 @@ Verdict: **CLEAN** -- refs checked: 258 (broken: 0), assets missing: 0, singular
 | speceverything-project-product-overview | 1452 | 625 | 545 | 762 |
 | speceverything-project-tech-stack | 1553 | 573 | 641 | 734 |
 | speceverything-project-structure | 1644 | 510 | 837 | 720 |
-| **TOTAL (23 SKILL.md)** | **108161** | **52948** | | **61833** |
+| **TOTAL (23 SKILL.md)** | **108697** | **53238** | | **62167** |
 
 ## 5. mudules/*-usage directory-tree requirement
 
@@ -360,7 +359,7 @@ Index statuses unknown: 0
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 109 (non-conventional: 0)
+Commit subjects checked: 110 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|
