@@ -295,9 +295,9 @@ Verdict: **CLEAN** -- refs checked: 258 (broken: 0), assets missing: 0, singular
 
 | skill | chars | cjk | ascii | ~tokens |
 |---|---|---|---|---|
-| speceverything-spec-standards | 13832 | 6594 | 4886 | 7816 |
+| speceverything-spec-standards | 14052 | 6616 | 5048 | 7878 |
 | speceverything-feature-release-deploy | 8584 | 4731 | 2472 | 5349 |
-| speceverything-feature-implementation | 7567 | 4214 | 1963 | 4705 |
+| speceverything-feature-implementation | 7561 | 4218 | 1954 | 4707 |
 | speceverything-feature-summary | 6888 | 4078 | 1562 | 4469 |
 | speceverything-feature-blackbox-test | 7151 | 3991 | 1889 | 4464 |
 | speceverything-feature-hifi-design | 5774 | 3365 | 1440 | 3725 |
@@ -318,7 +318,7 @@ Verdict: **CLEAN** -- refs checked: 258 (broken: 0), assets missing: 0, singular
 | speceverything-project-product-overview | 1452 | 625 | 545 | 762 |
 | speceverything-project-tech-stack | 1553 | 573 | 641 | 734 |
 | speceverything-project-structure | 1644 | 510 | 837 | 720 |
-| **TOTAL (23 SKILL.md)** | **110237** | **53941** | | **63002** |
+| **TOTAL (23 SKILL.md)** | **110451** | **53967** | | **63066** |
 
 ## 5. mudules/*-usage directory-tree requirement
 
@@ -360,7 +360,7 @@ Index statuses unknown: 0
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 117 (non-conventional: 0)
+Commit subjects checked: 118 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|
