@@ -194,6 +194,7 @@ D:\Src\SpecEverything\
 
 **默认连续推进。** 仅在以下不可替代的人工确认点停下等用户点头：
 - ② **设计定稿**——用户点头才能进技术设计（hifi-design 自身门禁）
+- ⑤ **开发前并行冲突评估（高冲突）**——检测到与其他正在开发的需求代码冲突较大时暂停，等前置需求开发完成合入后再拉取最新代码开发（冲突小不暂停，留待合并时解决；见 `speceverything-feature-implementation`）
 - ⑦ **验收结论**——用户确认才能进合并（blackbox-test 自身门禁）
 - 复盘中发现 **C2 方案性问题 / C3 行为与规格不符**——需用户裁决路由
 - ③④⑥ 中发现**多种可行方案各有利弊**且影响核心行为——列出推荐继续，用户反对才停
@@ -215,7 +216,7 @@ D:\Src\SpecEverything\
 | speceverything-feature-hifi-design | 高保真 UI 设计 | 设计稿先于技术方案；满足布局稳定性（防布局抖动，§2.3）；多套 UI 方案需抉择时同时交付多套设计稿（§2.4）；原型与标注图当即在会话中渲染展示，经用户定稿才可继续 |
 | speceverything-feature-tech-design | 技术方案（含开发思路/架构图/数据流程图三要素） | 每条 AC 必须在方案中有着落（→ AC-XXX 追溯）。 |
 | speceverything-feature-task-planning | 任务拆分 | 垂直切片；每个 AC 可追溯到至少一个任务。 |
-| speceverything-feature-implementation | TDD 实现 | 无失败测试不写实现；每任务七问反省块；业务/测试分开提交；不推翻技术方案。 |
+| speceverything-feature-implementation | TDD 实现 | 开发前并行冲突评估（高冲突暂停待合入拉新，低冲突继续留待合并解决）；无失败测试不写实现；每任务自检反省；业务/测试分开提交；不推翻技术方案。 |
 | speceverything-feature-code-review | 代码复核（黑盒验收前的质量门） | 三维度：过度设计逐项清点 / 架构符合性 / 规范符合性；C1 直接修、C2 回技术方案、C3 走 bugfix-workflow；不通过不得进入验收 |
 | speceverything-feature-blackbox-test | 真实用户模拟验收（含按需盲测与总表） | 全端真实入口按 AC 分级验收（Web 测试优先使用自带浏览器，Tier 1 全交互流 + Tier 2 边界巡检）；截图磁盘留证 + 会话展示双轨不可替代；日常单功能与常规 UI/CR 默认单遍验收，仅全新核心主流程/全局导航大改版或发版前整站回归触发信息隔离盲测并维护项目级盲测用例总表 |
 | speceverything-feature-evolution | 需求变更 | 变更走 CR 编号流程；行为与既定规格不符走 bugfix-workflow，两者不混用 |
@@ -252,7 +253,7 @@ D:\Src\SpecEverything\
 | worktree 分支模型与命名 | speceverything-feature-release-deploy §2 |
 | 阶段完成报告与交接文档落位（需求目录内） | speceverything-spec-standards §2 |
 | worktree 生命周期与需求数据库隔离 | speceverything-feature-release-deploy §2.1 / §2.2 |
-| TDD 铁律、回归口径、任务反省块 | speceverything-feature-implementation |
+| 开发前并行冲突评估、TDD 铁律、回归口径、任务反省块 | speceverything-feature-implementation |
 | 代码复核三维度与处置路由（C1/C2/C3） | speceverything-feature-code-review |
 | 提交纪律（业务/测试分开提交）与推送核对 | speceverything-feature-commit-push §3–§5 |
 | Web 浏览器测试工具优先级（优先自带浏览器） | speceverything-feature-blackbox-test §2 |
@@ -273,7 +274,8 @@ D:\Src\SpecEverything\
 
 - **编号交流**：提及 F00X / CR-XXX / BUG-XXX / Task-XX / AC-XXX 时必须同时给出名称。
 - **领号制**：选号 = 领号——在 `specs/编号登记册.md` 登记一行并**立即提交推送** origin/develop，推送成功即持有；选号前必须 `git fetch` 以登记册为准（详见 spec-standards 第 4.2 节）。领号后立即更新会话标题为「编号-名称-日期」。
-- **默认连续推进**：阶段间衔接不设节奏门——skill 完成即报告即进入；仅在 ②设计定稿、⑦验收结论、C2/C3 路由点、用户说"停"时停下。
+- **默认连续推进**：阶段间衔接不设节奏门——skill 完成即报告即进入；仅在 ②设计定稿、⑤开发前高冲突暂停、⑦验收结论、C2/C3 路由点、用户说"停"时停下。
+- **开发前并行冲突评估**：准备编码前先核查其他正在开发的需求（活跃 worktree / 未合并分支）与当前需求的代码冲突度——高冲突暂停等待其完成合入，再拉取最新代码开发；低/无冲突正常推进，合并时解决冲突（详见 speceverything-feature-implementation）。
 - **一次合并与发布防呆**：每需求到 `develop` 只合并一次（⑩ 收口提交推送后执行）；发布为管道外独立动作，测试环境批次发布单入口或由 CI 队列执行，正式环境只从 `main` 经测试安全晋级按需触发（speceverything-feature-release-deploy §2.5）；发布前确认目标环境并核对分支一致性与线上前值，不用登记册写 Git 文件锁（release-deploy 第 2.3 节）。
 - **证据双轨**：验收截图既要落盘到规格目录 `验收截图/`，也要当即在会话中渲染给用户看。
 - **收口门禁**：种子评估、复盘、交接文档未完成时，不得声明"交付流程全部完成"；禁止 force 删除等绕过手段。

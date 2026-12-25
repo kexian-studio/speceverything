@@ -194,6 +194,7 @@ Upon completing a stage, the skill reports the next stage (ID + name) and **proc
 
 **Continuous flow by default.** The workflow pauses for human confirmation only at these irreplaceable checkpoints:
 - ② **Design Sign-off** — user approval required before entering tech design (`hifi-design` gate)
+- ⑤ **Pre-Development Parallel Conflict Assessment (High Conflict)** — pauses when substantial code overlap is detected with other in-progress features, waiting until they finish and merge before pulling latest code to start (low/no conflict proceeds normally and resolves at merge; see `speceverything-feature-implementation`)
 - ⑦ **Acceptance Verdict** — user confirmation required before merging (`blackbox-test` gate)
 - **C2 plan-level issues / C3 spec-behavior mismatches** found during review — requires user routing decision
 - **Multiple viable options with trade-offs** affecting core behavior in ③④⑥ — state recommendation and continue; pause only if the user objects
@@ -215,7 +216,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | `speceverything-feature-hifi-design` | Hi-fi UI design | Design precedes tech design; enforces layout stability (anti-layout-shift, §2.3); delivers mockups for every option when multiple UI solutions need a user decision (§2.4); interactive prototype & region annotation map rendered directly in chat; requires user sign-off to proceed. |
 | `speceverything-feature-tech-design` | Tech design (approach / architecture / data flow) | Every AC must be mapped in the design (`→ AC-XXX` traceability). |
 | `speceverything-feature-task-planning` | Task breakdown | Vertical slices; every AC traced to at least one task. |
-| `speceverything-feature-implementation` | TDD implementation | No production code without a failing test; 7-question reflection block per task; separate business/test commits; never overturn tech design. |
+| `speceverything-feature-implementation` | TDD implementation | Pre-development parallel conflict assessment (pause on high conflict until merged & pull latest; proceed on low conflict and resolve at merge); no production code without a failing test; per-task self-check; separate business/test commits; never overturn tech design. |
 | `speceverything-feature-code-review` | Code review (quality gate before black-box acceptance) | 3 dimensions: over-engineering audit / architecture compliance / standards compliance; C1 fix inline, C2 return to tech design, C3 route to `bugfix-workflow`; blocks acceptance until passed. |
 | `speceverything-feature-blackbox-test` | Real-user simulation acceptance (on-demand blind test & master table) | Exercise real entry points across all target platforms (Web testing defaults to the built-in browser; Tier 1 full flows + Tier 2 boundary checks); dual-track screenshots mandatory; routine features/UI CRs complete in a single AC acceptance pass, triggering isolated blind tests only for brand-new core flows, global navigation overhauls, or pre-release full-site sweeps while keeping the blind test master table up to date. |
 | `speceverything-feature-evolution` | Requirement changes | Changes follow `CR` numbering; behavior deviating from spec goes to `bugfix-workflow` — never conflated. |
@@ -252,7 +253,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Worktree branch model & naming | `speceverything-feature-release-deploy` §2 |
 | Phase completion & handoff docs (inside feature spec dir) | `speceverything-spec-standards` §2 |
 | Worktree lifecycle & per-feature database isolation | `speceverything-feature-release-deploy` §2.1 / §2.2 |
-| TDD iron law, regression scope & task reflection blocks | `speceverything-feature-implementation` |
+| Pre-development parallel conflict assessment, TDD iron law, regression scope & task reflection blocks | `speceverything-feature-implementation` |
 | Code review 3 dimensions & disposition routing (C1/C2/C3) | `speceverything-feature-code-review` |
 | Commit discipline (separate business/test commits) & push verification | `speceverything-feature-commit-push` §3–§5 |
 | Web browser testing tool priority (built-in browser first) | `speceverything-feature-blackbox-test` §2 |
@@ -273,7 +274,8 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 
 - **ID Communication**: Always include the name alongside any `F00X` / `CR-XXX` / `BUG-XXX` / `Task-XX` / `AC-XXX` reference.
 - **Ticket-Based Numbering**: Picking an ID = claiming it — add a row to `specs/编号登记册.md` and **immediately commit and push** to `origin/develop`; a successful push grants ownership. Always `git fetch` first and treat the registry as authoritative (see `spec-standards` §4.2). Update the session title to `ID-Name-Date` immediately after claiming.
-- **Continuous Flow by Default**: No pacing gates between stages — skills report and proceed upon completion; pause only at ② design sign-off, ⑦ acceptance verdict, C2/C3 routing points, or when the user says "stop".
+- **Continuous Flow by Default**: No pacing gates between stages — skills report and proceed upon completion; pause only at ② design sign-off, ⑤ pre-development high-conflict pause, ⑦ acceptance verdict, C2/C3 routing points, or when the user says "stop".
+- **Pre-Development Parallel Conflict Assessment**: Before coding, inspect other in-progress features (active worktrees / unmerged branches) for code overlap — pause on high conflict until they finish and merge, then pull latest code before starting; on low/no conflict, proceed normally and resolve at merge (see `speceverything-feature-implementation`).
 - **One-Merge Model & Release Guardrails**: Each feature merges into `develop` exactly once (executed by ⑩ after closure commits); releases are out-of-pipeline standalone actions — test-env batch releases via single entry or a CI queue, production only from `main` via safe test-to-prod promotion on demand (`speceverything-feature-release-deploy` §2.5); target-env confirmation, branch-consistency, and live-version pre-flight checks instead of Git lock files (`speceverything-feature-release-deploy` §2.3).
 - **Dual-Track Evidence**: Acceptance screenshots must both be saved to `验收截图/` in the spec directory and rendered immediately in the chat for the user to inspect.
 - **Closure Gate**: Never declare "delivery fully complete" until seed data evaluation, retrospective, and handoff docs are finished; force-delete workarounds are prohibited.

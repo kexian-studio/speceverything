@@ -42,6 +42,7 @@ description: "合并前检查与发布。一次合并模型：⑧ 只做合并�
 - **复用前占用检查（强制）**：已有需求继续开发时，先确认其专属 worktree 是否空闲——检查 `git status` 是否有非本会话的未提交改动、是否有残留进程/占用端口、是否有其他会话正在该 worktree 内工作。被占用时**不得复用**，按下面的粒度升级规则新建 worktree。
 - **并行粒度升级**：默认一需求一 worktree；当同一需求的多个任务或多个变更（CR）需要并行执行（如多个会话同时开工）时，按实际并行单元隔离——一任务一 worktree、一变更一 worktree，从需求分支或 `develop` 切出，命名在需求编号下追加单元编号：`<需求编号>-CR<XXX>-<中文主题>`、`<需求编号>-Task<XX>-<中文主题>`。单任务 worktree 合并回需求分支（或 `develop`）后随该需求生命周期一并清理。
 - 并行 worktree 之间隔离端口、输出目录和可变测试数据；数据库按需求数据库隔离（见 §2.2）。
+- **并行需求开发前冲突评估**：多个需求并行准备编码前，先按 speceverything-feature-implementation「开发前并行冲突评估」核对与其他进行中需求的代码冲突度——冲突大则暂停待其合入并拉取最新代码后再开发，冲突小则正常并行、合并时解决冲突。
 **及时清理（强制）**：
 - 默认时序：⑧ 合并前检查（不合并）→ speceverything-feature-summary 收口 → speceverything-feature-commit-push 提交推送收口产物 → **一次性合并需求分支到 `develop` 并推送** → **由 speceverything-feature-commit-push 执行 worktree 清理**（本 skill 只定义清理规则与检查清单，合并与删除一律由 speceverything-feature-commit-push 执行，单发例外流程相同）。
 

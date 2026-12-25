@@ -138,7 +138,7 @@ description: "BUG 修复工作流。当用户报告 bug、错误、异常行为�
 
 修复代码不是改完报告就结束，落点必须接入交付管道：
 
-1. **修复代码按 speceverything-feature-release-deploy §2.1 切独立 worktree**（该需求已有 worktree 且空闲时复用；禁止直接改主分区或集成分支）；
+1. **修复代码按 speceverything-feature-release-deploy §2.1 切独立 worktree**（该需求已有 worktree 且空闲时复用；禁止直接改主分区或集成分支）；动手改代码前按 speceverything-feature-implementation「开发前并行冲突评估」核查其他进行中需求的代码冲突（高冲突先暂停待其合入拉新后再改，低冲突直接改并留待合并解决）；
 2. **修复完成走 speceverything-feature-commit-push 合并回 `develop`**——默认只合不发，与其他需求/变更一起攒批次发布；
 3. **紧急线上 bug 才走单发例外**（用户明确指定），须按 release-deploy §4 留发布记录。
 
