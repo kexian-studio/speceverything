@@ -1,6 +1,6 @@
 ﻿# Skill Library Mechanical Audit
 
-Verdict: **CLEAN** -- refs checked: 258 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
+Verdict: **CLEAN** -- refs checked: 259 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
 
 ## 1. Section reference check (skill name + SS number -> target heading exists)
 
@@ -107,6 +107,7 @@ Verdict: **CLEAN** -- refs checked: 258 (broken: 0), assets missing: 0, singular
 | mudules\speceverything-wpf-usage\references\04-performance-and-leaks.md:48 | mudules\speceverything-wpf-usage\references\04-performance-and-leaks.md | 5 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:13 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:13 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:13 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:13 | skills\standard\speceverything-spec-standards\SKILL.md | 6 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:43 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:51 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 2.3 | OK |
@@ -231,9 +232,9 @@ Verdict: **CLEAN** -- refs checked: 258 (broken: 0), assets missing: 0, singular
 | skills\standard\speceverything-spec-standards\SKILL.md:132 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 1 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:138 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.5 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:142 | skills\feature\speceverything-feature-summary\SKILL.md | 4.8 | OK |
-| skills\standard\speceverything-spec-standards\SKILL.md:188 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 3 | OK |
-| skills\standard\speceverything-spec-standards\SKILL.md:188 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 6 | OK |
-| skills\standard\speceverything-spec-standards\SKILL.md:188 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
+| skills\standard\speceverything-spec-standards\SKILL.md:189 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 3 | OK |
+| skills\standard\speceverything-spec-standards\SKILL.md:189 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 6 | OK |
+| skills\standard\speceverything-spec-standards\SKILL.md:189 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
 | specs\GUARDRAILS.md:20 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.1 | OK |
 | specs\PROJECT-CONTEXT.md:14 | skills\standard\speceverything-spec-standards\SKILL.md | 11 | OK |
 | specs\design\架构.md:3 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
@@ -295,11 +296,11 @@ Verdict: **CLEAN** -- refs checked: 258 (broken: 0), assets missing: 0, singular
 
 | skill | chars | cjk | ascii | ~tokens |
 |---|---|---|---|---|
-| speceverything-spec-standards | 14173 | 6689 | 5086 | 7961 |
-| speceverything-feature-implementation | 9741 | 5411 | 2565 | 6053 |
+| speceverything-spec-standards | 14621 | 6981 | 5190 | 8279 |
+| speceverything-feature-implementation | 9771 | 5440 | 2565 | 6082 |
 | speceverything-feature-release-deploy | 8724 | 4816 | 2514 | 5445 |
+| speceverything-feature-blackbox-test | 7349 | 4139 | 1917 | 4619 |
 | speceverything-feature-summary | 6888 | 4078 | 1562 | 4469 |
-| speceverything-feature-blackbox-test | 7151 | 3991 | 1889 | 4464 |
 | speceverything-feature-hifi-design | 5774 | 3365 | 1440 | 3725 |
 | speceverything-feature-code-review | 6248 | 3066 | 2092 | 3589 |
 | speceverything-feature-tech-design | 5330 | 3085 | 1289 | 3408 |
@@ -318,7 +319,7 @@ Verdict: **CLEAN** -- refs checked: 258 (broken: 0), assets missing: 0, singular
 | speceverything-project-product-overview | 1452 | 625 | 545 | 762 |
 | speceverything-project-tech-stack | 1553 | 573 | 641 | 734 |
 | speceverything-project-structure | 1644 | 510 | 837 | 720 |
-| **TOTAL (23 SKILL.md)** | **112994** | **55376** | | **64658** |
+| **TOTAL (23 SKILL.md)** | **113670** | **55845** | | **65160** |
 
 ## 5. mudules/*-usage directory-tree requirement
 
@@ -360,7 +361,7 @@ Index statuses unknown: 0
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 119 (non-conventional: 0)
+Commit subjects checked: 120 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|
