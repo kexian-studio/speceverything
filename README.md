@@ -135,7 +135,7 @@ D:\Src\SpecEverything\
 │      │  ├── 验收截图/            #     F001-AC003-移动端选中状态.png（blackbox-test）
 │      │  ├── 过程复盘.md          #     效率损失排查 + 改进闭环（feature-summary）
 │      │  ├── F001_实现阶段_完成报告.md #     阶段完成报告（feature-implementation）
-│      │  ├── 交接-YYYYMMDD-F001清完.md #     会话交接文档（feature-summary）
+│      │  ├── 交接-YYYYMMDD-F001.md #     按需临时交接件（仅未完结续跑时由 feature-summary 生成）
 │      │  └── 交付记录.md          #     提交哈希/发布记录/种子评估结论
 │      └── F002-…
 │
@@ -159,7 +159,7 @@ D:\Src\SpecEverything\
 │  │  ├── speceverything-feature-code-review/                  # ⑥ 代码复核（过度设计/架构/规范三维度）
 │  │  ├── speceverything-feature-blackbox-test/                # ⑦ 真实用户模拟验收（证据双轨）
 │  │  ├── speceverything-feature-release-deploy/              # ⑧ 合并 + 发布（worktree 模型唯一定义处）
-│  │  ├── speceverything-feature-summary/                     # ⑨ 复盘收口：复盘/沉淀/交接（含 2 个模板）
+│  │  ├── speceverything-feature-summary/                     # ⑨ 复盘收口：复盘/沉淀/会话评估（含 2 个模板）
 │  │  ├── speceverything-feature-commit-push/                 # ⑩ 提交与推送（最末环节）
 │  │  └── speceverything-feature-evolution/                   # 变更流程（CR-XXX）
 │  └── project/                     #   项目级：启动与技术治理
@@ -184,7 +184,7 @@ D:\Src\SpecEverything\
 ```
 ① 需求分析 → ② UI 设计稿 → ③ 技术设计 → ④ 任务规划 → ⑤ 实现(TDD) → ⑥ 代码复核 → ⑦ 黑盒验收
 → ⑧ 合并前检查（验收通过、对齐 origin/develop，不合并；发布为管道外独立动作，不属于流程步骤）
-→ ⑨ 复盘收口（种子数据评估 → 过程复盘 → 知识沉淀 → 会话交接）
+→ ⑨ 复盘收口（种子数据评估 → 过程复盘 → 知识沉淀 → 会话延续评估）
 → ⑩ 提交与推送（统一提交遗留变更、推送、一次性合并 develop、清理 worktree）
 ```
 
@@ -222,7 +222,7 @@ D:\Src\SpecEverything\
 | speceverything-feature-evolution | 需求变更 | 变更走 CR 编号流程；行为与既定规格不符走 bugfix-workflow，两者不混用 |
 | speceverything-feature-release-deploy | worktree 分支模型 + 合并前检查与发布 | 一需求一 worktree（含清理与需求数据库隔离，唯一定义处）；一次合并模型：⑧ 只做合并前检查，需求分支由 ⑩ 一次性合并 `develop`；测试环境批次发布与正式环境安全晋级上线（只从 `main` 发，§2.5）为管道外独立动作，发布前确认目标环境并核对安装部署与发布说明；发布记录齐全才可声明上线完成。 |
 | speceverything-feature-commit-push | 提交与推送（feature 最末环节，复盘沉淀之后落库） | 变更清单核对 + 秘密扫描；业务/测试分开提交（唯一定义处）；收口提交后**一次性合并 develop**再清理 worktree；推送后核对远端；完成后才可宣告交付全部结束 |
-| speceverything-feature-summary | 复盘与沉淀（流程收口） | 种子数据评估 → 过程复盘 → 知识沉淀 → 会话交接；四步未完成不得标记交付全部完成 |
+| speceverything-feature-summary | 复盘与沉淀（流程收口） | 种子数据评估 → 过程复盘 → 知识沉淀 → 会话延续评估（需求彻底收口不写交接文档）；四步未完成不得标记交付全部完成 |
 
 ### 项目级（skills/project/）
 
@@ -259,7 +259,7 @@ D:\Src\SpecEverything\
 | Web 浏览器测试工具优先级（优先自带浏览器） | speceverything-feature-blackbox-test §2 |
 | 验收证据纪律（双轨：磁盘 + 会话展示） | speceverything-feature-blackbox-test §6 |
 | 信息隔离盲测模式（触发/隔离/分级放行） | speceverything-feature-blackbox-test §10 |
-| 种子数据评估、过程复盘、会话交接、收口门禁 | speceverything-feature-summary |
+| 种子数据评估、过程复盘、会话延续评估、收口门禁 | speceverything-feature-summary |
 | 错题本条目格式 | speceverything-feature-summary §7 |
 | 阶段边界与越界拦截 | specs/GUARDRAILS.md + 各 skill 自带边界声明 |
 | 全局架构资产（specs/design/架构.md）与同步义务 | speceverything-spec-standards §9 + speceverything-feature-tech-design 全局架构同步条款 |
@@ -278,7 +278,7 @@ D:\Src\SpecEverything\
 - **开发前并行冲突评估**：准备编码前先核查其他正在开发的需求（活跃 worktree / 未合并分支）与当前需求的代码冲突度——高冲突暂停等待其完成合入，再拉取最新代码开发；低/无冲突正常推进，合并时解决冲突（详见 speceverything-feature-implementation）。
 - **一次合并与发布防呆**：每需求到 `develop` 只合并一次（⑩ 收口提交推送后执行）；发布为管道外独立动作，测试环境批次发布单入口或由 CI 队列执行，正式环境只从 `main` 经测试安全晋级按需触发（speceverything-feature-release-deploy §2.5）；发布前确认目标环境并核对分支一致性与线上前值，不用登记册写 Git 文件锁（release-deploy 第 2.3 节）。
 - **证据双轨**：验收截图既要落盘到规格目录 `验收截图/`，也要当即在会话中渲染给用户看。
-- **收口门禁**：种子评估、复盘、交接文档未完成时，不得声明"交付流程全部完成"；禁止 force 删除等绕过手段。
+- **收口门禁**：种子评估、复盘、沉淀与会话延续评估未完成时，不得声明"交付流程全部完成"；禁止 force 删除等绕过手段。
 - **错题本**：`specs/错题本.md`，条目**尾部追加**（禁止顶部插入），条目必须沉淀"可核对的预防措施"，同类问题第三次出现前必须有规则拦截。
 - **范围纪律（Ad-hoc）**：管道外的单点任务——本体改完即停、最小验收、一句话记档、延伸项列出来问；不默认往下走（GUARDRAILS 第 1.1 节）。
 - **迭代时效与事实优先级**：冲突时以 `当前代码 + specs/design/ 全局资产 > 进行中的需求/CR > 已归档历史需求` 为准；已归档 `specs/features/` 仅作历史背景与决策追溯。跨需求演进/取代时须回标旧需求 `index.md` 状态注记与 `需求说明.md` 顶部时效声明，同需求 CR 须同步更新同目录受影响产物（speceverything-spec-standards §11）。

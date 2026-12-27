@@ -135,7 +135,7 @@ D:\Src\SpecEverything\
 │      │  ├── 验收截图/            #     F001-AC003-移动端选中状态.png (blackbox-test)
 │      │  ├── 过程复盘.md          #     Efficiency loss analysis + closed-loop improvements (feature-summary)
 │      │  ├── F001_实现阶段_完成报告.md #     Phase completion report (feature-implementation)
-│      │  ├── 交接-YYYYMMDD-F001清完.md #     Session handoff document (feature-summary)
+│      │  ├── 交接-YYYYMMDD-F001.md #     Optional handoff doc (only when continuing an unfinished feature across sessions)
 │      │  └── 交付记录.md          #     Commit hashes / release log / seed data evaluation
 │      └── F002-…
 │
@@ -184,7 +184,7 @@ D:\Src\SpecEverything\
 ```text
 ① Requirements → ② Hi-Fi UI Design → ③ Tech Design → ④ Task Planning → ⑤ Implementation (TDD) → ⑥ Code Review → ⑦ Black-Box Acceptance
 → ⑧ Pre-merge check (acceptance passed, aligned with origin/develop — no merge; releases are out-of-pipeline standalone actions, not part of the flow)
-→ ⑨ Retrospective & Closure (seed data evaluation → process retrospective → knowledge capture → session handoff)
+→ ⑨ Retrospective & Closure (seed data evaluation → process retrospective → knowledge capture → session continuity assessment)
 → ⑩ Commit & Push (commit remaining changes, push, single merge into develop, clean up worktree)
 ```
 
@@ -222,7 +222,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | `speceverything-feature-evolution` | Requirement changes | Changes follow `CR` numbering; behavior deviating from spec goes to `bugfix-workflow` — never conflated. |
 | `speceverything-feature-release-deploy` | Worktree branch model + pre-merge check & release | One worktree per feature (incl. cleanup & per-feature DB isolation, single source of truth); one-merge model: ⑧ runs pre-merge check only, ⑩ merges into `develop` exactly once; test-env batch releases and safe test-to-prod promotion (from `main` only, §2.5) are out-of-pipeline standalone actions requiring target-env confirmation and runbook checks; release log required before declaring done. |
 | `speceverything-feature-commit-push` | Commit & push (final stage after retrospective) | Diff audit + secret scan; separate business/test commits (single source of truth); **single merge into `develop`** after closure commits before removing worktree; verify remote after push; only then declare delivery complete. |
-| `speceverything-feature-summary` | Retrospective & knowledge capture (closure) | Seed data evaluation → process retrospective → knowledge capture → session handoff; all 4 steps required before marking delivery complete. |
+| `speceverything-feature-summary` | Retrospective & knowledge capture (closure) | Seed data evaluation → process retrospective → knowledge capture → session continuity assessment (no handoff doc once fully closed); all 4 steps required before marking delivery complete. |
 
 ### Project-Level (`skills/project/`)
 
@@ -259,7 +259,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Web browser testing tool priority (built-in browser first) | `speceverything-feature-blackbox-test` §2 |
 | Acceptance evidence discipline (dual-track: disk + chat display) | `speceverything-feature-blackbox-test` §6 |
 | Information-isolated blind testing mode (triggers / isolation / gating) | `speceverything-feature-blackbox-test` §10 |
-| Seed data evaluation, retrospective, session handoff & closure gates | `speceverything-feature-summary` |
+| Seed data evaluation, retrospective, session continuity assessment & closure gates | `speceverything-feature-summary` |
 | Mistake log entry format | `speceverything-feature-summary` §7 |
 | Stage boundaries & scope-jump interception | `specs/GUARDRAILS.md` + each skill's boundary declaration |
 | Global architecture asset (`specs/design/架构.md`) & sync duty | `speceverything-spec-standards` §9 + `speceverything-feature-tech-design` global arch sync clause |
@@ -278,7 +278,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 - **Pre-Development Parallel Conflict Assessment**: Before coding, inspect other in-progress features (active worktrees / unmerged branches) for code overlap — pause on high conflict until they finish and merge, then pull latest code before starting; on low/no conflict, proceed normally and resolve at merge (see `speceverything-feature-implementation`).
 - **One-Merge Model & Release Guardrails**: Each feature merges into `develop` exactly once (executed by ⑩ after closure commits); releases are out-of-pipeline standalone actions — test-env batch releases via single entry or a CI queue, production only from `main` via safe test-to-prod promotion on demand (`speceverything-feature-release-deploy` §2.5); target-env confirmation, branch-consistency, and live-version pre-flight checks instead of Git lock files (`speceverything-feature-release-deploy` §2.3).
 - **Dual-Track Evidence**: Acceptance screenshots must both be saved to `验收截图/` in the spec directory and rendered immediately in the chat for the user to inspect.
-- **Closure Gate**: Never declare "delivery fully complete" until seed data evaluation, retrospective, and handoff docs are finished; force-delete workarounds are prohibited.
+- **Closure Gate**: Never declare "delivery fully complete" until seed data evaluation, retrospective, knowledge capture, and session continuity assessment are finished; force-delete workarounds are prohibited.
 - **Mistake Log**: `specs/错题本.md` is **append-only at the bottom** (never insert at the top); every entry must capture verifiable preventive measures, and any recurring issue must have a rule blocking it before a third occurrence.
 - **Scope Discipline (Ad-hoc)**: For single-shot tasks outside the pipeline — finish only what was asked, run minimal verification, log a brief summary, and list optional follow-ups for the user to choose rather than proceeding automatically (`specs/GUARDRAILS.md`, Section 1.1).
 - **Iteration Staleness & Authority Hierarchy**: On conflict, truth follows `current code + specs/design/ global assets > in-progress feature/CR > archived specs/features/`; archived feature dirs are historical references only. Cross-feature evolution/superseding must back-tag the old feature's `index.md` status note and top-of-spec staleness banner, and in-feature CRs must keep all affected sibling artifacts in sync (`speceverything-spec-standards` §11).

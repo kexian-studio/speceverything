@@ -25,7 +25,7 @@ description: "规格创建规范（specs/ 体系、命名体系与阶段子代�
 | `验收截图/` | speceverything-feature-blackbox-test（临时验收留证，需求合入归档前可清理） |
 | `过程复盘.md` | speceverything-feature-summary（仅记可量化改进项，无异常不写流水账） |
 | `代码路径.md` | speceverything-feature-summary |
-| `交接-<YYYYMMDD>-<需求编号>清完.md` | speceverything-feature-summary（临时交接件，下一会话接手后删除） |
+| `交接-<YYYYMMDD>-<需求编号>.md` | speceverything-feature-summary（按需临时件：仅中途换会话续做或存在未完结遗留项时产出，接手收口后删除；需求彻底收口时不建） |
 | `测试用例.md` | speceverything-feature-blackbox-test |
 | `盲测用例.md` | speceverything-feature-blackbox-test（触发盲测时产出；豁免时不建） |
 | `交付记录.md` | summary（种子评估）→ release-deploy（合并检查）→ commit-push（合并哈希与清理确认） |
