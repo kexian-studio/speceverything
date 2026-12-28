@@ -101,7 +101,7 @@
 > 下图为**运行后完整状态**：`specs/` 与 `docs/` 下除 PROJECT-CONTEXT.md、GUARDRAILS.md 外的文档均由各阶段 skill 在实际交付中生成。首个需求 **F001（审计变异测试）已于 2026-11-27 完成全流程交付**（证据：`specs/features/F001-审计变异测试-20261127/交付记录.md`）；树中其余示例路径仍为示意结构，由后续需求逐目录落成。
 
 ```text
-D:\Src\SpecEverything\
+SpecEverything/
 │
 ├── README.md                        # 本文件：工作区总览
 ├── README.en.md                     # 英文版工作区总览
