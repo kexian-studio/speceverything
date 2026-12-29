@@ -11,6 +11,7 @@ description: "高保真 UI 设计。当需求涉及 UI、界面、页面、交�
 - **时机**：需求文档与 AC 确认后、技术方案编写前，是独立步骤；设计定稿后才写技术方案。
 - **执行载体**：遵循 speceverything-spec-standards §13 主会话薄总管协议——顶层主会话派发独立设计子代理生成原型与区域标注图落盘，收到回传路径后由顶层主会话按 §3 向用户展示并收集定稿意见（微调时唤醒原设计子代理复用热缓存）；多方案抉择（speceverything-feature-hifi-design §2.4）可并行派发多个设计子代理各出一套，但须共享同一份对比基准（数据、视口、状态）。
 - **门禁**：用户未确认的高保真设计，技术设计与实现一律不开工；会话内用户确认记录 = 需求依据，后续登记编号（CR-XXX/F00X）时须引用该确认。
+- **先设计后立项的强制回补门禁**：若用户直接要求先做交互设计（跳过了需求澄清或 `speceverything-feature-evolution`），设计定稿后、进入技术方案与写第一行代码前，**必须先回补** `speceverything-feature-evolution`（已有功能迭代）或 `speceverything-feature-requirements-clarification`（全新功能），完成领号、影响分析、AC 确认并切出独立分支/worktree；**严禁设计定稿后响应一句「继续」就直接往 `develop` 写代码**。
 - **变更触发**：UI 交互变化时，先更新设计稿与规格（经 speceverything-feature-evolution 登记变更），再改实现，确保设计稿、AC 与交付界面一致。
 ## 2. 产出物
 
