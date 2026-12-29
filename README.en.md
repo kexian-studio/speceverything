@@ -213,7 +213,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Skill | Responsibility | Key Clauses |
 |---|---|---|
 | `speceverything-feature-requirements-clarification` | Requirements dialogue & AC authoring | Numbered ACs + Given-When-Then; spec dir `specs/features/XXX-Name-YYYYMMDD/` & `index.md` status; ID mentions must include "ID + Name". |
-| `speceverything-feature-hifi-design` | Hi-fi UI design | Design precedes tech design; enforces layout stability (anti-layout-shift, §2.3); delivers mockups for every option when multiple UI solutions need a user decision (§2.4); interactive prototype & region annotation map rendered directly in chat; requires user sign-off to proceed. |
+| `speceverything-feature-hifi-design` | Hi-fi UI design | Design precedes tech design; enforces layout stability (anti-layout-shift, §2.3), side-by-side mockups for multi-option UI decisions (§2.4), and left-to-right, top-to-bottom design and operation flow (§2.5); interactive prototype & region annotation map rendered directly in chat; requires user sign-off to proceed. |
 | `speceverything-feature-tech-design` | Tech design (approach / architecture / data flow) | Every AC must be mapped in the design (`→ AC-XXX` traceability). |
 | `speceverything-feature-task-planning` | Task breakdown | Vertical slices; every AC traced to at least one task. |
 | `speceverything-feature-implementation` | TDD implementation | Pre-development parallel conflict assessment (pause on high conflict until merged & pull latest; proceed on low conflict and resolve at merge); no production code without a failing test; per-task self-check; separate business/test commits; never overturn tech design. |
@@ -222,7 +222,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | `speceverything-feature-evolution` | Requirement changes | Changes follow `CR` numbering; behavior deviating from spec goes to `bugfix-workflow` — never conflated. |
 | `speceverything-feature-release-deploy` | Worktree branch model + pre-merge check & release | One worktree per feature (incl. cleanup & per-feature DB isolation, single source of truth); one-merge model: ⑧ runs pre-merge check only, ⑩ merges into `develop` exactly once; test-env batch releases and safe test-to-prod promotion (from `main` only, §2.5) are out-of-pipeline standalone actions requiring target-env confirmation and runbook checks; release log required before declaring done. |
 | `speceverything-feature-commit-push` | Commit & push (final stage after retrospective) | Diff audit + secret scan; separate business/test commits (single source of truth); **single merge into `develop`** after closure commits before removing worktree; verify remote after push; only then declare delivery complete. |
-| `speceverything-feature-summary` | Retrospective & knowledge capture (closure) | Seed data evaluation → process retrospective → knowledge capture → session continuity assessment (no handoff doc once fully closed); all 4 steps required before marking delivery complete. |
+| `speceverything-feature-summary` | Retrospective & knowledge capture (closure) | Seed data evaluation → process retrospective → knowledge capture (opportunistically compress touched docs losslessly without compressing for its own sake, §4.4) → session continuity assessment (no handoff doc once fully closed); all 4 steps required before marking delivery complete. |
 
 ### Project-Level (`skills/project/`)
 
@@ -250,6 +250,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | AC quality standards (IDs / GWT / 3 scenario categories) | `speceverything-feature-requirements-clarification` |
 | UI layout stability (anti-layout-shift: non-shifting alerts, variable-length text bounds, reserved placeholders) | `speceverything-feature-hifi-design` §2.3 |
 | Multi-option UI decisions (deliver mockups for every option side by side; no text-only descriptions) | `speceverything-feature-hifi-design` §2.4 |
+| UI design & operation flow (left-to-right, top-to-bottom visual hierarchy, control dependencies, and interaction order) | `speceverything-feature-hifi-design` §2.5 |
 | Worktree branch model & naming | `speceverything-feature-release-deploy` §2 |
 | Phase completion & handoff docs (inside feature spec dir) | `speceverything-spec-standards` §2 |
 | Worktree lifecycle & per-feature database isolation | `speceverything-feature-release-deploy` §2.1 / §2.2 |
@@ -260,6 +261,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Acceptance evidence discipline (dual-track: disk + chat display) | `speceverything-feature-blackbox-test` §6 |
 | Information-isolated blind testing mode (triggers / isolation / gating) | `speceverything-feature-blackbox-test` §10 |
 | Seed data evaluation, retrospective, session continuity assessment & closure gates | `speceverything-feature-summary` |
+| Document refactoring & opportunistic lossless compression (no compression for its own sake) | `speceverything-feature-summary` §4.4 / §4.7 |
 | Mistake log entry format | `speceverything-feature-summary` §7 |
 | Stage boundaries & scope-jump interception | `specs/GUARDRAILS.md` + each skill's boundary declaration |
 | Global architecture asset (`specs/design/架构.md`) & sync duty | `speceverything-spec-standards` §9 + `speceverything-feature-tech-design` global arch sync clause |

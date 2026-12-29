@@ -213,7 +213,7 @@ SpecEverything/
 | Skill | 职责 | 关键条款 |
 |---|---|---|
 | speceverything-feature-requirements-clarification | 需求对话与 AC 产出 | AC 编号 + Given-When-Then；规格目录 `specs/features/XXX-功能名称-YYYYMMDD/` 与 `index.md` 索引状态；编号交流必须「编号 + 名称」。 |
-| speceverything-feature-hifi-design | 高保真 UI 设计 | 设计稿先于技术方案；满足布局稳定性（防布局抖动，§2.3）；多套 UI 方案需抉择时同时交付多套设计稿（§2.4）；原型与标注图当即在会话中渲染展示，经用户定稿才可继续 |
+| speceverything-feature-hifi-design | 高保真 UI 设计 | 设计稿先于技术方案；满足布局稳定性（防布局抖动，§2.3）；多套 UI 方案需抉择时同时交付多套设计稿（§2.4）；设计与操作逻辑遵循从左到右、从上到下（§2.5）；原型与标注图当即在会话中渲染展示，经用户定稿才可继续 |
 | speceverything-feature-tech-design | 技术方案（含开发思路/架构图/数据流程图三要素） | 每条 AC 必须在方案中有着落（→ AC-XXX 追溯）。 |
 | speceverything-feature-task-planning | 任务拆分 | 垂直切片；每个 AC 可追溯到至少一个任务。 |
 | speceverything-feature-implementation | TDD 实现 | 开发前并行冲突评估（高冲突暂停待合入拉新，低冲突继续留待合并解决）；无失败测试不写实现；每任务自检反省；业务/测试分开提交；不推翻技术方案。 |
@@ -222,7 +222,7 @@ SpecEverything/
 | speceverything-feature-evolution | 需求变更 | 变更走 CR 编号流程；行为与既定规格不符走 bugfix-workflow，两者不混用 |
 | speceverything-feature-release-deploy | worktree 分支模型 + 合并前检查与发布 | 一需求一 worktree（含清理与需求数据库隔离，唯一定义处）；一次合并模型：⑧ 只做合并前检查，需求分支由 ⑩ 一次性合并 `develop`；测试环境批次发布与正式环境安全晋级上线（只从 `main` 发，§2.5）为管道外独立动作，发布前确认目标环境并核对安装部署与发布说明；发布记录齐全才可声明上线完成。 |
 | speceverything-feature-commit-push | 提交与推送（feature 最末环节，复盘沉淀之后落库） | 变更清单核对 + 秘密扫描；业务/测试分开提交（唯一定义处）；收口提交后**一次性合并 develop**再清理 worktree；推送后核对远端；完成后才可宣告交付全部结束 |
-| speceverything-feature-summary | 复盘与沉淀（流程收口） | 种子数据评估 → 过程复盘 → 知识沉淀 → 会话延续评估（需求彻底收口不写交接文档）；四步未完成不得标记交付全部完成 |
+| speceverything-feature-summary | 复盘与沉淀（流程收口） | 种子数据评估 → 过程复盘 → 知识沉淀（顺手无损压缩触达文档、禁为压缩而压缩，§4.4） → 会话延续评估（需求彻底收口不写交接文档）；四步未完成不得标记交付全部完成 |
 
 ### 项目级（skills/project/）
 
@@ -250,6 +250,7 @@ SpecEverything/
 | AC 质量标准（编号/GWT/三类场景） | speceverything-feature-requirements-clarification |
 | UI 布局稳定性（防布局抖动：提示不挤流/长短文案防换行跳动/切态预占位） | speceverything-feature-hifi-design §2.3 |
 | UI 多方案抉择（同时交付多套设计稿看图选择，禁止仅文字描述） | speceverything-feature-hifi-design §2.4 |
+| UI 设计与操作流向（信息排布、联动顺序与交互动线遵循从左到右、从上到下） | speceverything-feature-hifi-design §2.5 |
 | worktree 分支模型与命名 | speceverything-feature-release-deploy §2 |
 | 阶段完成报告与交接文档落位（需求目录内） | speceverything-spec-standards §2 |
 | worktree 生命周期与需求数据库隔离 | speceverything-feature-release-deploy §2.1 / §2.2 |
@@ -260,6 +261,7 @@ SpecEverything/
 | 验收证据纪律（双轨：磁盘 + 会话展示） | speceverything-feature-blackbox-test §6 |
 | 信息隔离盲测模式（触发/隔离/分级放行） | speceverything-feature-blackbox-test §10 |
 | 种子数据评估、过程复盘、会话延续评估、收口门禁 | speceverything-feature-summary |
+| 文档重构与顺手无损压缩（禁为压缩而压缩） | speceverything-feature-summary §4.4 / §4.7 |
 | 错题本条目格式 | speceverything-feature-summary §7 |
 | 阶段边界与越界拦截 | specs/GUARDRAILS.md + 各 skill 自带边界声明 |
 | 全局架构资产（specs/design/架构.md）与同步义务 | speceverything-spec-standards §9 + speceverything-feature-tech-design 全局架构同步条款 |

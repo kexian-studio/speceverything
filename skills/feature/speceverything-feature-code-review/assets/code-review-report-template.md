@@ -42,6 +42,7 @@
 | 技术栈专属规范适用项 | mudules/{{tech}}-usage/references/{{…}} | ✅/❌ | {{…}} |
 | 测试质量（断言口径/超时/共享状态） | speceverything-feature-implementation 测试质量与回归口径 | ✅/❌ | {{…}} |
 | 多端与多分辨率反模式（硬编码尺寸/DPI/安全区/共享污染） | speceverything-spec-standards §10 / 技术方案 | ✅/❌/不适用 | {{…}} |
+| UI 布局稳定性与操作流向（防抖动 / 从左到右、从上到下） | speceverything-feature-hifi-design §2.3 / §2.5 | ✅/❌/不适用 | {{…}} |
 
 ---
 
