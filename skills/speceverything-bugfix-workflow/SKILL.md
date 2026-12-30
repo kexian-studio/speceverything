@@ -122,7 +122,7 @@ description: "BUG 修复工作流。当用户报告 bug、错误、异常行为�
 
 **逻辑/数据类 bug**：写单元测试或集成测试覆盖这个场景。理想情况下，测试在修复前失败、修复后通过。
 
-**UI/交互/样式类 bug**：进行浏览器端验证（Web 端验证遵循 speceverything-feature-blackbox-test §2，优先使用自带浏览器，不随意切换测试方法）——覆盖受影响的全部视口/状态检查元素可见性、页面截图对比与交互行为；复现与修复验证截图须按 speceverything-feature-blackbox-test §6 当即在顶层主会话向用户主动展示（不以文字描述"已核对"替代），**不强制将临时排障截图永久入库**。确需底层 CSS/DOM 自动化断言且自带浏览器无法覆盖时再按 speceverything-feature-blackbox-test §2 固定顺序降级。不要因为是"视觉问题"就放弃真实浏览器验证。
+**UI/交互/样式类 bug**：按 speceverything-feature-blackbox-test §2（S5 场景）执行浏览器端验证——首选 Chrome DevTools 驱动（CLI/MCP）一次完成复现、底层取证（Network/Console/CSS）与修复前后截图对比，极简静态样式或无 DevTools 环境按 speceverything-feature-blackbox-test §2 固定降级链切换，严禁同轮随机横跳；覆盖受影响的全部视口/状态检查元素可见性、页面截图对比与交互行为，复现与修复验证截图须按 speceverything-feature-blackbox-test §6 当即在顶层主会话向用户主动展示（不以文字描述"已核对"替代），**不强制将临时排障截图永久入库**。不要因为是"视觉问题"就放弃真实浏览器验证。
 
 **数据类 bug**：用项目实际的数据访问方式查询数据库（如项目配置的数据库查询 MCP、数据访问层或 CLI），验证数据状态是否符合预期。
 

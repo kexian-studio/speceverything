@@ -1,6 +1,6 @@
 ﻿# Skill Library Mechanical Audit
 
-Verdict: **CLEAN** -- refs checked: 294 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
+Verdict: **CLEAN** -- refs checked: 302 (broken: 0), assets missing: 0, singular spec/ paths: 0, mudules missing tree: 0
 
 ## 1. Section reference check (skill name + SS number -> target heading exists)
 
@@ -121,18 +121,23 @@ Verdict: **CLEAN** -- refs checked: 294 (broken: 0), assets missing: 0, singular
 | mudules\speceverything-wpf-usage\references\04-performance-and-leaks.md:48 | mudules\speceverything-wpf-usage\references\04-performance-and-leaks.md | 5 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:13 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:13 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:13 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:13 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
 | skills\feature\speceverything-feature-blackbox-test\SKILL.md:13 | skills\standard\speceverything-spec-standards\SKILL.md | 6 | OK |
-| skills\feature\speceverything-feature-blackbox-test\SKILL.md:43 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
-| skills\feature\speceverything-feature-blackbox-test\SKILL.md:51 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 2.3 | OK |
-| skills\feature\speceverything-feature-blackbox-test\SKILL.md:51 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 2.5 | OK |
-| skills\feature\speceverything-feature-blackbox-test\SKILL.md:51 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 2.6 | OK |
-| skills\feature\speceverything-feature-blackbox-test\SKILL.md:53 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 7 | OK |
-| skills\feature\speceverything-feature-blackbox-test\SKILL.md:60 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
-| skills\feature\speceverything-feature-blackbox-test\SKILL.md:65 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 4 | OK |
-| skills\feature\speceverything-feature-blackbox-test\SKILL.md:81 | skills\feature\speceverything-feature-summary\SKILL.md | 2 | OK |
-| skills\feature\speceverything-feature-blackbox-test\SKILL.md:106 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
-| skills\feature\speceverything-feature-blackbox-test\SKILL.md:118 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 6 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:49 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:64 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:66 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 2 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:72 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 2.3 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:72 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 2.5 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:72 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 2.6 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:74 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 7 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:81 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:83 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 2 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:86 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 4 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:102 | skills\feature\speceverything-feature-summary\SKILL.md | 2 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:125 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 2 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:127 | skills\standard\speceverything-spec-standards\SKILL.md | 2 | OK |
+| skills\feature\speceverything-feature-blackbox-test\SKILL.md:139 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 6 | OK |
 | skills\feature\speceverything-feature-code-review\SKILL.md:51 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
 | skills\feature\speceverything-feature-code-review\SKILL.md:85 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
 | skills\feature\speceverything-feature-code-review\SKILL.md:95 | skills\standard\speceverything-spec-standards\SKILL.md | 10 | OK |
@@ -250,12 +255,13 @@ Verdict: **CLEAN** -- refs checked: 294 (broken: 0), assets missing: 0, singular
 | skills\project\speceverything-project-structure\SKILL.md:37 | skills\standard\speceverything-spec-standards\SKILL.md | 9 | OK |
 | skills\speceverything-bugfix-workflow\SKILL.md:46 | skills\standard\speceverything-spec-standards\SKILL.md | 13 | OK |
 | skills\speceverything-bugfix-workflow\SKILL.md:125 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 2 | OK |
-| skills\speceverything-bugfix-workflow\SKILL.md:125 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 6 | OK |
 | skills\speceverything-bugfix-workflow\SKILL.md:125 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 2 | OK |
+| skills\speceverything-bugfix-workflow\SKILL.md:125 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 6 | OK |
 | skills\speceverything-bugfix-workflow\SKILL.md:141 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.1 | OK |
 | skills\speceverything-bugfix-workflow\SKILL.md:143 | skills\speceverything-bugfix-workflow\SKILL.md | 4 | OK |
 | skills\speceverything-bugfix-workflow\SKILL.md:151 | skills\speceverything-bugfix-workflow\SKILL.md | 2.1 | OK |
 | skills\speceverything-bugfix-workflow\SKILL.md:155 | skills\speceverything-bugfix-workflow\SKILL.md | 6 | OK |
+| skills\speceverything-bugfix-workflow\assets\bugfix-report-template.md:38 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 2 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:41 | skills\standard\speceverything-spec-standards\SKILL.md | 11 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:55 | skills\standard\speceverything-spec-standards\SKILL.md | 4 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:65 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2 | OK |
@@ -267,6 +273,8 @@ Verdict: **CLEAN** -- refs checked: 294 (broken: 0), assets missing: 0, singular
 | skills\standard\speceverything-spec-standards\SKILL.md:136 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 1 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:142 | skills\feature\speceverything-feature-release-deploy\SKILL.md | 2.5 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:146 | skills\feature\speceverything-feature-summary\SKILL.md | 4.8 | OK |
+| skills\standard\speceverything-spec-standards\SKILL.md:157 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 2 | OK |
+| skills\standard\speceverything-spec-standards\SKILL.md:170 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 2 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:196 | skills\feature\speceverything-feature-hifi-design\SKILL.md | 3 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:196 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 6 | OK |
 | skills\standard\speceverything-spec-standards\SKILL.md:196 | skills\feature\speceverything-feature-blackbox-test\SKILL.md | 10 | OK |
@@ -331,16 +339,16 @@ Verdict: **CLEAN** -- refs checked: 294 (broken: 0), assets missing: 0, singular
 
 | skill | chars | cjk | ascii | ~tokens |
 |---|---|---|---|---|
-| speceverything-spec-standards | 16185 | 7621 | 5869 | 9089 |
+| speceverything-spec-standards | 16336 | 7656 | 5970 | 9149 |
 | speceverything-feature-implementation | 9771 | 5440 | 2565 | 6082 |
+| speceverything-feature-blackbox-test | 9817 | 5193 | 2856 | 5907 |
 | speceverything-feature-release-deploy | 8724 | 4816 | 2514 | 5445 |
 | speceverything-feature-summary | 7831 | 4667 | 1793 | 5116 |
 | speceverything-feature-hifi-design | 7473 | 4461 | 1824 | 4917 |
-| speceverything-feature-blackbox-test | 7420 | 4191 | 1928 | 4673 |
 | speceverything-feature-code-review | 6521 | 3220 | 2177 | 3765 |
 | speceverything-feature-tech-design | 5330 | 3085 | 1289 | 3408 |
 | speceverything-feature-task-planning | 5065 | 2942 | 1124 | 3223 |
-| speceverything-bugfix-workflow | 4179 | 2344 | 980 | 2589 |
+| speceverything-bugfix-workflow | 4228 | 2345 | 1020 | 2600 |
 | speceverything-abp-usage | 5640 | 1672 | 3061 | 2438 |
 | speceverything-project-dev-standards | 4459 | 1946 | 1556 | 2335 |
 | speceverything-feature-requirements-clarification | 3830 | 2011 | 1076 | 2280 |
@@ -354,7 +362,7 @@ Verdict: **CLEAN** -- refs checked: 294 (broken: 0), assets missing: 0, singular
 | speceverything-project-product-overview | 1452 | 625 | 545 | 762 |
 | speceverything-project-tech-stack | 1553 | 573 | 641 | 734 |
 | speceverything-project-structure | 1644 | 510 | 837 | 720 |
-| **TOTAL (23 SKILL.md)** | **118214** | **58373** | | **68036** |
+| **TOTAL (23 SKILL.md)** | **120811** | **59411** | | **69341** |
 
 ## 5. mudules/*-usage directory-tree requirement
 
@@ -396,7 +404,7 @@ Index statuses unknown: 0
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 128 (non-conventional: 0)
+Commit subjects checked: 129 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|
