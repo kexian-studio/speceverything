@@ -213,7 +213,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Skill | Responsibility | Key Clauses |
 |---|---|---|
 | `speceverything-feature-requirements-clarification` | Requirements dialogue & AC authoring | Numbered ACs + Given-When-Then; spec dir `specs/features/XXX-Name-YYYYMMDD/` & `index.md` status; ID mentions must include "ID + Name". |
-| `speceverything-feature-hifi-design` | Hi-fi UI design | Design precedes tech design; inspects peer-level design styles first before setting UI delivery direction to keep overall style consistent (§2.6); enforces layout stability (anti-layout-shift, §2.3), side-by-side mockups for multi-option UI decisions (§2.4), and left-to-right, top-to-bottom design and operation flow (§2.5); interactive prototype & region annotation map rendered directly in chat; requires user sign-off to proceed. |
+| `speceverything-feature-hifi-design` | Hi-fi UI design | Design precedes tech design; inspects peer-level design styles first before setting UI delivery direction to keep overall style consistent (§2.6); enforces layout stability (anti-layout-shift, §2.3), complete standalone mockups for every finished draft, candidate, recommended, and hybrid UI option—never asking users to mentally imagine A+B combinations (§2.4 / §3), and left-to-right, top-to-bottom design and operation flow (§2.5); interactive prototype & region annotation map rendered directly in chat; requires user sign-off to proceed. |
 | `speceverything-feature-tech-design` | Tech design (approach / architecture / data flow) | Every AC must be mapped in the design (`→ AC-XXX` traceability). |
 | `speceverything-feature-task-planning` | Task breakdown | Vertical slices; every AC traced to at least one task. |
 | `speceverything-feature-implementation` | TDD implementation | Pre-development parallel conflict assessment (pause on high conflict until merged & pull latest; proceed on low conflict and resolve at merge); no production code without a failing test; per-task self-check; separate business/test commits; never overturn tech design. |
@@ -249,7 +249,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Index statuses, numbering system & ID communication rules | `speceverything-spec-standards` §3–§6 |
 | AC quality standards (IDs / GWT / 3 scenario categories) | `speceverything-feature-requirements-clarification` |
 | UI layout stability (anti-layout-shift: non-shifting alerts, variable-length text bounds, reserved placeholders) | `speceverything-feature-hifi-design` §2.3 |
-| Multi-option UI decisions (deliver mockups for every option side by side; no text-only descriptions) | `speceverything-feature-hifi-design` §2.4 |
+| Complete UI draft delivery & multi-option decisions (deliver complete standalone mockups for every candidate, recommended, and hybrid option; no text-only descriptions or giving A/B while asking users to imagine an A+B combination) | `speceverything-feature-hifi-design` §2.4 / §3 |
 | UI design & operation flow (left-to-right, top-to-bottom visual hierarchy, control dependencies, and interaction order) | `speceverything-feature-hifi-design` §2.5 |
 | UI overall style consistency (inspect peer-level pages/modules first before setting UI delivery direction) | `speceverything-feature-hifi-design` §2.6 |
 | Worktree branch model & naming | `speceverything-feature-release-deploy` §2 |
