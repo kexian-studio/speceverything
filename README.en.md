@@ -60,9 +60,9 @@ Every entry in the mistake log distills **verifiable preventive measures** (defa
 - Runtime execution defaults to **Thin Coordinator Main Session + Batched 3-Tier Stage Subagents** (`speceverything-spec-standards` §13): the user stays in one main session (`< 80K` target, mandatory `/compact` at `250K`), while heavy stages dispatch isolated subagents without cross-stage bundling and announce the target model before dispatch — fast tier (explicit `--model gemini-4-neon --effort low` or `flash`) for read-only research, browser acceptance, stage ⑧ routine pre-merge checks, stage ⑩ commit/merge cleanup, copy/ledger updates, and light unit tests; workhorse tier (explicit `--model gemini-4-neon --effort medium`) for routine ② prototype, routine ③ tech design, ④ task planning, ⑤ pure automated TDD coding (1–2 heavy / 2–3 standard Task batches capped at `≤ 60` turns / `250K` context, deferring full real-browser UI acceptance once to stage ⑦), ⑥ code review, ⑦ blackbox/blind-test orchestration (split by page/module at `40` turns / `200K`), ⑧ complex conflict/initial deploy, ⑨ retrospective, and complex bugfixes; high-end tier is on-demand single-shot only (never default; no default `Carbon`/`high`/`xhigh`/`Opus`, reserved for major cross-base refactors, global architecture, hard debugging, and global security sign-off) — paired with exact path handoff, chunked large-file reads, quiet CLI build/test output, passive background wakeup, and cold-cache reload guards
 - Estimation formula calibrated against empirical measurements: underestimate factor 1.298 (multiply estimates by ×1.3 for actuals)
 
-### 10. Locatable Sessions — Title as Address After Claiming a Number
+### 10. Locatable Sessions — Name on Claim, Review on Close
 
-Immediately after claiming an ID, update the session title to `ID-Name-Date` (via `session.rename` in OpenCode), making it easy to spot at a glance in the sidebar which feature, change request, and date each parallel session is working on.
+Update the session title to `ID-Name-Date` immediately upon claiming an ID, keep it synced when the topic shifts, and **review and refine the session title before every session closes** (`speceverything-spec-standards` §4.3) so it accurately reflects the whole session's actual work and includes all involved feature (`F00X`), change request (`CR-XXX`), and bug (`BUG-XXX`) IDs (via native rename APIs such as Antigravity `UpdateConversation` or OpenCode `session.rename`, or by presenting the refined title explicitly when no rename API exists).
 
 ### How It Differs from Common AI Coding Workflows
 
@@ -221,7 +221,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | `speceverything-feature-blackbox-test` | Real-user simulation acceptance (scenario routing, on-demand blind test & master table) | Exercise real entry points across all target platforms (routing across 5 acceptance modes by S1–S7 scenario: Chrome DevTools CLI/MCP, built-in browser, repo inspection scripts, direct HTTP/CLI/DB, and native entry points; Tier 1 full flows + Tier 2 boundary checks); dual-track screenshots mandatory; routine features/UI CRs complete in a single AC acceptance pass, triggering isolated blind tests only for brand-new core flows, global navigation overhauls, or pre-release full-site sweeps while keeping the blind test master table up to date. |
 | `speceverything-feature-evolution` | Requirement changes | Changes follow `CR` numbering; behavior deviating from spec goes to `bugfix-workflow` — never conflated. |
 | `speceverything-feature-release-deploy` | Worktree branch model + pre-merge check & release | One worktree per feature (incl. cleanup & per-feature DB isolation, single source of truth); one-merge model: ⑧ runs pre-merge check only, ⑩ merges into `develop` exactly once; test-env batch releases and safe test-to-prod promotion (from `main` only, §2.5) are out-of-pipeline standalone actions requiring target-env confirmation and runbook checks; release log required before declaring done. |
-| `speceverything-feature-commit-push` | Commit & push (final stage after retrospective) | Diff audit + secret scan; separate business/test commits (single source of truth); **single merge into `develop`** after closure commits before removing worktree; verify remote after push; only then declare delivery complete. |
+| `speceverything-feature-commit-push` | Commit & push (final stage after retrospective) | Diff audit + secret scan; separate business/test commits (single source of truth); **single merge into `develop`** after closure commits before removing worktree; verify remote after push and run final session title review before declaring delivery complete. |
 | `speceverything-feature-summary` | Retrospective & knowledge capture (closure) | Seed data evaluation → process retrospective → knowledge capture (opportunistically compress touched docs losslessly without compressing for its own sake, §4.4) → session continuity assessment (no handoff doc once fully closed); all 4 steps required before marking delivery complete. |
 
 ### Project-Level (`skills/project/`)
@@ -238,7 +238,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 
 ### Others
 
-- **`speceverything-spec-standards`**: Single source of truth for spec creation standards — spec directory `specs/features/XXX-Name-YYYYMMDD/`, stage document naming, `index.md` statuses, numbering system, and ID communication rules.
+- **`speceverything-spec-standards`**: Single source of truth for spec creation standards — spec directory `specs/features/XXX-Name-YYYYMMDD/`, stage document naming, `index.md` statuses, numbering system, session title & end-of-session review rules, ID communication rules, and stage subagent orchestration.
 - **`speceverything-bugfix-workflow`**: Root-cause decision order, minimal diff, no silent fallbacks without a root cause (log as "Pending Investigation" in the mistake log).
 
 ## Single Source of Truth for Cross-Cutting Disciplines
@@ -247,6 +247,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 |---|---|
 | Spec directory structure & stage document naming | `speceverything-spec-standards` §1–§2 |
 | Index statuses, numbering system & ID communication rules | `speceverything-spec-standards` §3–§6 |
+| Session title rules & end-of-session review (name on claim, sync on shift, review whole session & include `F00X`/`CR-XXX`/`BUG-XXX` IDs on close) | `speceverything-spec-standards` §4.3 |
 | AC quality standards (IDs / GWT / 3 scenario categories) | `speceverything-feature-requirements-clarification` |
 | UI layout stability (anti-layout-shift: non-shifting alerts, variable-length text bounds, reserved placeholders) | `speceverything-feature-hifi-design` §2.3 |
 | Complete UI draft delivery & multi-option decisions (deliver complete standalone mockups for every candidate, recommended, and hybrid option; no text-only descriptions or giving A/B while asking users to imagine an A+B combination) | `speceverything-feature-hifi-design` §2.4 / §3 |
@@ -277,7 +278,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 ## Key Conventions
 
 - **ID Communication**: Always include the name alongside any `F00X` / `CR-XXX` / `BUG-XXX` / `Task-XX` / `AC-XXX` reference.
-- **Ticket-Based Numbering**: Picking an ID = claiming it — add a row to `specs/编号登记册.md` and **immediately commit and push** to `origin/develop`; a successful push grants ownership. Always `git fetch` first and treat the registry as authoritative (see `spec-standards` §4.2). Update the session title to `ID-Name-Date` immediately after claiming.
+- **Ticket-Based Numbering & Session Title Review**: Picking an ID = claiming it — add a row to `specs/编号登记册.md` and **immediately commit and push** to `origin/develop`; a successful push grants ownership. Always `git fetch` first and treat the registry as authoritative (`speceverything-spec-standards` §4.2). Update the session title upon claiming and **review and refine it before every session ends** to match the full session and include any `F00X`/`CR-XXX`/`BUG-XXX` IDs (`speceverything-spec-standards` §4.3).
 - **Continuous Flow by Default**: No pacing gates between stages — skills report and proceed upon completion; pause only at ② design sign-off, ⑤ pre-development high-conflict pause, ⑦ acceptance verdict, C2/C3 routing points, or when the user says "stop".
 - **Pre-Development Parallel Conflict Assessment**: Before coding, inspect other in-progress features (active worktrees / unmerged branches) for code overlap — pause on high conflict until they finish and merge, then pull latest code before starting; on low/no conflict, proceed normally and resolve at merge (see `speceverything-feature-implementation`).
 - **One-Merge Model & Release Guardrails**: Each feature merges into `develop` exactly once (executed by ⑩ after closure commits); releases are out-of-pipeline standalone actions — test-env batch releases via single entry or a CI queue, production only from `main` via safe test-to-prod promotion on demand (`speceverything-feature-release-deploy` §2.5); target-env confirmation, branch-consistency, and live-version pre-flight checks instead of Git lock files (`speceverything-feature-release-deploy` §2.3).

@@ -60,9 +60,9 @@
 - 运行时采用**主会话薄总管 + 阶段子代理分批与三档分流隔离**（speceverything-spec-standards §13）：用户全程留在同一主会话窗口（常驻目标 `< 80K`、触达 `250K` 强制 `/compact`），重执行阶段严格独立派发、严禁跨阶段混包且派单前明示模型——只读调研/浏览器验收/⑧常规合并检查/⑩收口提交合并清理/文案台账/轻量单测走高速轻量档（显式 `--model gemini-4-neon --effort low` 或 `flash`），常规②原型/常规③方案/④任务规划/⑤纯代码自动化 TDD 编码（重型 1~2 Task、常规 2~3 Task 且 `≤ 60` 轮/`250K` 硬封顶，整需求真机 UI 验收统一收口阶段⑦）/⑥代码复核/⑦黑盒与盲测编排（超 `40` 轮/`200K` 按页分批）/⑧复杂冲突与首次部署/⑨复盘/复杂 Bug 修复锁定开发与质量主力档（显式 `--model gemini-4-neon --effort medium`），高档强模仅重大跨底座重构/全局架构设计/疑难攻坚/全局安全终审时按需单次启用（绝不设为默认，不默认 `Carbon`/`high`/`xhigh`/`Opus`），配合精确坐标直传、大文件分段控流、CLI 静默输出、禁后台空轮询与冷却胖会话防冷重载护栏，完结即释放中间过程上下文
 - 估算公式经实测校准：偏低系数 1.298，绝对值按 ×1.3 读数
 
-### 10. 会话可定位——领号后标题即地址
+### 10. 会话可定位——领号即命名、完结必复核
 
-领号后立即更新会话标题为「编号-名称-日期」（OpenCode 经 `session.rename`），多会话并行时侧边栏一眼定位每个会话在做什么需求、哪个变更、什么日期。
+领号后立即更新会话标题为「编号-名称-日期」，主题显著演进时同步调整，且**每次会话完成前必须通盘复核并完善会话标题**（speceverything-spec-standards §4.3）——确保标题准确匹配整场会话的实际产出，并纳入涉及的全部需求（`F00X`）、变更（`CR-XXX`）与缺陷（`BUG-XXX`）编号（支持 Antigravity `UpdateConversation`、OpenCode `session.rename` 等宿主改名接口，无接口时显式给出建议标题），多会话并行与历史回溯一眼可辨。
 
 ### 与常见 AI 编码工作流的区别
 
@@ -221,7 +221,7 @@ SpecEverything/
 | speceverything-feature-blackbox-test | 真实用户模拟验收（含分场景路由、按需盲测与总表） | 全端真实入口按 AC 分级验收（按 S1–S7 场景在 5 套验收方案间路由：Chrome DevTools CLI/MCP、内置 browser、公共巡检脚本、直验与原生入口；Tier 1 全交互流 + Tier 2 边界巡检）；截图磁盘留证 + 会话展示双轨不可替代；日常单功能与常规 UI/CR 默认单遍验收，仅全新核心主流程/全局导航大改版或发版前整站回归触发信息隔离盲测并维护项目级盲测用例总表 |
 | speceverything-feature-evolution | 需求变更 | 变更走 CR 编号流程；行为与既定规格不符走 bugfix-workflow，两者不混用 |
 | speceverything-feature-release-deploy | worktree 分支模型 + 合并前检查与发布 | 一需求一 worktree（含清理与需求数据库隔离，唯一定义处）；一次合并模型：⑧ 只做合并前检查，需求分支由 ⑩ 一次性合并 `develop`；测试环境批次发布与正式环境安全晋级上线（只从 `main` 发，§2.5）为管道外独立动作，发布前确认目标环境并核对安装部署与发布说明；发布记录齐全才可声明上线完成。 |
-| speceverything-feature-commit-push | 提交与推送（feature 最末环节，复盘沉淀之后落库） | 变更清单核对 + 秘密扫描；业务/测试分开提交（唯一定义处）；收口提交后**一次性合并 develop**再清理 worktree；推送后核对远端；完成后才可宣告交付全部结束 |
+| speceverything-feature-commit-push | 提交与推送（feature 最末环节，复盘沉淀之后落库） | 变更清单核对 + 秘密扫描；业务/测试分开提交（唯一定义处）；收口提交后**一次性合并 develop**再清理 worktree；推送后核对远端并由顶层主会话完成会话标题完结复核后才可宣告交付全部结束 |
 | speceverything-feature-summary | 复盘与沉淀（流程收口） | 种子数据评估 → 过程复盘 → 知识沉淀（顺手无损压缩触达文档、禁为压缩而压缩，§4.4） → 会话延续评估（需求彻底收口不写交接文档）；四步未完成不得标记交付全部完成 |
 
 ### 项目级（skills/project/）
@@ -238,7 +238,7 @@ SpecEverything/
 
 ### 其他
 
-- **speceverything-spec-standards**：规格创建规范唯一定义处——规格目录 `specs/features/XXX-功能名称-YYYYMMDD/`、各阶段文档命名、`index.md` 索引状态、编号体系与编号交流规则。
+- **speceverything-spec-standards**：规格创建规范唯一定义处——规格目录 `specs/features/XXX-功能名称-YYYYMMDD/`、各阶段文档命名、`index.md` 索引状态、编号体系、会话标题规范与完结复核、编号交流规则与阶段子代理调度协议。
 - **speceverything-bugfix-workflow**：根因决策顺序、最小改动、无根因不兜底（记错题本「待查」）。
 
 ## 横切纪律的唯一定义处
@@ -247,6 +247,7 @@ SpecEverything/
 |---|---|
 | 规格目录结构与各阶段文档命名 | speceverything-spec-standards §1–§2 |
 | 索引状态与编号体系、编号交流规则 | speceverything-spec-standards §3–§6 |
+| 会话标题规范与完结复核（领号更名、主题演进更新、会话完结匹配全会话并纳入 F00X/CR-XXX/BUG-XXX 编号） | speceverything-spec-standards §4.3 |
 | AC 质量标准（编号/GWT/三类场景） | speceverything-feature-requirements-clarification |
 | UI 布局稳定性（防布局抖动：提示不挤流/长短文案防换行跳动/切态预占位） | speceverything-feature-hifi-design §2.3 |
 | UI 完成稿完整交付与多方案抉择（每个候选、推荐及组合方案须完整独立成稿，禁止仅文字描述或给 A/B 却让用户想象 A+B 组合） | speceverything-feature-hifi-design §2.4 / §3 |
@@ -277,7 +278,7 @@ SpecEverything/
 ## 关键约定
 
 - **编号交流**：提及 F00X / CR-XXX / BUG-XXX / Task-XX / AC-XXX 时必须同时给出名称。
-- **领号制**：选号 = 领号——在 `specs/编号登记册.md` 登记一行并**立即提交推送** origin/develop，推送成功即持有；选号前必须 `git fetch` 以登记册为准（详见 spec-standards 第 4.2 节）。领号后立即更新会话标题为「编号-名称-日期」。
+- **领号制与会话标题完结复核**：选号 = 领号——在 `specs/编号登记册.md` 登记一行并**立即提交推送** origin/develop，推送成功即持有；选号前必须 `git fetch` 以登记册为准（speceverything-spec-standards §4.2）。领号后立即更新会话标题，且**每次会话完成前必须重新审核并完善标题**以匹配整场会话内容并纳入涉及的 `F00X`/`CR-XXX`/`BUG-XXX` 编号（speceverything-spec-standards §4.3）。
 - **默认连续推进**：阶段间衔接不设节奏门——skill 完成即报告即进入；仅在 ②设计定稿、⑤开发前高冲突暂停、⑦验收结论、C2/C3 路由点、用户说"停"时停下。
 - **开发前并行冲突评估**：准备编码前先核查其他正在开发的需求（活跃 worktree / 未合并分支）与当前需求的代码冲突度——高冲突暂停等待其完成合入，再拉取最新代码开发；低/无冲突正常推进，合并时解决冲突（详见 speceverything-feature-implementation）。
 - **一次合并与发布防呆**：每需求到 `develop` 只合并一次（⑩ 收口提交推送后执行）；发布为管道外独立动作，测试环境批次发布单入口或由 CI 队列执行，正式环境只从 `main` 经测试安全晋级按需触发（speceverything-feature-release-deploy §2.5）；发布前确认目标环境并核对分支一致性与线上前值，不用登记册写 Git 文件锁（release-deploy 第 2.3 节）。
