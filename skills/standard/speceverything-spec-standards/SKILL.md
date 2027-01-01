@@ -169,15 +169,15 @@ worktree/分支命名属于编号体系的延伸——所有命名必须能回�
   - **运行环境判定**：在支持子代理派发的环境（如 Antigravity `invoke_subagent`、Claude Code / OpenCode Task 子代理）默认强制启用；在不支持子代理的纯单线程环境自动降级为阶段或编码批次完成时提示用户执行 `/compact` 压缩。
   - **防套娃标记（`[STAGE_SUBAGENT]`）**：顶层主会话派发阶段子代理时，Prompt 首行固定携带 `[STAGE_SUBAGENT]` 标记。**仅当当前上下文为直接面向用户的顶层主会话（无 `[STAGE_SUBAGENT]` 标记）时执行阶段委派；若当前已是携带 `[STAGE_SUBAGENT]` 的阶段子代理，必须直接在本上下文内完整执行目标阶段或当前批次任务，严禁同级套娃再派通用阶段子代理**（阶段内部按需调用专用 `browser` 浏览器子代理或多泳道并行 Swarm Worker 除外）。
 - **职责切分与阶段模型分级（Model Tiering）**：
-  - **顶层主会话直办（常驻目标 `< 80K` / `250K` 强制 `/compact` 硬门禁）**：① 高频问答澄清与意图拍板（阶段①需求澄清与 AC 确认、`feature-evolution` 变更意图对齐、`bugfix-workflow` 现象采集与几行以内的极简快速修复）；② 接收阶段子代理回传路径后向用户统一呈现 UI 设计稿/区域标注图与验收截图，并收集人工门禁确认；③ 跨阶段连续推进调度（保持默认连续推进，仅在设计定稿、开发前高冲突暂停、主会话触达 `250K` 强制 `/compact`、高配切中档提示、验收结论、C2/C3 路由裁决或用户喊停时停顿）。主会话**禁止**亲自执行大范围源码扫描（`> 5` 次文件读取）、多文件连续业务编码、构建编译排错或长测试循环；**主会话自身水位两级护栏**：连续调度满 8~10 个阶段子代理或上下文接近 **`200K`** 时在当轮汇报中主动提示压缩；一旦触达 **`250K` 硬封顶**，**必须立即暂停派发下一阶段/批次子代理**，向用户亮明水位并要求先执行 `/compact`（或新开会话基于磁盘产物续接），严禁在 `≥ 250K` 的胖主会话内继续派单或长对话（仅用户当轮显式豁免除外）。
-  - **阶段子代理承办与模型三档分流（模型无关，完结即释放 100K~250K 中间上下文）**：以下重执行阶段一律由顶层主会话派发独立子代理（`TypeName: "self"`，命中内置浏览器场景时走专用 `browser` 子代理，详见 speceverything-feature-blackbox-test §2）落地；**顶层主会话每次派发子代理（含阶段⑤每一批编码子代理）前，必须用一句话向用户明示「阶段/批次 + 所属档位 + 实际传入工具的 `Model` / `effort` 参数」**（如“即将启动阶段⑤ 第 1 批编码子代理（开发与质量主力档，传参 `--model gemini-4-neon --effort medium`）”或“即将启动阶段⑩收口提交子代理（高速轻量档，传参 `--model gemini-4-neon --effort low` / `Model="flash"`）”，与派单同轮执行、不为此额外停顿，严禁分批循环时漏报）。用户未当轮显式指定模型且宿主仓库 `specs/PROJECT-CONTEXT.md` 未覆写档位映射时，严格按三档语义角色并依下表落位：
-    1. **高速轻量档（显式 `--model gemini-4-neon --effort low` 或平台轻量 `flash`）**：
+  - **顶层主会话直办（常驻目标 `< 80K` / `250K` 强制 `/compact` 硬门禁）**：① 高频问答澄清与意图拍板（阶段①需求澄清与 AC 确认、`feature-evolution` 变更意图对齐、`bugfix-workflow` 现象采集与几行以内的极简快速修复）；② 接收阶段子代理回传路径后向用户统一呈现 UI 设计稿/区域标注图与验收截图，并收集人工门禁确认；③ 跨阶段连续推进调度（保持默认连续推进，仅在设计定稿、开发前高冲突暂停、主会话触达 `250K` 强制 `/compact`、受限环境高配切中档提示、验收结论、C2/C3 路由裁决或用户喊停时停顿）。主会话**禁止**亲自执行大范围源码扫描（`> 5` 次文件读取）、多文件连续业务编码、构建编译排错或长测试循环；**主会话自身水位两级护栏**：连续调度满 8~10 个阶段子代理或上下文接近 **`200K`** 时在当轮汇报中主动提示压缩；一旦触达 **`250K` 硬封顶**，**必须立即暂停派发下一阶段/批次子代理**，向用户亮明水位并要求先执行 `/compact`（或新开会话基于磁盘产物续接），严禁在 `≥ 250K` 的胖主会话内继续派单或长对话（仅用户当轮显式豁免除外）。
+  - **阶段子代理承办与模型三档分流（模型无关，完结即释放 100K~250K 中间上下文）**：以下重执行阶段一律由顶层主会话派发独立子代理（`TypeName: "self"`，命中内置浏览器场景时走专用 `browser` 子代理，详见 speceverything-feature-blackbox-test §2）落地；**顶层主会话每次派发子代理（含阶段⑤每一批编码子代理）前，必须用一句话向用户明示「阶段/批次 + 所属档位 + 实际传入工具的 `Model` / `effort` 参数」**（如“即将启动阶段⑤ 第 1 批编码子代理（开发与质量主力档，传参 `Model="Gemini Neon (Medium)"` / `--model gemini-4-neon --effort medium`）”或“即将启动阶段⑩收口提交子代理（高速轻量档，传参 `Model="Gemini Neon (Low)"` / `Model="flash"`）”，与派单同轮执行、不为此额外停顿，严禁分批循环时漏报）。用户未当轮显式指定模型且宿主仓库 `specs/PROJECT-CONTEXT.md` 未覆写档位映射时，严格按三档语义角色并依下表**自动直传对应模型参数（无需用户切换主会话模型）**：
+    1. **高速轻量档（显式 `Model="Gemini Neon (Low)"` / `--model gemini-4-neon --effort low` 或平台轻量 `flash`）**：
        - **只读调研、文案/台账整理与轻量单测**；
        - **专用 `browser` 浏览器子代理**（UI 交互流执行、视口巡检与截图采集）；
        - **⑧ 合并前常规检查**（`feature-release-deploy` 验收证据核对、对齐最新 `origin/develop` 与常规回归跑测）；
        - **⑩ 统一提交推送与一次性合并清理**（`feature-commit-push` 秘密扫描、遗留变更分拆提交推送、一次性合并 `develop` 与清理 worktree）；
        - **独立离线长任务跟进**（跨时段数据构建、批量脚本或采集任务的外部状态巡检，严禁挂在重上下文主研发会话内探活）。
-    2. **开发与质量主力档（显式 `--model gemini-4-neon --effort medium`，日常研发默认主力）**：
+    2. **开发与质量主力档（显式 `Model="Gemini Neon (Medium)"` / `--model gemini-4-neon --effort medium`，日常研发默认主力）**：
        - **常规 ② 高保真原型与区域标注生成**（产出 `UI设计图/` 三件套落盘）；
        - **常规 ③ 技术方案设计**（完成既有实现检索、技术实践检索与 `技术方案.md` / 全局架构图同步落盘）；
        - **④ 任务规划拆解**（产出 `任务规划.md` 落盘）；
@@ -192,12 +192,12 @@ worktree/分支命名属于编号体系的延伸——所有命名必须能回�
 | 当前环境 / 模型族 | 高速轻量档（只读调研/`browser`/⑧常规/⑩/文案台账/轻量单测） | 开发与质量主力档（常规②/常规③/④/⑤/⑥/⑦编排/⑧复杂/⑨/复杂 Bugfix） | 高档强模 / 架构与设计档（按需单次，绝不设为默认） |
 | --- | --- | --- | --- |
 | Gemini Neon 主力（支持 `--model`/`--effort` 时） | `--model gemini-4-neon --effort low`（或 `flash`） | `--model gemini-4-neon --effort medium` | 仅手动按需单次启用（不默认 `Carbon`/`high`/`xhigh`） |
-| Antigravity（仅 `inherit`/`flash`/`flash_lite` 可用） | `flash`（或主会话显式 `Gemini Neon (Low)` 后 `inherit`） | 主会话显式切至 `Gemini Neon (Medium)` 后传 `inherit`（**禁传已 404 的 `pro`**） | 仅手动按需单次启用，严禁默认停留在 `High`/`Carbon` |
+| Antigravity（`invoke_subagent` 支持精确模型枚举） | `Model="Gemini Neon (Low)"` 或 `Model="flash"`（`browser` 子代理默认 `flash`） | `Model="Gemini Neon (Medium)"`（**主会话自动直传，免切主会话**；**禁传已 404 的 `pro`**） | 仅手动按需单次传精确枚举（如 `Model="Gemini Neon (High)"`），严禁默认停留在 `High`/`Carbon` |
 | Claude 系（Claude Code 等） | `Haiku`（或 `flash`） | `Sonnet`（标准主力） | 仅手动按需单次启用（不默认 `Opus`） |
 | OpenAI / Codex 系 | Mini / 轻量档 | 标准编码主力 / Codex Medium | 仅手动按需单次启用（不默认高推理档） |
 | 其他大模型（Kimi / DeepSeek / Qwen 等） | 轻量高速档 | 标准编码主力档 | 仅手动按需单次启用（不默认旗舰/高推理档） |
 
-    - **档位覆写与防误烧高配硬规**：优先级为「用户当轮显式指定 > 宿主仓库 `specs/PROJECT-CONTEXT.md` 声明 > 上述默认映射表」。支持精确模型名与推理强度传参的环境必须显式传 `--model gemini-4-neon --effort low`（高速轻量档）或 `--model gemini-4-neon --effort medium`（开发与质量主力档），**严禁省略 `effort` 导致平台默认落入 `high`，更禁止默认使用 `Gemini Carbon`、`high`/`xhigh` 或 `Claude Opus`**；在 Antigravity 等仅支持 `inherit / flash / flash_lite`（且 `pro` 枚举指向已下线模型不可用）的环境中，**严禁传 `Model="pro"`**——高速轻量档一律显式传 `Model="flash"`，进入**任一开发与质量主力档阶段（常规②/常规③/④/⑤/⑥/⑦编排/⑧复杂/⑨/复杂 Bugfix）**前，若当前主会话仍处于高配/昂贵档（如 `High` / `XHigh` / `Carbon` / `Opus`），薄主管必须**停下主动提醒用户将主会话切换为 `Gemini Neon (Medium)`**，待用户切换（或显式指示本次豁免）后再以 `inherit` 派发，严禁静默把高配模型透传给多批编码与验收子代理。
+    - **档位覆写与防误烧高配硬规**：优先级为「用户当轮显式指定 > 宿主仓库 `specs/PROJECT-CONTEXT.md` 声明 > 上述默认映射表」。**自动直传优先（免切主会话，视为用户显式授权）**：只要当前工具提供精确模型名或推理强度参数（如 CLI 的 `--model gemini-4-neon --effort low|medium`、Antigravity `invoke_subagent` 的 `Model="Gemini Neon (Low)"` / `Model="Gemini Neon (Medium)"`），顶层主会话必须直接按档位传入精确参数——启用本规范即视为用户已显式授权选用该精确模型枚举，**严禁以工具默认倾向 `inherit` 为由偷懒透传主会话模型，也不得为此打断用户切换主会话模型**；同时严禁省略 `effort` 导致落入默认 `high`，严禁传已 404 的 `Model="pro"`，更禁止默认使用 `Gemini Carbon`、`high`/`xhigh` 或 `Claude Opus`。**无精确枚举受限环境兜底**：仅当旧/受限客户端确实不提供精确模型枚举（仅支持 `inherit / flash / flash_lite`）时，高速轻量档显式传 `Model="flash"`，进入主力档阶段前若当前主会话仍处于高配/昂贵档（如 `High` / `XHigh` / `Carbon` / `Opus`），薄主管才须停下提醒用户将主会话切换为 `Gemini Neon (Medium)` 后再以 `inherit` 派发，严禁静默透传高配。
 - **精确坐标派单、单轮体量控流与极简回传契约（`≤ 500` 字）**：
   - **直传精确坐标、禁盲扫全局索引**：主会话启动阶段子代理时，Prompt 直接给出「`[STAGE_SUBAGENT]` + 目标 worktree 绝对路径 + 当前需求规格目录绝对路径 + 本批直接关联的规格/源码坐标 + 当前阶段 Skill 名称与任务边界」，**禁止**粘贴主会话历史聊天记录；子代理直读目标需求文档、按需查 `specs/PROJECT-CONTEXT.md` 与 `specs/design/代码路径.md` 精准定位实现文件——非新建规格或更新索引状态时，**禁止**无故盲扫 `specs/index.md` 与 `specs/features/index.md`。
   - **单轮读入体量控流（防低轮次冲爆 `250K` 水位）**：阶段子代理读取大体积文件（`> 300` 行源码、超 `20 KB` 的 `specs/design/` 全局活文档、大型 JSON/数据题包、完整高保真原型 HTML、长测试日志或历史文档）时，须先通过关键词检索定位行号再按 `StartLine`/`EndLine` 分段精准读取，**禁止单轮并发整份盲读多个大文件**导致上下文单轮暴涨冲顶；同一会话内已读过的未变更文件行段严禁重复重读。
