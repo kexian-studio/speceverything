@@ -1,6 +1,6 @@
 ﻿---
 name: "speceverything-mysql-usage"
-description: "帮助Agent为项目进行MySQL Schema设计、索引设计、查询设计，并提供场景化使用指南与技术目录树（数据库资产在仓库中的标准组织结构）。当用户需要设计数据库表结构、优化查询性能、规划分库分表方案、确定数据库脚本/迁移/种子的目录归属时触发。"
+description: "帮助Agent为项目进行MySQL Schema设计、索引设计、查询设计、分级数据留存与大字段存储分层规划，并提供场景化使用指南与技术目录树（数据库资产在仓库中的标准组织结构）。当用户需要设计数据库表结构、优化查询性能、规划留存归档或分库分表方案、确定数据库脚本/迁移/种子的目录归属时触发。"
 metadata:
   slug: speceverything-mysql-usage
   displayName: "MySQL 设计与使用助手"
@@ -42,7 +42,7 @@ metadata:
 
 ### 必备三字段
 
-每张表必须包含：`id` (BIGINT UNSIGNED AUTO_INCREMENT) / `create_time` (DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP) / `update_time` (DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP)
+每张表必须包含：`id`（有序主键：`BIGINT UNSIGNED AUTO_INCREMENT` / 趋势递增分布式 ID / 时间有序 UUID v7） / `create_time` (`DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP`) / `update_time` (`DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP`)
 
 ### 命名铁律
 
@@ -59,10 +59,10 @@ metadata:
 
 | 场景 | 推荐 | 禁止 |
 |------|------|------|
-| 主键 | BIGINT UNSIGNED | INT 自增（范围不够） |
+| 主键 | BIGINT UNSIGNED AUTO_INCREMENT / 趋势递增分布式 ID / 时间有序 UUID v7 | INT 自增（范围不够）、随机 UUID v4 直接作 InnoDB 聚簇主键（页分裂与索引膨胀） |
 | 金额 | DECIMAL(18,2) | FLOAT / DOUBLE |
 | 短字符串 (<256) | VARCHAR(n) | TEXT |
-| 长文本 | TEXT（拆表） | 超长 VARCHAR |
+| 长文本 / 大 JSON | 中短正文拆表存 TEXT；超 64 KB 高频或可复用大正文走内容寻址压缩外置（库内仅存元数据与 SHA-256 指针） | 超长 VARCHAR、将数百 KB 以上教材/文档/大 JSON 直接 Inline 堆入热表 |
 | 定长字符串 | CHAR(n) | VARCHAR(1) |
 | 布尔 | TINYINT UNSIGNED | BIT / BOOLEAN |
 | 时间 | DATETIME / TIMESTAMP | VARCHAR 存时间 |
@@ -110,8 +110,8 @@ metadata:
 
 1. 设计规范内容来自权威资料（阿里规约/MySQL官方文档），不编造
 2. 所有 CREATE TABLE 必须包含 COMMENT（表注释 + 字段注释）
-3. 所有表必须有主键（BIGINT UNSIGNED AUTO_INCREMENT 或分布式ID）
-4. 禁止物理删除，使用 `is_deleted` 逻辑删除
+3. 所有表必须有有序主键（`BIGINT UNSIGNED AUTO_INCREMENT`、趋势递增分布式 ID 或时间有序 UUID v7；禁止随机 UUID v4 直接作 InnoDB 聚簇主键）
+4. 分级数据留存与清理：核心资产、订单、资金与审计表使用不可变账本或 `is_deleted` 逻辑删除；临时凭证（如 `refresh_tokens`）、僵尸会话、高频原始事件明细及超同步宽限期的逻辑删除墓碑必须配定期分批物理清理（必要时配套永久日统计表），严禁无界堆积
 5. 小数禁止用 FLOAT/DOUBLE，必须 DECIMAL
 6. 表必须有 `create_time` 和 `update_time`
-7. 单表超过 500 万行或 2GB 时必须考虑分库分表
+7. 单表超过 500 万行或 2GB 时必须考虑归档、分区或分库分表；超 64 KB 高频/可复用大正文优先走内容寻址压缩外置存储，避免拖垮缓冲池、Binlog 与逻辑备份

@@ -110,7 +110,8 @@ FOR UPDATE SKIP LOCKED;
 |------|------|------|
 | Snowflake | 趋势递增、无依赖 | 时钟回拨问题 |
 | 号段模式 | 简单可靠 | 依赖数据库 |
-| UUID | 无依赖 | 无序、索引效率低 |
+| UUID v7（时间有序） | 趋势递增、B+Tree 顺序写、零迁移契约兼容 UUID | 比 8 字节整型略宽（按需用于业务主键或唯一键） |
+| 随机 UUID v4 | 无依赖 | 严重随机页分裂、二级索引膨胀，**禁止直接作高频 InnoDB 聚簇主键** |
 
 ## 主从与读写分离
 
@@ -152,10 +153,12 @@ SET GLOBAL rpl_semi_sync_slave_enabled = ON;
 
 | 参数 | 推荐值 | 说明 |
 |------|--------|------|
-| innodb_buffer_pool_size | 物理内存 70-80% | InnoDB 缓冲池 |
+| innodb_buffer_pool_size | 独享库取物理内存 70–80%；小内存多服务同机共存按实测预算定（如 2GB 机取 384M–512M） | InnoDB 缓冲池，禁止默认 128M 裸跑 |
+| performance_schema | 大内存独享可开；小内存单机（≤4GB）建议 `OFF` | 默认开启常白占 100–250MB 物理内存 |
+| binlog_expire_logs_seconds / binlog_row_image | 单机有定时逻辑备份时可 `skip-log-bin` 或缩至 3 天（`259200`）+ `MINIMAL` | MySQL 8 默认保留 30 天 FULL ROW Binlog，更新大文本/JSON 列写放大极高 |
 | innodb_flush_log_at_trx_commit | 1 | 每次事务刷盘（安全） |
 | sync_binlog | 1 | 每次事务刷 binlog（安全） |
-| max_connections | (内存-BufferPool)/5MB | 避免连接数过高 |
+| max_connections | `(可用内存-BufferPool)/5MB`；各应用连接池 `MaximumPoolSize` 总和 ≤ `max_connections × 0.8` | 防止多应用默认连接池（如 100）叠加打满连接或撑爆内存 |
 
 ### 慢查询日志
 

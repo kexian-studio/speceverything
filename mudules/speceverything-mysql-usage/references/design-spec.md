@@ -43,7 +43,8 @@ PRIMARY KEY (`id`)
 ├── 字符串 → 多长？
 │   ├── <256字符 → VARCHAR(n)
 │   ├── 256~5000 → VARCHAR(n)（考虑拆表）
-│   └── >5000 → TEXT（必须拆表）
+│   ├── 5000字符 ~ 64KB → TEXT（独立拆表）
+│   └── >64KB 高频/可复用大正文 → 内容寻址压缩外置（库内仅存元数据与 SHA-256 指针）
 ├── 定长 → CHAR(n)（如 MD5=CHAR(32)）
 ├── 时间 → DATETIME（范围大）/ TIMESTAMP（4字节，范围小）
 ├── 布尔 → TINYINT UNSIGNED (0/1)
@@ -53,12 +54,12 @@ PRIMARY KEY (`id`)
 ### 字段规范清单
 
 1. **小数用 DECIMAL，禁 FLOAT/DOUBLE** — 浮点精度丢失
-2. **VARCHAR ≤ 5000**，超长用 TEXT 且必须拆表
-3. **定长字符串用 CHAR** — 如 UUID(36)、MD5(32)、手机号(11)
-4. **逻辑删除 is_deleted**，禁止物理删除
+2. **VARCHAR ≤ 5000**，中短长文本用 TEXT 独立拆表；**超 64 KB 高频或可复用大正文优先走内容寻址压缩外置存储**，库内仅存元数据与 SHA-256 指针
+3. **定长字符串用 CHAR** — 如 MD5(32)、SHA-256(64)、手机号(11)；**禁止随机 UUID v4 直接作 InnoDB 聚簇主键**（需全局唯一标识时优先使用时间有序 UUID v7，如 .NET `Guid.CreateVersion7()`）
+4. **分级数据留存与清理** — 核心资产/订单/资金/审计表采用不可变账本或 `is_deleted` 逻辑删除；临时凭证（Token）、僵尸会话、高频原始事件流及超同步宽限期的软删墓碑必须配定期分批物理清理
 5. **合适的存储长度** — UNSIGNED 优先，节约空间和索引
 6. **禁止 ENUM** — 用 TINYINT + COMMENT 替代，ENUM 修改需 DDL
-7. **TEXT/BLOB 独立拆表** — 避免主表行过大影响查询性能
+7. **TEXT/BLOB 独立拆表或压缩外置** — 避免主表行过大影响缓冲池命中率、Binlog 体积与备份耗时
 8. **金额字段 DECIMAL(18,2)** — 整数部分16位够全球GDP，小数2位够精度
 9. **状态字段必须有 COMMENT 说明含义** — `status TINYINT UNSIGNED COMMENT '0-待支付 1-已支付 2-已取消'`
 
