@@ -116,9 +116,9 @@ AC 歧义经对话定案后，修订按 feature-evolution 的 CR 流程落记录
 
 三要素互相印证：思路讲策略，架构图讲静态结构，数据流图讲动态行为。任何一节缺失 = 方案未完成。
 
-## 图示增强：diagram-design（按需提醒，一律为中间态）
+## 图示增强：archify（按需提醒，一律为中间态）
 
-三要素与全局架构图必须以 Mermaid 落在规格文档中（可 diff、可追溯，唯一事实源）。当出现**对外评审、汇报、发布**等呈现需求，或用户对图的观感有要求时，提醒用户可调用 `.agents/skills/diagram-design`（vendored 第三方 skill：52 种编辑级图形——架构图、流程图、时序图、ER 图等，输出自包含 HTML/SVG）单独出高保真呈现稿。呈现稿是过程产物，不回写替换规格内 Mermaid，三要素门禁不变。
+三要素与全局架构图必须以 Mermaid 落在规格文档中（可 diff、可追溯，唯一事实源）。当出现**对外评审、汇报、发布**、交互式架构演练或 PR 变更可视化等呈现需求时，提醒用户可调用全局安装的第三方 skill `archify` / `archify-pr`（`tt-a1i/archify`：10 种工程图型、Mermaid 直转、离线 `Shift+E` 编辑与结构化校验，输出自包含 HTML/SVG/Excalidraw/PPTX，安装见 `.agents/skills/VENDORED.md`）单独出高保真呈现稿。呈现稿是过程产物，不回写替换规格内 Mermaid，三要素门禁不变。
 
 ## 全局架构同步（强制）
 

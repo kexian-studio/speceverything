@@ -176,7 +176,7 @@ SpecEverything/
 │      └── references/
 │
 └── tools/                           # Mechanical gates & reusable assets: skill-audit.ps1 (10-section audit) · skill-mutate.ps1 (mutation self-test) · tests/ (24 tests + golden anchors) · measure-tokens.py (token calibration) · ledgers & audit evidence; run audit before committing skill changes
-└── .agents/                         # Dual-layer skills/: 23 local directory junctions pointing to repo sources (not committed) + 12 vendored third-party skill packages (11 UI + diagram-design for arch/flowcharts, **committed**, provenance/SHA/license in .agents/skills/VENDORED.md, distributed on clone to all standard-compliant tools); worktrees/ = temporary agent workspaces (gitignored)
+└── .agents/                         # Dual-layer skills/: 23 local directory junctions pointing to repo sources (not committed) + 28 vendored third-party skill packages (11 UI + 17 MiniMax tech-stack packages, **committed**, provenance/SHA/license in .agents/skills/VENDORED.md, distributed on clone to all standard-compliant tools; architecture/PR visualization tools `archify` / `archify-pr` are installed globally rather than vendored); worktrees/ = temporary agent workspaces (gitignored)
 ```
 
 ## Delivery Workflow (Full Feature Lifecycle)
@@ -202,7 +202,7 @@ Upon completing a stage, the skill reports the next stage (ID + name) and **proc
 
 All other stage transitions have **no pacing gates** — once a skill finishes, it reports and moves forward, keeping human attention on decisions that truly matter.
 
-**Design Principle (Three-Layer Ownership)**: Each development stage is **led** by one dedicated skill — the sole executor and deliverable owner for that step; cross-cutting disciplines are held by their single-source-of-truth skill (see table below; it wins on conflict); third-party workflow tools (such as vendored `ui-skills` or `diagram-design`) only **participate** under constraints (always intermediate artifacts — see `hifi-design` deliverables and `tech-design` diagramming sections) and never alter ownership, mandatory deliverables, or sign-off gates.
+**Design Principle (Three-Layer Ownership)**: Each development stage is **led** by one dedicated skill — the sole executor and deliverable owner for that step; cross-cutting disciplines are held by their single-source-of-truth skill (see table below; it wins on conflict); third-party workflow tools (such as vendored `ui-skills` or globally installed `archify` / `archify-pr`) only **participate** under constraints (always intermediate artifacts — see `hifi-design` deliverables and `tech-design` diagramming sections) and never alter ownership, mandatory deliverables, or sign-off gates.
 
 **Routing for Non-UI Features**: Stage ② (`hifi-design`) is gated by its registry description ("when requirements involve UI, screens, pages, interactions, prototypes, or mockups") — pure CLI/backend features skip ②, log the skip rationale in the session, and verify the routing basis during ⑨ Retrospective (origin: discovered during F001 pilot delivery where the linear README flow lacked a skip path).
 

@@ -421,7 +421,7 @@ Verdict: **CLEAN** -- refs checked: 378 (broken: 0), assets missing: 0, singular
 | speceverything-feature-blackbox-test | 10038 | 5322 | 2918 | 6052 |
 | speceverything-feature-summary | 8815 | 5307 | 1999 | 5807 |
 | speceverything-feature-release-deploy | 8920 | 4943 | 2563 | 5584 |
-| speceverything-feature-tech-design | 7554 | 4790 | 1626 | 5197 |
+| speceverything-feature-tech-design | 7620 | 4800 | 1678 | 5220 |
 | speceverything-feature-code-review | 7459 | 3882 | 2364 | 4473 |
 | speceverything-feature-task-planning | 5065 | 2942 | 1124 | 3223 |
 | speceverything-bugfix-workflow | 4644 | 2638 | 1091 | 2911 |
@@ -437,8 +437,8 @@ Verdict: **CLEAN** -- refs checked: 378 (broken: 0), assets missing: 0, singular
 | speceverything-project-initialization | 1952 | 630 | 831 | 838 |
 | speceverything-project-product-overview | 1452 | 625 | 545 | 762 |
 | speceverything-project-tech-stack | 1553 | 573 | 641 | 734 |
-| speceverything-project-structure | 1644 | 510 | 837 | 720 |
-| **TOTAL (23 SKILL.md)** | **130452** | **65851** | | **76279** |
+| speceverything-project-structure | 1669 | 521 | 848 | 733 |
+| **TOTAL (23 SKILL.md)** | **130543** | **65872** | | **76315** |
 
 ## 5. mudules/*-usage directory-tree requirement
 
@@ -480,7 +480,7 @@ Index statuses unknown: 0
 
 ## 9. commit message convention (subjects reachable from HEAD per dev-standards 第7节; git-side match, ASCII rows)
 
-Commit subjects checked: 134 (non-conventional: 0)
+Commit subjects checked: 135 (non-conventional: 0)
 
 | commit | verdict |
 |---|---|
