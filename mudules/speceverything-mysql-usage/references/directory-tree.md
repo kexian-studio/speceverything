@@ -21,7 +21,7 @@ database/
 ├── baseline/
 │  └── schema_<版本>.sql            # ● 基线快照：全量 schema 导出，供新环境快速初始化
 └── docs/
-    ├── er.md                        # ER 图（Mermaid erDiagram）
+    ├── er.md                        # ER 图（嵌入 Archify erd 静态 SVG 与交互 HTML，源落同级 diagrams/）
     └── decisions.md                 # 库表设计决策记录（为何这样建索引/分区）
 ```
 

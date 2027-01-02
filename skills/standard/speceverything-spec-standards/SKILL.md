@@ -104,9 +104,10 @@ AC 标准（唯一编号、Given-When-Then、正常/边界/业务规则三类齐
 - 需求/方案/任务文档严禁散落规格目录外；编号不复用、状态不虚报、索引不滞后。
 - 会话完结前必按 §4.3 复核会话标题；各阶段 skill 与本规范冲突时一律以本规范为准。
 
-## 9. 全局架构资产（specs/design/架构.md）
+## 9. 全局架构与图表资产规范（specs/design/架构.md，唯一定义处）
 
-- `specs/design/架构.md` 以 Mermaid 维护当前分层、模块单向依赖、数据流与外部依赖；同目录 `代码路径.md`（符号级调用链，见 speceverything-feature-summary §4.5）与 `盲测用例总表.md`（见 speceverything-feature-blackbox-test §10）遵循同一活文档生命周期。
+- **统一图表规范（禁用 Mermaid）**：全仓库所有规格文档与设计图禁止使用 Mermaid，一律调用全局安装的 `archify`（`~/.agents/skills/archify`，安装见 `.agents/skills/VENDORED.md`）生成，图件统一落盘于目标文档同级 `diagrams/` 目录，交付**三件套**：结构化 JSON 源（`<name>.<type>.json`，可 diff 事实源）+ 独立交互 HTML（`<name>.html`，经 `finalize` 校验、支持离线 `Shift+E` 编辑）+ 静态导出图（`<name>.svg` 或 `.png`，通过 `![图题](diagrams/<name>.svg)` 嵌入 Markdown 正文并附交互 HTML 链接）；极简线性依赖可直接用表格或缩进列表表达，不得退回 Mermaid。
+- `specs/design/架构.md` 按上述规范维护当前分层、模块单向依赖、数据流与外部依赖（图件落 `specs/design/diagrams/`）；同目录 `代码路径.md`（符号级调用链，见 speceverything-feature-summary §4.5）与 `盲测用例总表.md`（见 speceverything-feature-blackbox-test §10）遵循同一活文档生命周期。
 - 项目初始化（project-structure）或首次技术设计时建立；任何新增模块、外部依赖、持久化存储/缓存命名空间或职责变更必须在同一技术方案内同步更新全局图（注明事实源与留存清理责任），发现图码漂移当场修正。
 
 ## 10. 终端与分辨率基线资产（specs/design/终端与分辨率基线.md，唯一定义处）

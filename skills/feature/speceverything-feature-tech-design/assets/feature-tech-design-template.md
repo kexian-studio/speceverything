@@ -31,11 +31,11 @@
 
 ## 3. 架构图（强制）
 
-> Mermaid 图展示模块/分层/调用关系（保持单向无环）。简单功能也必须给一张精简图——"简单"不构成省略画图的借口。
+> 按 speceverything-spec-standards §9 使用 `archify`（`architecture`）展示模块/分层/单向无环调用关系，图件落同级 `diagrams/` 目录（JSON 源 + 交互 HTML + SVG/PNG）。简单功能也必须给一张精简图——"简单"不构成省略画图的借口。
 
-```mermaid
-{{架构图，如 flowchart/graph：分层或模块节点 + 单向调用/依赖方向}}
-```
+![{{功能名称}}架构图](diagrams/{{slug}}-arch.svg)
+
+> 交互式架构图（支持离线 `Shift+E` 编辑）：[diagrams/{{slug}}-arch.html](diagrams/{{slug}}-arch.html) ｜ 结构化源码：[diagrams/{{slug}}-arch.architecture.json](diagrams/{{slug}}-arch.architecture.json)
 
 **图注**：{{关键节点的职责一句话说明；标注本次新增/改动的节点}}
 
@@ -43,11 +43,11 @@
 
 ## 4. 数据流程图（强制）
 
-> Mermaid flowchart：数据从入口（用户操作/外部调用）经校验/处理到存储/返回的完整流转。覆盖主流程，关键异常分支用标注给出走向。
+> 按 speceverything-spec-standards §9 使用 `archify`（`dataflow` / `workflow`）展示数据从入口（用户操作/外部调用）经校验/处理到存储/返回的完整流转，覆盖主流程与关键异常/冲正分支。
 
-```mermaid
-{{数据流程图：入口 → 校验/处理 → 存储/外部服务 → 响应}}
-```
+![{{功能名称}}数据流程图](diagrams/{{slug}}-dataflow.svg)
+
+> 交互式数据流程图：[diagrams/{{slug}}-dataflow.html](diagrams/{{slug}}-dataflow.html) ｜ 结构化源码：[diagrams/{{slug}}-dataflow.dataflow.json](diagrams/{{slug}}-dataflow.dataflow.json)
 
 **数据流说明**：{{各环节的数据形态变化（入参→领域对象→持久化/输出结构→响应体）；关键异常与拒绝分支的走向}}
 
@@ -147,11 +147,11 @@
 {{伪代码}}
 ```
 
-**状态流转**（如果涉及）：
-```mermaid
-stateDiagram-v2
-    {{状态图}}
-```
+**状态流转**（如果涉及，使用 `archify` `lifecycle` 落盘 `diagrams/{{slug}}-lifecycle.*` 并嵌入）：
+
+![{{状态流转图题}}](diagrams/{{slug}}-lifecycle.svg)
+
+> 交互式状态图：[diagrams/{{slug}}-lifecycle.html](diagrams/{{slug}}-lifecycle.html) ｜ 结构化源码：[diagrams/{{slug}}-lifecycle.lifecycle.json](diagrams/{{slug}}-lifecycle.lifecycle.json)
 
 **并发、异步生命周期与故障隔离**（涉及并发写、异步任务、实时连接或批处理时必填，不涉及可删）：
 - **并发与锁序**：{{乐观锁版本号/CAS 或事务行锁边界；涉及多资源加锁时的固定锁序；重试/回调幂等键}}

@@ -67,7 +67,7 @@ description: "技术方案设计执行器：在需求 AC（及涉 UI 原型定�
 
 # 方案三要素与全局架构同步（强制）
 
-1. **方案骨架三要素（缺一不可）**：① **开发思路**（分步策略、复用与大文件拆分/旧轨清理计划、核心风险）；② **架构图**（Mermaid 单向无环模块调用图，简单功能亦必画精简图）；③ **数据流程图**（Mermaid 覆盖主链路与关键异常/冲正分支）。对外汇报需交互式呈现稿时可提醒按需调用全局 `archify` / `archify-pr`（中间态，不替代规格内 Mermaid）。
+1. **方案骨架三要素（缺一不可）**：① **开发思路**（分步策略、复用与大文件拆分/旧轨清理计划、核心风险）；② **架构图**（`archify` `architecture` 单向无环模块调用图，简单功能亦必画精简图）；③ **数据流程图**（`archify` `dataflow` / `workflow` 覆盖主链路与关键异常/冲正分支）。全套图表禁用 Mermaid，按 speceverything-spec-standards §9 落盘三件套并嵌入正文；PR/分支变更可视化按需调用 `archify-pr`。
 2. **全局架构同步**：设计前读 `specs/design/架构.md`（未建则本次顺带初建）；若新增模块、外部依赖、持久化/缓存命名空间或改变数据流，须在同一方案内同步更新全局图并登记需求号（见 speceverything-spec-standards §9）。
 3. **AC 全覆盖锚点**：每条 AC 均须在方案中以 `→ AC-XXX` 显式落位，禁留“待定”。
 4. **生成落盘**：读取 `assets/feature-tech-design-template.md`，按实际涉及面裁剪填充，保存至 `specs/features/XXX-功能名称-YYYYMMDD/技术方案.md` 并同步 `index.md` 状态为 `设计已确认`。

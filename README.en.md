@@ -116,7 +116,7 @@ SpecEverything/
 │  ├── 开发规范.md                  #   Coding standards + AI collaboration protocol (§3 includes mistake log)
 │  ├── 错题本.md                    #   Defect log: symptom / root cause / fix / verifiable prevention
 │  ├── design/
-│  │  ├── 架构.md                  #   Global architecture diagram (Mermaid: module roles + dependencies, spec-standards §9)
+│  │  ├── 架构.md                  #   Global architecture diagram (Archify: module roles + dependencies, spec-standards §9)
 │  │  ├── 代码路径.md              #   Full symbol-level code path ledger (feature-summary §4.5)
 │  │  ├── 终端与分辨率基线.md      #   Cross-platform × multi-resolution tiered baseline (spec-standards §10)
 │  │  ├── 盲测用例总表.md          #   Project-wide up-to-date blind test master table (feature-blackbox-test §10)
@@ -202,7 +202,7 @@ Upon completing a stage, the skill reports the next stage (ID + name) and **proc
 
 All other stage transitions have **no pacing gates** — once a skill finishes, it reports and moves forward, keeping human attention on decisions that truly matter.
 
-**Design Principle (Three-Layer Ownership)**: Each development stage is **led** by one dedicated skill — the sole executor and deliverable owner for that step; cross-cutting disciplines are held by their single-source-of-truth skill (see table below; it wins on conflict); third-party workflow tools (such as vendored `ui-skills` or globally installed `archify` / `archify-pr`) only **participate** under constraints (always intermediate artifacts — see `hifi-design` deliverables and `tech-design` diagramming sections) and never alter ownership, mandatory deliverables, or sign-off gates.
+**Design Principle (Three-Layer Ownership)**: Each development stage is **led** by one dedicated skill — the sole executor and deliverable owner for that step; cross-cutting disciplines are held by their single-source-of-truth skill (see table below; it wins on conflict); third-party tools (such as vendored `ui-skills` or globally installed `archify` / `archify-pr`) participate under the constraints of their owning first-party skills (see `hifi-design` deliverables and `spec-standards` §9 diagram asset standard) and never alter stage ownership, mandatory deliverables, or sign-off gates.
 
 **Routing for Non-UI Features**: Stage ② (`hifi-design`) is gated by its registry description ("when requirements involve UI, screens, pages, interactions, prototypes, or mockups") — pure CLI/backend features skip ②, log the skip rationale in the session, and verify the routing basis during ⑨ Retrospective (origin: discovered during F001 pilot delivery where the linear README flow lacked a skip path).
 

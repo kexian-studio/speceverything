@@ -12,11 +12,11 @@
 
 ### 依赖关系图
 
-```mermaid
-graph LR
-    %% 根据实际任务生成，标注阻塞任务（红色）和风险任务（橙色）
-    {{依赖关系图}}
-```
+> 复杂/并行依赖按 speceverything-spec-standards §9 用 `archify`（`workflow`）落盘 `diagrams/task-dependencies.*` 并嵌入；极简线性依赖可直接用下表或缩进列表替代（禁用 Mermaid）。
+
+![任务依赖关系图](diagrams/task-dependencies.svg)
+
+> 交互式依赖图：[diagrams/task-dependencies.html](diagrams/task-dependencies.html) ｜ 结构化源码：[diagrams/task-dependencies.workflow.json](diagrams/task-dependencies.workflow.json)
 
 ### 可并行任务组
 

@@ -18,10 +18,10 @@
 |---|---|
 | 上游 | github.com/tt-a1i/archify（Archify：交互式可编辑离线 HTML 架构/工程图 + 代码架构诊断 + PR 变更可视化） |
 | 许可证 | **Apache-2.0**（含 MIT 组件，详见上游 `LICENSE` / `LICENSE-MIT`） |
-| 包（2 个） | `archify`（10 种工程图型、Mermaid 直转、离线 `Shift+E` 编辑、结构化校验、SVG/PNG/Excalidraw/PPTX 导出与 8 语言本地代码分析）· `archify-pr`（Git Diff / PR / MR 变更可视化，依赖核心 `archify`） |
+| 包（2 个） | `archify`（10 种工程图型、离线 `Shift+E` 编辑、结构化校验、SVG/PNG/Excalidraw/PPTX 导出与 8 语言本地代码分析）· `archify-pr`（Git Diff / PR / MR 变更可视化，依赖核心 `archify`） |
 | 安装与更新方式 | 因含多语言代码分析与渲染器模块（800+ 文件 / ~26.5 MB），**不 vendor 入库**，采用本机全局安装：`npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent <agent> --global --copy --yes`（也可从 `tt-a1i/archify` 安装；装后可执行 `node <installed-path>/bin/archify.mjs doctor` 验证） |
-| 与仓库的关系 | 规格内 Mermaid 图（spec-standards §9、tech-design 三要素）仍是唯一事实源——`archify` / `archify-pr` 只做**呈现级增强与代码/PR 可视化辅助**（一律为中间态，不回写替换规格内 Mermaid） |
-| 自主调用 | description 即触发层：用户要求绘制高保真架构图/流程图/时序图/PR 变更图或做代码架构诊断时使用；工作流内由 tech-design（三要素图）与 project-structure（全局架构）步骤按需提醒调用 |
+| 与仓库的关系 | 作为仓库内规格与工程图表的统一绘图引擎（见 speceverything-spec-standards §9，禁用 Mermaid）：所有架构图、数据流程图、状态机、ER 图与依赖图均产出 JSON 源 + 交互 HTML + SVG/PNG 嵌入 Markdown 正文；`archify-pr` 负责 PR/Diff 变更可视化 |
+| 自主调用 | description 即触发层：任何需要工程图、PR 变更可视化或本地代码架构诊断的场景均直接调用；工作流内由 spec-standards §9 统一约束，在 project-structure、tech-design 与 task-planning 阶段直接落盘 |
 
 ## MiniMax-AI/skills（技术栈开发包，17 个）
 
