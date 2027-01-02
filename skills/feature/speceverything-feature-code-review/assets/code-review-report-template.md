@@ -28,7 +28,7 @@
 | {{模块单向无环、防大文件堆叠与旧轨清理}} | specs/design/架构.md / speceverything-feature-tech-design §1 | {{…}} | ✅/❌ |
 | {{分层放置}} | 技术方案.md / 项目目录结构 | {{…}} | ✅/❌ |
 | 承载量、数据生命周期与有界输入落位（分页/消 N+1/热路径无阻塞/分级清理/有界缓存与输入上限/配置联动） | speceverything-feature-tech-design §2 / §5 | {{是否按目标量级与长期承载基线落地}} | ✅/❌/不适用 |
-| 零信任安全、计费状态机与并发容错落位（权威反查/Fail-Closed/非 Dev 阻断/锁序幂等/生命周期配对/毒丸隔离） | speceverything-feature-tech-design §3 / §4 | {{是否按适用安全与并发边界落地}} | ✅/❌/不适用 |
+| 零信任安全、计费状态机、并发容错与 AI 母语化防篡改落位（权威反查/Fail-Closed/非 Dev 阻断/锁序幂等/生命周期配对/毒丸隔离/Prompt 去元词黑话与术语比喻纪律/防篡改守卫） | speceverything-feature-tech-design §3 / §4 / §4.2 | {{是否按适用安全、并发与 AI 输出契约落地}} | ✅/❌/不适用 |
 | 全局架构同步 | speceverything-spec-standards §9 | {{如有新增模块、存储/缓存或依赖变化，图是否同步}} | ✅/❌ |
 
 ---
@@ -43,7 +43,7 @@
 | 技术栈专属规范适用项 | mudules/{{tech}}-usage/references/{{…}} | ✅/❌ | {{…}} |
 | 测试质量（断言口径/超时/共享状态） | speceverything-feature-implementation 测试质量与回归口径 | ✅/❌ | {{…}} |
 | 多端与多分辨率反模式（硬编码尺寸/DPI/安全区/共享污染） | speceverything-spec-standards §10 / 技术方案 | ✅/❌/不适用 | {{…}} |
-| UI 布局稳定性、操作流向、整体风格一致性、层级横竖交错与复合交互复位 | speceverything-feature-hifi-design §2.3 / §2.5 / §2.6 / §2.7 / §2.8 | ✅/❌/不适用 | {{…}} |
+| UI 布局稳定性、操作流向与主次分明、整体风格一致性、层级横竖交错、复合交互复位与界面文案母语化 | speceverything-feature-hifi-design §2.3 / §2.5 / §2.6 / §2.7 / §2.8 / §2.9 | ✅/❌/不适用 | {{…}} |
 
 ---
 

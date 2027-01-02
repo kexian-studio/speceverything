@@ -213,8 +213,8 @@ SpecEverything/
 | Skill | 职责 | 关键条款 |
 |---|---|---|
 | speceverything-feature-requirements-clarification | 需求对话与 AC 产出 | AC 编号 + Given-When-Then；按涉及属性前置摸清业务量级及异常中断/权益结算/结果锁定等核心业务边界；规格目录 `specs/features/XXX-功能名称-YYYYMMDD/` 与 `index.md` 索引状态；编号交流必须「编号 + 名称」。 |
-| speceverything-feature-hifi-design | 高保真 UI 设计 | 设计稿先于技术方案；定 UI 交付方向前先看平级设计风格保持整体一致（§2.6）；满足布局稳定性（防布局抖动，§2.3）与复合交互态及上下文复位契约（键鼠协同、切对象防串状态、旁路门禁一致、揭示与编辑互斥，§2.8）；UI 完成稿及多方案抉择中每个候选、推荐与组合方案须完整独立成稿、禁止让用户脑补拼合（§2.4 / §3）；设计与操作逻辑遵循从左到右、从上到下（§2.5）；导航与信息层级采用横竖交错排布（§2.7）；原型与标注图当即在会话中渲染展示，经用户定稿才可继续 |
-| speceverything-feature-tech-design | 技术方案（含开发思路/架构图/数据流程图三要素） | 每条 AC 必须在方案中有着落（→ AC-XXX 追溯）；按功能涉及面前置落实架构防熵增（单向无环/防大文件堆叠/横向注册表收敛与旧轨清理）、长期数据生命周期与有界承载、零信任与状态机安全、并发异步生命周期与毒丸隔离门禁（§1–§5）。 |
+| speceverything-feature-hifi-design | 高保真 UI 设计 | 设计稿先于技术方案；定 UI 交付方向前先看平级设计风格保持整体一致（§2.6）；满足布局稳定性（防布局抖动，§2.3）与复合交互态及上下文复位契约（键鼠协同、切对象防串状态、旁路门禁一致、揭示与编辑互斥，§2.8）；UI 完成稿及多方案抉择中每个候选、推荐与组合方案须完整独立成稿、禁止让用户脑补拼合（§2.4 / §3）；设计与操作逻辑遵循从左到右、从上到下且主次分明不喧宾夺主（§2.5）；导航与信息层级采用横竖交错排布（§2.7）；界面与提示文案母语化（去翻译腔与公文/工程黑话且保留标准专业术语，§2.9）；原型与标注图当即在会话中渲染展示，经用户定稿才可继续 |
+| speceverything-feature-tech-design | 技术方案（含开发思路/架构图/数据流程图三要素） | 每条 AC 必须在方案中有着落（→ AC-XXX 追溯）；按功能涉及面前置落实架构防熵增（单向无环/防大文件堆叠/横向注册表收敛与旧轨清理）、长期数据生命周期与有界承载、零信任与状态机安全、并发异步生命周期与毒丸隔离、以及 AI 生成内容与提示词母语化防篡改契约（§1–§5 / §4.2）。 |
 | speceverything-feature-task-planning | 任务拆分 | 垂直切片；每个 AC 可追溯到至少一个任务。 |
 | speceverything-feature-implementation | TDD 实现 | 开发前并行冲突评估（高冲突暂停待合入拉新，低冲突继续留待合并解决）；无失败测试不写实现；每任务自检反省；业务/测试分开提交；不推翻技术方案。 |
 | speceverything-feature-code-review | 代码复核（黑盒验收前的质量门） | Gate 1 机器护栏（防环/大文件禁增/非 Dev 旁路/锁文件等）+ Gate 2 独立复核三维度：过度设计清点（豁免技术方案必要工程基线） / 架构与安全承载落位 / 规范符合性；C1 直接修、C2 回技术方案、C3 走 bugfix-workflow；不通过不得进入验收 |
@@ -251,11 +251,13 @@ SpecEverything/
 | AC 质量标准（编号/GWT/三类场景） | speceverything-feature-requirements-clarification |
 | UI 布局稳定性（防布局抖动：提示不挤流/长短文案防换行跳动/切态预占位） | speceverything-feature-hifi-design §2.3 |
 | UI 完成稿完整交付与多方案抉择（每个候选、推荐及组合方案须完整独立成稿，禁止仅文字描述或给 A/B 却让用户想象 A+B 组合） | speceverything-feature-hifi-design §2.4 / §3 |
-| UI 设计与操作流向（信息排布、联动顺序与交互动线遵循从左到右、从上到下） | speceverything-feature-hifi-design §2.5 |
+| UI 设计与操作流向及主次分明（信息排布与交互动线遵循从左到右、从上到下；搞清主次、不喧宾夺主，核心内容与主 CTA 占视觉焦点，辅助元素降权退位） | speceverything-feature-hifi-design §2.5 |
 | UI 整体设计风格一致性（定方向前先检视平级页面/模块既有风格并保持一致） | speceverything-feature-hifi-design §2.6 |
 | UI 层级设计（横竖交错：相邻导航与信息层级横向/纵向交替排布，默认禁止同轴向连续堆叠） | speceverything-feature-hifi-design §2.7 |
 | UI 复合交互态与上下文复位（指针+键盘协同、切对象状态复位、旁路门禁一致、揭示与编辑锁定互斥） | speceverything-feature-hifi-design §2.8 |
+| UI 界面与提示文案母语化（地道母语直述、去翻译腔与公文/工程黑话、保留标准专业术语禁低龄化矮化、多语种母语达意） | speceverything-feature-hifi-design §2.9 |
 | 架构防熵增、长期数据生命周期与有界承载、零信任安全、并发容错与定案前五维正交反例自检 | speceverything-feature-tech-design §1–§5 / §4.1 |
+| AI 生成内容与提示词母语化契约（Prompt 防元语言传染、专业术语保真与比喻必先定义纪律、纯函数防篡改守卫与后台零扣费静默精修） | speceverything-feature-tech-design §4.2 |
 | worktree 分支模型与命名 | speceverything-feature-release-deploy §2 |
 | 阶段完成报告与交接文档落位（需求目录内） | speceverything-spec-standards §2 |
 | worktree 生命周期与需求数据库隔离 | speceverything-feature-release-deploy §2.1 / §2.2 |
