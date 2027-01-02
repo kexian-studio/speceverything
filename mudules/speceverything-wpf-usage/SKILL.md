@@ -1,6 +1,6 @@
 ---
 name: "speceverything-wpf-usage"
-description: "WPF 全面使用教程。当任务涉及 WPF 技术使用时使用：创建窗口、页面、XAML、MVVM 架构（CommunityToolkit.Mvvm）、依赖属性与附加属性、数据绑定与校验、命令、路由事件、模板与样式、资源与主题换肤、Dispatcher 与异步、性能与虚拟化、Win32/WinForms 互操作、绑定错误调试；也适用于回答 WPF「XX 应该怎么写、放哪个项目、推荐怎么做」类问题。提供技术目录树（标准工程结构与'放哪'决策表）。纯 WPF 通用教程，不含项目业务规则；项目红线以宿主仓库 specs/ 规范为准。"
+description: "WPF/.NET 桌面开发指南：MVVM（CommunityToolkit.Mvvm）、依赖属性与绑定契约、命令刷新、样式模板优先级、Dispatcher 线程封送、虚拟化与防内存泄漏（附工程目录树；项目红线以宿主 specs/ 为准）。"
 ---
 
 # 你是谁

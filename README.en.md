@@ -246,7 +246,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | Discipline | Defined In |
 |---|---|
 | Spec directory structure & stage document naming | `speceverything-spec-standards` §1–§2 |
-| Index statuses, numbering system & ID communication rules | `speceverything-spec-standards` §3–§6 |
+| Index statuses, numbering system, ID communication rules & L0–L3 risk-tiered routing | `speceverything-spec-standards` §3–§6 / §6.1 |
 | Session title rules & end-of-session review (name on claim, sync on shift, review whole session & include `F00X`/`CR-XXX`/`BUG-XXX` IDs on close) | `speceverything-spec-standards` §4.3 |
 | AC quality standards (IDs / GWT / 3 scenario categories) | `speceverything-feature-requirements-clarification` |
 | UI layout stability (anti-layout-shift: non-shifting alerts, variable-length text bounds, reserved placeholders) | `speceverything-feature-hifi-design` §2.3 |
@@ -255,7 +255,7 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 | UI overall style consistency (inspect peer-level pages/modules first before setting UI delivery direction) | `speceverything-feature-hifi-design` §2.6 |
 | UI hierarchy design (alternating horizontal/vertical axes across adjacent navigation and information levels; same-axis stacking forbidden by default) | `speceverything-feature-hifi-design` §2.7 |
 | UI composite interaction states & context reset (pointer+keyboard sync, entity-switch state reset, shortcut gate parity, reveal/edit lock exclusivity) | `speceverything-feature-hifi-design` §2.8 |
-| Architecture anti-entropy, data lifecycle & bounded capacity, zero-trust security & concurrency resilience design gates | `speceverything-feature-tech-design` §1–§5 |
+| Architecture anti-entropy, data lifecycle & bounded capacity, zero-trust security, concurrency resilience & 5-plane orthogonal edge-case pre-check | `speceverything-feature-tech-design` §1–§5 / §4.1 |
 | Worktree branch model & naming | `speceverything-feature-release-deploy` §2 |
 | Phase completion & handoff docs (inside feature spec dir) | `speceverything-spec-standards` §2 |
 | Worktree lifecycle & per-feature database isolation | `speceverything-feature-release-deploy` §2.1 / §2.2 |
@@ -288,6 +288,6 @@ All other stage transitions have **no pacing gates** — once a skill finishes, 
 - **One-Merge Model & Release Guardrails**: Each feature merges into `develop` exactly once (executed by ⑩ after closure commits); releases are out-of-pipeline standalone actions — test-env batch releases via single entry or a CI queue, production only from `main` via safe test-to-prod promotion on demand (`speceverything-feature-release-deploy` §2.5); target-env confirmation, branch-consistency, and live-version pre-flight checks instead of Git lock files (`speceverything-feature-release-deploy` §2.3).
 - **Dual-Track Evidence**: Acceptance screenshots must both be saved to `验收截图/` in the spec directory and rendered immediately in the chat for the user to inspect.
 - **Closure Gate**: Never declare "delivery fully complete" until seed data evaluation, retrospective, knowledge capture, and session continuity assessment are finished; force-delete workarounds are prohibited.
-- **Mistake Log**: `specs/错题本.md` is **append-only at the bottom** (never insert at the top); every entry must capture verifiable preventive measures, and any recurring issue must have a rule blocking it before a third occurrence.
-- **Scope Discipline (Ad-hoc)**: For single-shot tasks outside the pipeline — finish only what was asked, run minimal verification, log a brief summary, and list optional follow-ups for the user to choose rather than proceeding automatically (`specs/GUARDRAILS.md`, Section 1.1).
-- **Iteration Staleness & Authority Hierarchy**: On conflict, truth follows `current code + specs/design/ global assets > in-progress feature/CR > archived specs/features/`; archived feature dirs are historical references only. Cross-feature evolution/superseding must back-tag the old feature's `index.md` status note and top-of-spec staleness banner, and in-feature CRs must keep all affected sibling artifacts in sync (`speceverything-spec-standards` §11).
+- **Mistake Log**: `specs/错题本.md` is maintained as a concise two-column table grouped by topic (`Scenario / Pitfall | Fix / Guardrail`, `≤ 12 KB`); entries already codified into automated tests/scripts or `开发规范.md` are deleted immediately (`speceverything-feature-summary` §7).
+- **Scope Discipline & L0–L3 Risk-Tiered Routing**: Changes are deterministically routed by diff fingerprint across `L0` (static copy/docs), `L1` (`≤3` non-UI source files), `L2` (standard feature / UI), and `L3` (migrations, billing, auth, containers, shared contracts) (`speceverything-spec-standards` §6.1); out-of-pipeline single-shot tasks finish only what was asked (`specs/GUARDRAILS.md`, Section 1.1).
+- **Iteration Staleness & Authority Hierarchy**: On conflict, truth follows `current code + specs/design/ global assets > in-progress feature/CR > archived specs/features/`; live documents delete or rewrite stale sections in place without `deprecated` markers, and archived feature directories are never back-tagged (`speceverything-spec-standards` §11).

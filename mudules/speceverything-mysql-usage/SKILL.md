@@ -1,6 +1,6 @@
 ﻿---
 name: "speceverything-mysql-usage"
-description: "帮助Agent为项目进行MySQL Schema设计、索引设计、查询设计、分级数据留存与大字段存储分层规划，并提供场景化使用指南与技术目录树（数据库资产在仓库中的标准组织结构）。当用户需要设计数据库表结构、优化查询性能、规划留存归档或分库分表方案、确定数据库脚本/迁移/种子的目录归属时触发。"
+description: "MySQL 设计与优化指南：有序主键、Schema 命名与类型规范、覆盖索引与分页优化、分级数据留存物理清理、超 64KB 大正文压缩外置及仓库目录树归属。"
 metadata:
   slug: speceverything-mysql-usage
   displayName: "MySQL 设计与使用助手"

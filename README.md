@@ -134,13 +134,13 @@ SpecEverything/
 │      │  ├── 盲测用例.md          #     本需求信息隔离盲测用例，同步至总表（feature-blackbox-test §10）
 │      │  ├── 验收截图/            #     F001-AC003-移动端选中状态.png（blackbox-test）
 │      │  ├── 过程复盘.md          #     效率损失排查 + 改进闭环（feature-summary）
-│      │  ├── F001_实现阶段_完成报告.md #     阶段完成报告（feature-implementation）
-│      │  ├── 交接-YYYYMMDD-F001.md #     按需临时交接件（仅未完结续跑时由 feature-summary 生成）
-│      │  └── 交付记录.md          #     提交哈希/发布记录/种子评估结论
+│      │  ├── 代码路径.md          #     本需求增量符号调用链（feature-summary）
+│      │  ├── 交接-YYYYMMDD-F001.md #     按需临时交接件（仅未完结续跑时由 feature-summary 生成，收口即删）
+│      │  └── 交付记录.md          #     提交哈希/合并记录/种子评估结论
 │      └── F002-…
 │
 ├── docs/
-│  └── 初始化记录.md              #   项目初始化记录（project-initialization）
+│  └── 发布记录.md                #   批次发布与正式上线单表台账（feature-release-deploy §6）
 │
 ├── skills/                          # Skill 库（本文档 §Skill 一览）
 │  ├── standard/
@@ -246,7 +246,7 @@ SpecEverything/
 | 纪律 | 定义处 |
 |---|---|
 | 规格目录结构与各阶段文档命名 | speceverything-spec-standards §1–§2 |
-| 索引状态与编号体系、编号交流规则 | speceverything-spec-standards §3–§6 |
+| 索引状态与编号体系、编号交流规则、L0–L3 变更风险分级路由 | speceverything-spec-standards §3–§6 / §6.1 |
 | 会话标题规范与完结复核（领号更名、主题演进更新、会话完结匹配全会话并纳入 F00X/CR-XXX/BUG-XXX 编号） | speceverything-spec-standards §4.3 |
 | AC 质量标准（编号/GWT/三类场景） | speceverything-feature-requirements-clarification |
 | UI 布局稳定性（防布局抖动：提示不挤流/长短文案防换行跳动/切态预占位） | speceverything-feature-hifi-design §2.3 |
@@ -255,7 +255,7 @@ SpecEverything/
 | UI 整体设计风格一致性（定方向前先检视平级页面/模块既有风格并保持一致） | speceverything-feature-hifi-design §2.6 |
 | UI 层级设计（横竖交错：相邻导航与信息层级横向/纵向交替排布，默认禁止同轴向连续堆叠） | speceverything-feature-hifi-design §2.7 |
 | UI 复合交互态与上下文复位（指针+键盘协同、切对象状态复位、旁路门禁一致、揭示与编辑锁定互斥） | speceverything-feature-hifi-design §2.8 |
-| 架构防熵增、长期数据生命周期与有界承载、零信任安全与并发容错设计门禁 | speceverything-feature-tech-design §1–§5 |
+| 架构防熵增、长期数据生命周期与有界承载、零信任安全、并发容错与定案前五维正交反例自检 | speceverything-feature-tech-design §1–§5 / §4.1 |
 | worktree 分支模型与命名 | speceverything-feature-release-deploy §2 |
 | 阶段完成报告与交接文档落位（需求目录内） | speceverything-spec-standards §2 |
 | worktree 生命周期与需求数据库隔离 | speceverything-feature-release-deploy §2.1 / §2.2 |
@@ -288,6 +288,6 @@ SpecEverything/
 - **一次合并与发布防呆**：每需求到 `develop` 只合并一次（⑩ 收口提交推送后执行）；发布为管道外独立动作，测试环境批次发布单入口或由 CI 队列执行，正式环境只从 `main` 经测试安全晋级按需触发（speceverything-feature-release-deploy §2.5）；发布前确认目标环境并核对分支一致性与线上前值，不用登记册写 Git 文件锁（release-deploy 第 2.3 节）。
 - **证据双轨**：验收截图既要落盘到规格目录 `验收截图/`，也要当即在会话中渲染给用户看。
 - **收口门禁**：种子评估、复盘、沉淀与会话延续评估未完成时，不得声明"交付流程全部完成"；禁止 force 删除等绕过手段。
-- **错题本**：`specs/错题本.md`，条目**尾部追加**（禁止顶部插入），条目必须沉淀"可核对的预防措施"，同类问题第三次出现前必须有规则拦截。
-- **范围纪律（Ad-hoc）**：管道外的单点任务——本体改完即停、最小验收、一句话记档、延伸项列出来问；不默认往下走（GUARDRAILS 第 1.1 节）。
-- **迭代时效与事实优先级**：冲突时以 `当前代码 + specs/design/ 全局资产 > 进行中的需求/CR > 已归档历史需求` 为准；已归档 `specs/features/` 仅作历史背景与决策追溯。跨需求演进/取代时须回标旧需求 `index.md` 状态注记与 `需求说明.md` 顶部时效声明，同需求 CR 须同步更新同目录受影响产物（speceverything-spec-standards §11）。
+- **错题本**：`specs/错题本.md` 按主题分组维护两列精炼表（`场景/雷区 | 正确做法/防线`），严控 `≤ 12 KB`；防线落入自动化测试/脚本或 `开发规范.md` 后立即消化即删（speceverything-feature-summary §7）。
+- **范围纪律与 L0–L3 风险分级路由**：按变更路径与契约指纹确定性路由 `L0（纯静态文案/文档）`、`L1（≤3 源码文件非 UI 局部变更/修复）`、`L2（标准功能/涉 UI）`、`L3（高危底座/支付/鉴权/迁移/跨仓契约）` 最小充分门禁集（speceverything-spec-standards §6.1）；管道外单点任务改完即停（GUARDRAILS 第 1.1 节）。
+- **迭代时效与事实优先级**：冲突时以 `当前代码 + specs/design/ 全局资产 > 进行中的需求/CR > 已归档历史需求` 为准；活文档过时即删或整节重写，严禁打 `已废弃`/`部分演进` 标签，亦不回头给已归档历史需求目录打时效回标（speceverything-spec-standards §11）。
